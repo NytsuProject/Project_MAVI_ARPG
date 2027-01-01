@@ -37,6 +37,16 @@ def log(message: str) -> None:
         pass
 
 
+def take_shot(page, name: str, kind: str) -> None:
+    """Captura de evidencia QA (docs/21 §9): nunca falla la sonda."""
+    try:
+        WORKDIR.mkdir(parents=True, exist_ok=True)
+        page.screenshot(path=str(WORKDIR / f"shot-{kind}-{name}.png"))
+        log(f"[{kind}] captura {name} guardada")
+    except Exception as exc:  # noqa: BLE001 - evidencia, no asercion
+        log(f"[{kind}] captura {name} omitida: {exc}")
+
+
 def wait_count(page, kind: str, timeout_s: float = 60.0) -> int:
     deadline = time.time() + timeout_s
     last_title = ""
@@ -204,6 +214,41 @@ def run_browser(pw, kind: str) -> None:
                     raise AssertionError(
                         f"[{kind}] VS-01: HP<=0 publicado sin reaparicion"
                     )
+                # Evidencia visual QA (docs/21 §9): cuadrante superior,
+                # combate y overlay de diagnostico F3 (debe mostrar los
+                # obstaculos; se apaga antes de seguir).
+                try:
+                    page.keyboard.down("w")
+                    page.wait_for_timeout(850)
+                    page.keyboard.up("w")
+                    page.mouse.move(aim_x, aim_y)
+                    page.keyboard.press("Shift")
+                    page.wait_for_timeout(120)
+                except Exception as exc:  # noqa: BLE001
+                    log(f"[{kind}] posicionado para capturas: {exc}")
+                take_shot(page, "cuadrante-arriba", kind)
+                try:
+                    page.keyboard.press("F3")
+                    page.wait_for_timeout(350)
+                except Exception:  # noqa: BLE001
+                    pass
+                take_shot(page, "overlay-f3", kind)
+                try:
+                    page.keyboard.press("F3")
+                    page.wait_for_timeout(200)
+                except Exception:  # noqa: BLE001
+                    pass
+            # HUD a otras resoluciones (anclas/contenedores, docs/21 §6):
+            # la ventana se redimensiona y el HUD debe reacomodarse solo.
+            if attempt == 1:
+                for vw, vh, tag in ((1280, 720, "hud-1280x720"),
+                                    (2560, 1080, "hud-ultrawide")):
+                    try:
+                        page.set_viewport_size({"width": vw, "height": vh})
+                        page.wait_for_timeout(600)
+                    except Exception as exc:  # noqa: BLE001
+                        log(f"[{kind}] resize {tag}: {exc}")
+                    take_shot(page, tag, kind)
             page.screenshot(path=str(WORKDIR / f"shot-{kind}-{attempt}.png"))
             log(f"[{kind}] sesion {attempt}: PRE02_COUNT={count} jugadorX {x0:.1f} -> {x1:.1f}")
             if x1 - x0 < 40.0:

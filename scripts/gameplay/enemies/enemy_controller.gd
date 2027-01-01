@@ -40,10 +40,8 @@ var collision_shape: CollisionShape2D = null
 
 var _cooldowns := CooldownController.new()
 var _attack_def: Dictionary = {}
-var _flash: float = 0.0
 var _fade_remaining: float = 0.0
 var _dead_emitted: bool = false
-var _body_color := Color(0.85, 0.45, 0.35)
 
 
 func _ready() -> void:
@@ -55,8 +53,6 @@ func _ready() -> void:
 	spawn_position = global_position
 	if health != null and not health.died.is_connected(_on_health_died):
 		health.died.connect(_on_health_died)
-	if health != null and not health.health_changed.is_connected(_on_health_changed):
-		health.health_changed.connect(_on_health_changed)
 	_resolve_target()
 
 
@@ -83,13 +79,6 @@ func _apply_def() -> void:
 		var shape := CircleShape2D.new()
 		shape.radius = float(def.get("radius", 14.0))
 		collision_shape.shape = shape
-	match str(def.get("role", "")):
-		"brute":
-			_body_color = Color(0.75, 0.45, 0.25)
-		"boss":
-			_body_color = Color(0.55, 0.3, 0.55)
-		_:
-			_body_color = Color(0.85, 0.45, 0.35)
 
 
 func _load_def(p_enemy_id: String) -> Dictionary:
@@ -106,6 +95,11 @@ func _load_def(p_enemy_id: String) -> Dictionary:
 			if parsed is Dictionary:
 				return parsed
 	return {}
+
+
+func get_current_attack() -> Dictionary:
+	## Ataque en curso (lo lee su EnemyVisual para el telegráfico).
+	return _attack_def
 
 
 func current_state_name() -> String:
@@ -130,7 +124,6 @@ func reset_to_spawn() -> void:
 		health.full_restore()
 	_set_collision_enabled(true)
 	_enter_state(State.IDLE)
-	queue_redraw()
 
 
 func add_stagger(amount: float) -> void:
@@ -151,7 +144,6 @@ func _enter_state(new_state: int) -> void:
 	state_time = 0.0
 	if new_state == State.ATTACK:
 		_execute_attack()
-	queue_redraw()
 
 
 func _physics_process(delta: float) -> void:
@@ -160,8 +152,6 @@ func _physics_process(delta: float) -> void:
 	_cooldowns.tick(delta)
 	if stagger_immune_remaining > 0.0:
 		stagger_immune_remaining = maxf(stagger_immune_remaining - delta, 0.0)
-	if _flash > 0.0:
-		_flash = maxf(_flash - delta, 0.0)
 	if hurtbox != null:
 		hurtbox.taken_multiplier = (
 			STAGGER_TAKEN_MULTIPLIER if state == State.STAGGER else 1.0
@@ -191,7 +181,6 @@ func _physics_process(delta: float) -> void:
 			if state_time >= STAGGER_DURATION_SEC:
 				stagger_immune_remaining = STAGGER_IMMUNE_SEC
 				_decide_next()
-	queue_redraw()
 
 
 func _update_idle() -> void:
@@ -391,9 +380,6 @@ func _collect_hurtbox_dicts() -> Array:
 	return out
 
 
-func _on_health_changed(_current: float, _maximum: float) -> void:
-	_flash = 0.12
-	queue_redraw()
 
 
 func _on_health_died() -> void:
@@ -413,56 +399,3 @@ func _set_collision_enabled(enabled: bool) -> void:
 		collision_shape.set_deferred("disabled", not enabled)
 	if hurtbox != null:
 		hurtbox.set_deferred("monitorable", enabled)
-
-
-func _draw() -> void:
-	if stats == null or health == null:
-		return
-	var radius := float(def.get("radius", 14.0))
-	# Telegráfico: MISMA geometria que el impacto (sector del ataque).
-	if state == State.TELEGRAPH and not _attack_def.is_empty():
-		var points := CombatGeometry.sector_polygon(
-			Vector2.ZERO,
-			facing_dir,
-			float(_attack_def.get("range", 48.0)),
-			float(_attack_def.get("arc_degrees", 90.0)),
-			20
-		)
-		draw_colored_polygon(points, Color(0.9, 0.25, 0.2, 0.35))
-		var outline := PackedVector2Array(points)
-		outline.append(points[0])
-		draw_polyline(outline, Color(0.95, 0.45, 0.35, 0.9), 2.0)
-	# Cuerpo provisional.
-	var body_color := _body_color
-	if _flash > 0.0:
-		body_color = body_color.lerp(
-			Color(1, 1, 1), clampf(_flash / 0.12, 0.0, 1.0) * 0.7
-		)
-	if state == State.STAGGER:
-		body_color = body_color.lerp(Color(1.0, 0.9, 0.4), 0.45)
-	draw_circle(Vector2.ZERO, radius, body_color)
-	# Indicador de direccion.
-	var tip := facing_dir * radius * 1.5
-	var side := facing_dir.rotated(0.55) * radius * 0.75
-	var side2 := facing_dir.rotated(-0.55) * radius * 0.75
-	draw_colored_polygon(
-		PackedVector2Array([tip, side, side2]), Color(0.15, 0.12, 0.1, 0.85)
-	)
-	# Barras: vida si esta danado; stagger si se esta llenando/lleno.
-	if state != State.DEAD and health.current_hp < health.max_hp:
-		_draw_bar(Vector2(-radius, -radius - 13.0), radius * 2.0, 5.0,
-			health.current_hp / maxf(health.max_hp, 1.0),
-			Color(0.35, 0.8, 0.4))
-	var threshold := float(def.get("stagger_threshold", 0.0))
-	if threshold > 0.0 and (stagger_meter > 0.0 or state == State.STAGGER):
-		var frac := 1.0 if state == State.STAGGER else stagger_meter / threshold
-		_draw_bar(Vector2(-radius, -radius - 6.0), radius * 2.0, 4.0, frac,
-			Color(0.95, 0.8, 0.3))
-
-
-func _draw_bar(pos: Vector2, width: float, height: float, frac: float,
-	color: Color) -> void:
-	draw_rect(Rect2(pos, Vector2(width, height)), Color(0.08, 0.08, 0.08, 0.8))
-	draw_rect(
-		Rect2(pos, Vector2(width * clampf(frac, 0.0, 1.0), height)), color
-	)

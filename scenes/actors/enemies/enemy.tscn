@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/gameplay/enemies/enemy_controller.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/gameplay/combat/health_component.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/gameplay/combat/hurtbox.gd" id="3"]
+
+[ext_resource type="Script" path="res://scripts/visuals/characters/enemy_visual.gd" id="4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_body"]
 radius = 14.0
@@ -21,3 +23,6 @@ monitoring = false
 monitorable = false
 script = ExtResource("3")
 team = "enemy"
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("4")

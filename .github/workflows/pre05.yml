@@ -136,6 +136,11 @@ jobs:
           set -euo pipefail
           timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_enemy_fsm.tscn
 
+      - name: Tests estabilizacion obstaculos visibles (escena)
+        run: |
+          set -euo pipefail
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_visual_obstacles.tscn
+
       - name: Diagnostico de tests en el PR (solo si algo falla)
         if: failure()
         env:
@@ -152,6 +157,9 @@ jobs:
           done
           echo "===== test_enemy_fsm (escena) =====" >> "$OUT"
           timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_enemy_fsm.tscn >> "$OUT" 2>&1
+          echo "exit=$?" >> "$OUT"
+          echo "===== test_visual_obstacles (escena) =====" >> "$OUT"
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_visual_obstacles.tscn >> "$OUT" 2>&1
           echo "exit=$?" >> "$OUT"
           python3 - << 'PYEOF'
           import json, os, subprocess, pathlib
@@ -250,6 +258,15 @@ jobs:
           echo "--- browser_probe report.txt ---"
           cat /tmp/nacar-browser-probe/report.txt 2>/dev/null || true
           exit $probe_exit
+
+      - name: Subir capturas del probe (evidencia visual QA)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-screenshots-${{ github.run_id }}
+          path: /tmp/nacar-browser-probe/
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Publicar diagnostico del probe como comentario en el PR
         if: always() && github.event_name == 'pull_request'

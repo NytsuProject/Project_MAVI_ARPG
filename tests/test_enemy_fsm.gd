@@ -47,7 +47,7 @@ func _run() -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 
-	var player := zone.get_node("Player") as PlayerController
+	var player := get_tree().get_first_node_in_group("player") as PlayerController
 	var enemies: Array = zone.get("enemies")
 	_expect_true("la zona VS-01 nace con 3 enemigos",
 		int(zone.call("alive_enemy_count")) == 3)

@@ -27,3 +27,16 @@
 | `docs/20_PUBLICACION_WEB.md` | Publicación automática en GitHub Pages (pipeline, reglas y operación) |
 | `docs/19_VERTICAL_SLICE.md` | Especificación de la Vertical Slice (VS-00): alcance, contratos runtime, enemigos, especialización, guardado y plan VS-01..VS-04 |
 | `tools/validate_data.py` | Validador de esquemas v2 y ejemplos |
+| `docs/21_ESTABILIZACION_Y_ARTE_PROCEDURAL.md` | Estabilización visual, colisiones y arte procedural (diagnóstico, jerarquía, HUD, QA) |
+| `scripts/visuals/environment/floor.gd` | Suelo procedural cacheado de la zona (Background) |
+| `scripts/visuals/environment/visual_obstacle.gd` | Obstáculo visible: fuente única huella→colisión y dibujo |
+| `scripts/visuals/debug_overlay.gd` | Overlay de diagnóstico F3 (oculto por defecto) |
+| `scripts/visuals/characters/enemy_visual.gd` | Visual del enemigo: telegráfico, cuerpo por rol y barras diferenciadas |
+| `scripts/visuals/characters/harasser_drawing.gd` | Dibujo procedural del Hostigador |
+| `scripts/visuals/characters/brute_drawing.gd` | Dibujo procedural del Bruto |
+| `scripts/visuals/ui/stat_bar.gd` | Barra de recurso del HUD (vida/Guardia) |
+| `scripts/visuals/ui/ability_slot.gd` | Slot de habilidad del HUD (icono, tecla, cooldown) |
+| `scripts/visuals/ui/ability_icon.gd` | Iconos procedurales vectoriales de habilidades |
+| `scenes/environment/obstacles/visual_obstacle.tscn` | Escena del obstáculo visible reutilizable |
+| `tests/test_visual_obstacles.gd` | Test de correspondencia visual/física de obstáculos |
+| `tests/test_visual_obstacles.tscn` | Escena del test de obstáculos |

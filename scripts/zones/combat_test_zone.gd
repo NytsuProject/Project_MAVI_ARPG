@@ -22,11 +22,12 @@ var _spawn_position := Vector2(-350, 0)
 var _respawning: bool = false
 
 @onready var hud: CanvasLayer = $HUD
+@onready var _actors: Node2D = $Actors
 
 
 func _ready() -> void:
 	super._ready()  # Sonda PRE-02: persistencia + titulo + __nacar* (igual que antes).
-	player = get_node_or_null("Player") as PlayerController
+	player = get_node_or_null("Actors/Player") as PlayerController
 	if player != null:
 		player.player_died.connect(_on_player_died)
 		if player.skill_controller != null:
@@ -42,26 +43,6 @@ func _ready() -> void:
 			+ " Shift esquiva."
 		)
 	_spawn_enemies()
-
-
-func _draw() -> void:
-	# Suelo de sal provisional (paleta PRE-03) + refugio marcado.
-	draw_rect(
-		Rect2(-576, -316, 1152, 632), Color(0.16, 0.17, 0.15)
-	)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 1234
-	for i in range(70):
-		var pos := Vector2(
-			rng.randf_range(-560.0, 560.0), rng.randf_range(-300.0, 300.0)
-		)
-		draw_circle(pos, rng.randf_range(6.0, 26.0), Color(0.21, 0.21, 0.18, 0.5))
-	draw_rect(
-		Rect2(-576, -316, 1152, 632), Color(0.45, 0.4, 0.3), false, 10.0
-	)
-	# Refugio: anillo del punto de reaparicion (checkpoint provisional).
-	draw_arc(_spawn_position, 34.0, 0.0, TAU, 40, Color(0.5, 0.8, 0.7, 0.8), 3.0)
-	draw_arc(_spawn_position, 12.0, 0.0, TAU, 24, Color(0.5, 0.8, 0.7, 0.5), 2.0)
 
 
 func alive_enemy_count() -> int:
@@ -87,7 +68,7 @@ func _spawn_enemies() -> void:
 			continue
 		enemy.setup(def)
 		enemy.position = spec["pos"]
-		add_child(enemy)
+		_actors.add_child(enemy)
 		enemy.died.connect(_on_enemy_died)
 		enemies.append(enemy)
 	_update_hud_counts()
