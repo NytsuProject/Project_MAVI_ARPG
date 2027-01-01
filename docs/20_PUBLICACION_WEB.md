@@ -24,8 +24,8 @@ PR a main ──► 1 ──► 2 ──► 3 ──► 5) SKIP (condición if: 
 | Job | Qué hace | Falla ⇒ |
 |---|---|---|
 | `validate-data` | `tools/validate_data.py`: 7 esquemas v2, ejemplos positivos/negativos y reglas cruzadas | No se compila nada |
-| `godot` | Descarga **Godot 4.8 Stable** oficial y verifica que el binario reporta `4.8.stable`; instala plantillas `4.8.stable` coincidentes; import headless; tests GDScript (DamageResolver, movimiento, núcleo VS-01, escena FSM); **exporta el preset Web** (single-thread) a `build/`; comprueba `index.html/.js/.wasm/.pck`; sube el artefacto `web-export` (retención 14 días) | Sin artefacto, sin navegador, sin despliegue |
-| `browser` | Descarga `web-export`, lo sirve por HTTP en `:8765` y ejecuta `tools/browser_probe.py` (Chromium + Firefox): arranque WebGL2, sonda PRE-02, movimiento real con teclado, **combate real** (apuntado + básico → `__nacarGuard > 0`, esquiva `__nacarDodges ≥ 1`, Estocada Q con Guardia creciente, HP publicado) y persistencia `user://` entre sesiones | No se despliega |
+| `godot` | Configura Python 3.12, prepara atlas derivados con `tools/iso_kit_prep.py` y `tools/iso_tilesets.py`, descarga **Godot 4.8 Stable**, importa el proyecto, ejecuta tests de VS-01, MAP-01 y MAP-02A, exporta Web single-thread y publica el artefacto `web-export` (14 días) | Sin artefacto, sin navegador, sin despliegue |
+| `browser` | Descarga `web-export`, lo sirve por HTTP y ejecuta `tools/browser_probe.py` (Chromium + Firefox): exige escena MAP-02A (`window.__nacarZoneId`), arranque WebGL2, movimiento, Guardia, esquiva, Estocada, ausencia de errores de runtime/shader y persistencia `user://` entre sesiones; captura 1280×720, 1920×1080 y ultrawide | No se despliega |
 | `deploy-pages` | Descarga el **mismo** artefacto `web-export` ya validado, comprueba `index.html/.js/.wasm/.pck` en la raíz del sitio, lo publica con las acciones oficiales (`actions/configure-pages@v5` → `actions/upload-pages-artifact@v4` → `actions/deploy-pages@v4`) | — |
 
 Publicar lo probado es literal: el job de despliegue consume el artefacto `web-export` generado y verificado en la misma corrida, no recompila. Lo que pasó el probe en local es lo que llega a Pages.
@@ -103,3 +103,14 @@ python3 -m http.server 8000   # dentro de la carpeta descomprimida
 - Al subir Godot de versión (con evidencia, `docs/14`), hay que actualizar a la vez la descarga del editor, el tag de plantillas y la aserción de versión en el job `godot`.
 - Las protecciones de entorno (revisión manual previa en `github-pages`) son opcionales: hoy el despliegue es automático tras las validaciones; si se desea aprobación humana, se configura en *Settings → Environments → github-pages* sin tocar el workflow.
 - Este pipeline no toca gameplay: si una corrida de `main` falla, Pages conserva la última versión verde anterior (no se despliega nada nuevo).
+
+
+## 8. Estado de publicación MAP-02A
+
+La zona Las Salinas de Lumbre se incorpora como escena principal de playtest en project.godot. La arena clásica permanece disponible como escena alternativa.
+
+El workflow genera las hojas procesadas de escaleras y remates antes del import de Godot. La carpeta fuente Recursos Graficos - Assets permanece versionada, pero se excluye del paquete web; el runtime consume los recursos procesados en assets/iso y los sprites artísticos que realmente necesita.
+
+La nueva sonda exige que la página anuncie window.__nacarZoneId = salinas_lumbre_playtest y trata los errores de shader/runtime como fallos. También toma evidencia en 1280×720, 1920×1080 y 2560×1080. El despliegue sigue restringido a main y a una corrida con validación, Godot y navegador en verde.
+
+La URL de Pages no cambia: https://nytsuproject.github.io/Project_MAVI_ARPG/. Durante una Pull Request, la página sigue mostrando la última versión verde de main; solo cambia después del merge y de un job deploy-pages exitoso.
