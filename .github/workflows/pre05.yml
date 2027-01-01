@@ -177,7 +177,7 @@ jobs:
           set +e
           OUT=/tmp/test-diagnostico.txt
           : > "$OUT"
-          for t in test_health_component test_cooldown_controller test_combat_geometry test_damage_context test_guard_resource test_skill_combat; do
+          for t in test_health_component test_cooldown_controller test_combat_geometry test_damage_context test_guard_resource test_skill_combat test_salinas_lumbre; do
             echo "===== $t =====" >> "$OUT"
             timeout 120 "$GODOT_BIN" --headless --path . -s tests/$t.gd >> "$OUT" 2>&1
             echo "exit=$?" >> "$OUT"
@@ -190,6 +190,12 @@ jobs:
           echo "exit=$?" >> "$OUT"
           echo "===== test_hud_layout (escena) =====" >> "$OUT"
           timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_hud_layout.tscn >> "$OUT" 2>&1
+          echo "exit=$?" >> "$OUT"
+          echo "===== test_iso_demo (escena) =====" >> "$OUT"
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_iso_demo.tscn >> "$OUT" 2>&1
+          echo "exit=$?" >> "$OUT"
+          echo "===== test_salinas_lumbre (escena) =====" >> "$OUT"
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_salinas_lumbre.tscn >> "$OUT" 2>&1
           echo "exit=$?" >> "$OUT"
           python3 - << 'PYEOF'
           import json, os, subprocess, pathlib
