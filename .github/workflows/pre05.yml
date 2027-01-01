@@ -146,6 +146,11 @@ jobs:
           set -euo pipefail
           timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_hud_layout.tscn
 
+      - name: Tests MAP-01 sala demo iso (escena)
+        run: |
+          set -euo pipefail
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_iso_demo.tscn
+
       - name: Diagnostico de tests en el PR (solo si algo falla)
         if: failure()
         env:
@@ -218,6 +223,26 @@ jobs:
         with:
           name: web-export
           path: build/
+          if-no-files-found: error
+          retention-days: 14
+
+      # MAP-01 (docs/24): export temporal con la sala demo como
+      # escena principal SOLO para capturarla en el job de navegador.
+      # project.godot se restaura en el mismo paso; el artefacto
+      # publicado (web-export) no cambia.
+      - name: Export web temporal de la sala demo MAP-01 (captura QA)
+        run: |
+          set -euo pipefail
+          sed -i 's|run/main_scene=.*|run/main_scene="res://scenes/zones/iso_demo_room.tscn"|' project.godot
+          mkdir -p build-demo
+          timeout 600 "$GODOT_BIN" --headless --path . --export-release "Web" "$PWD/build-demo/index.html"
+          git checkout -- project.godot
+          ls -lh build-demo
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-export-demo
+          path: build-demo/
           if-no-files-found: error
           retention-days: 14
 
@@ -300,6 +325,60 @@ jobs:
             /tmp/nacar-browser-probe/*.png
             /tmp/nacar-browser-probe/report.txt
           if-no-files-found: ignore
+          retention-days: 14
+
+      # MAP-01 (docs/24): misma sonda sobre la build temporal de la
+      # sala demo; sus capturas son la evidencia visual de la sala.
+      - name: Descargar export demo MAP-01
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          name: web-export-demo
+          path: build-demo
+
+      - name: Sonda de navegador sobre la sala demo (capturas MAP-01)
+        if: always()
+        run: |
+          set -euo pipefail
+          test -s build-demo/index.html || { echo "sin export demo, se omite"; exit 0; }
+          python3 -m http.server 8766 --directory build-demo --bind 127.0.0.1 >/tmp/http-demo.log 2>&1 &
+          echo $! > /tmp/http-demo.pid
+          trap 'kill "$(cat /tmp/http-demo.pid)" || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8766/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          set +e
+          xvfb-run -a -s "-screen 0 1280x720x24" python tools/browser_probe.py http://127.0.0.1:8766/ /tmp/nacar-demo-probe
+          probe_exit=$?
+          set -e
+          echo "--- demo probe report.txt ---"
+          cat /tmp/nacar-demo-probe/report.txt 2>/dev/null || true
+          exit $probe_exit
+
+      - name: Publicar diagnostico de la sala demo como comentario en el PR
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "## Diagnostico browser_probe sala demo MAP-01 (run ${{ github.run_id }})"
+            echo "'build-demo/':"
+            ls -lh build-demo 2>/dev/null | head -20
+            echo 'report.txt:'
+            cat /tmp/nacar-demo-probe/report.txt 2>/dev/null || echo "(sin report.txt: la sonda no llego a escribir)"
+            echo 'http-demo.log (cola):'
+            tail -5 /tmp/http-demo.log 2>/dev/null || true
+          } > /tmp/pr-diag-demo.md
+          gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body-file /tmp/pr-diag-demo.md || true
+
+      - name: Subir capturas de la sala demo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iso-demo-screenshots-${{ github.run_id }}
+          path: /tmp/nacar-demo-probe/
+          if-no-files-found: warn
           retention-days: 14
 
   # Publicacion permanente en GitHub Pages (docs/20_PUBLICACION_WEB.md).

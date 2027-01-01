@@ -144,9 +144,10 @@ configurado. Objetivo de partida: mapa 40×40 celdas < 300 nodos.
 ## 7. Hitos y siguiente paso
 
 - **MAP-00 ✅** (este documento + catálogo + montaje).
-- **MAP-01** Kit iso Small construido (hojas copiadas, TileSets,
-  catálogo de módulos, sala de demostración a mano con el kit y
-  cámara con límites): puerta de calidad visual antes de generar.
+- **MAP-01 ✅** (PR en curso) Kit iso Small construido (hojas
+  procesadas, TileSets, catálogo, sala demo manual jugable):
+  puerta de calidad visual antes de generar. Pendiente: revisión
+  del usuario de las capturas de la sala.
 - **MAP-02** Esqueleto procedural (grafo + retícula + validador)
   sin decoración; **MAP-03** arquitectura completa; **MAP-04**
   ambientación; **MAP-05** encuentros; **MAP-06** QA masiva de
@@ -156,3 +157,104 @@ Riesgo principal a vigilar en MAP-01: el choque entre las
 fototexturas SBS (claras, fotográficas) y los sprites pintados
 de docs/22. Mitigación prevista: grado de paleta en el kit y
 playtest en la sala demo antes de generar en serie.
+
+
+## 8. MAP-01 ejecutado: kit Small + sala demo
+
+### 8.1 Procesamiento reproducible (`tools/iso_kit_prep.py`)
+
+La carpeta fuente NO se modifica; las salidas viven en
+`assets/iso/sheets/` y `assets/iso/props/`.
+
+- **Transparencia guiada por metadatos TSX.** Suelos: el TSX
+  declara `trans=ff00ff` → chroma-key magenta con desparramado
+  (`art_prep.key_magenta`). Fondo negro (terreno, cajas):
+  flood-fill desde los bordes (en el terreno, celda a celda para
+  alcanzar el fondo atrapado entre tiles); los negros interiores
+  NO conectados al fondo se conservan. En las 4 cajas se elimina
+  además el negro residual casi puro (<8) atrapado en bolsillos
+  del recorte (`bg_key` documentado en el catálogo).
+- **Grado de paleta:** brillo ×0.86–0.88 y saturación ×0.92–0.94
+  sobre las fototexturas SBS para acercarlas a la paleta pintada
+  de docs/22 (mitigación del riesgo anotado en §7).
+- **Hallazgo de QA:** las hojas de muro empaquetan las piezas
+  SOLAPADAS (presentación iso): cada celda 144×100 arrastraba
+  recortes de la pieza vecina (visible como un saliente sobre la
+  esquina al componer la sala en PIL). Se enmascara cada celda con
+  la silueta medida de la esquina cóncava (polígono por tipo de
+  pared, en el script). Las hojas llamadas `Corner_*` resultan
+  ser **pilares** verticales (pieza de 16 px en celda 80×100), no
+  esquinas: el catálogo las clasifica `pillar`.
+- **Hojas rectas derivadas:** el pack solo trae esquinas cóncavas;
+  cada cara (NW/NE) de la esquina se extrae como tile recto
+  anclado en la misma costura (71, 67) — `wall_thick_side_ne/nw`.
+  Sin esto no existen tramos rectos de muro. Ambas caras salen de
+  la hoja SE para igualar la esquina.
+
+### 8.2 Catálogo y TileSets
+
+- `assets/iso/iso_catalog.json`: 19 módulos con escala (celda
+  128×64), origen/ancla en px por tile, orientación, conexiones,
+  altura, huella física normalizada, fuente, `bg_key` usado y
+  metadatos TSX leídos.
+- `assets/iso/tilesets/*.tres` (`tools/iso_tilesets.py`):
+  `iso_floor_stone`, `iso_floor_pattern`, `iso_wall_corner`,
+  `iso_wall_side_ne`, `iso_wall_side_nw`, `iso_pillars`.
+  Isométrico `diamond_down`; física desde la huella del catálogo.
+  **Pendiente:** verificar en motor el anclaje de las texturas de
+  muro (región 144×100 > celda 128×64). La sala demo no depende
+  de TileMapLayer (abajo) para no bloquear MAP-01; MAP-02 debe
+  cerrar este punto con QA en editor antes de generar con TileMap.
+
+### 8.3 Sala demo (escena alternativa, no principal)
+
+- `scenes/zones/iso_demo_room.tscn` +
+  `scripts/zones/iso_demo_zone.gd` (hereda intacta la lógica de
+  `combat_test_zone`: sonda PRE-02, HUD, FSM, reaparición) +
+  `scripts/maps/iso_room_builder.gd`.
+- Sala manual 11×6 celdas: suelos de piedra gris de la hoja
+  `floor_stone_02` (variantes 0, 1, 6, 11, 13, 14; la hoja 01 se
+  descarto para la sala por pastel en el QA), esquina trasera +
+  tramos NE/NW,
+  pilares en E/S/W, 3 cajas (2 madera, 1 metal). Colisiones:
+  muros traseros abrazando la arista, cajas por su huella y
+  retención invisible del borde frontal (plataforma abierta a
+  cámara, sin muro sur visible).
+- Jugable con el combate intacto: Custodio en (2,5); dos
+  Hostigadores en (8,2) y (9,4) y Bruto en (10,1) — misma
+  composicion que la arena clasica. El spawn al suroeste es
+  deliberado: la sonda de navegador combate hacia el este
+  (alcance de Estocada 92 px) y la diagonal del muro NE deja
+  ~700 px de eje este desde (2,5); con el spawn en (1,3) el
+  jugador terminaba contra el muro NE y la Estocada no
+  alcanzaba a nadie (verificado en CI, corridas de PR #10).
+  Profundidad por y-sort
+  dentro de `Actors` (suelos a z=-10); los sprites de muro se
+  anclan por la costura de la esquina para que la fila de
+  profundidad coincida con la celda lógica.
+- La arena anterior sigue siendo la escena principal en
+  `project.godot` hasta verificar esta sala.
+
+### 8.4 Verificación
+
+- QA de composición en PIL antes de tocar Godot (cadena de
+  muros, máscara de esquina, anclas).
+- `tests/test_iso_demo.tscn` headless en CI: matemática de
+  retícula, construcción completa (48 suelos, 13 muros, 3
+  pilares, 3 cajas), spawns y bloqueos donde se ve.
+- CI: export temporal con la demo como escena principal solo
+  para capturarla con `browser_probe.py` (artefacto
+  `iso-demo-screenshots-<run>`); `project.godot` se restaura en
+  el mismo paso y el export publicado no cambia.
+
+### 8.5 Limitaciones y puerta MAP-01
+
+- Sin TileMapLayer en la sala: el constructor coloca los sprites
+  en tiempo de ejecución (misma matemática de retícula que usará
+  el generador de MAP-02). Los `.tres` quedan entregados y
+  pendientes de QA de anclaje en editor.
+- Fachada frontal abierta; siguen faltando puertas, arcos y
+  vegetación-objeto (faltantes de MAP-00).
+- **Puerta de calidad:** la aprobación de MAP-02 requiere la
+  revisión del usuario de estas capturas. MAP-02 no está
+  autorizado todavía.
