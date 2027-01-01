@@ -15,23 +15,18 @@ uniform float saturation = 1.12;
 uniform float brightness = 1.04;
 
 
-float _alpha_at(vec2 uv) {
-	return texture(TEXTURE, uv).a;
-}
-
-
 void fragment() {
 	vec4 tex = texture(TEXTURE, UV);
 	vec2 px = TEXTURE_PIXEL_SIZE * outline_px;
 	float edge = 0.0;
-	edge = max(edge, _alpha_at(UV + vec2(px.x, 0.0)));
-	edge = max(edge, _alpha_at(UV - vec2(px.x, 0.0)));
-	edge = max(edge, _alpha_at(UV + vec2(0.0, px.y)));
-	edge = max(edge, _alpha_at(UV - vec2(0.0, px.y)));
-	edge = max(edge, _alpha_at(UV + px));
-	edge = max(edge, _alpha_at(UV - px));
-	edge = max(edge, _alpha_at(UV + vec2(px.x, -px.y)));
-	edge = max(edge, _alpha_at(UV + vec2(-px.x, px.y)));
+	edge = max(edge, texture(TEXTURE, UV + vec2(px.x, 0.0)).a);
+	edge = max(edge, texture(TEXTURE, UV - vec2(px.x, 0.0)).a);
+	edge = max(edge, texture(TEXTURE, UV + vec2(0.0, px.y)).a);
+	edge = max(edge, texture(TEXTURE, UV - vec2(0.0, px.y)).a);
+	edge = max(edge, texture(TEXTURE, UV + px).a);
+	edge = max(edge, texture(TEXTURE, UV - px).a);
+	edge = max(edge, texture(TEXTURE, UV + vec2(px.x, -px.y)).a);
+	edge = max(edge, texture(TEXTURE, UV + vec2(-px.x, px.y)).a);
 	if (tex.a < 0.08 && edge > 0.45) {
 		float mod_a = clamp(COLOR.a / max(tex.a, 0.004), 0.0, 1.0);
 		if (tex.a < 0.004) {
@@ -44,7 +39,7 @@ void fragment() {
 	float lum = dot(c, vec3(0.299, 0.587, 0.114));
 	c = mix(vec3(lum), c, saturation);
 	c = (c - 0.5) * contrast + 0.5 + (brightness - 1.0);
-	float above = _alpha_at(UV + vec2(0.0, -px.y));
+	float above = texture(TEXTURE, UV + vec2(0.0, -px.y)).a;
 	float rim = clamp(tex.a - above, 0.0, 1.0);
 	c += rim_color.rgb * rim * rim_strength;
 	vec3 factor = c / max(tex.rgb, vec3(0.02));
