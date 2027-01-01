@@ -24,7 +24,8 @@ func gain(source_id: String, target_id: String, amount: float) -> float:
 		return 0.0
 	var key := "%s|%s" % [source_id, target_id]
 	var last := float(_last_gain_at.get(key, -1.0e9))
-	if _elapsed - last < icd_sec:
+	# Tolerancia de 1e-6 s: la suma de ticks en float no es exacta en el borde.
+	if _elapsed - last < icd_sec - 0.000001:
 		return 0.0
 	var gained := minf(amount, max_value - value)
 	if gained <= 0.0:

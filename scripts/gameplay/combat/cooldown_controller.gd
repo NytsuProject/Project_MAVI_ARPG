@@ -5,6 +5,8 @@ extends RefCounted
 ## Sin nodos ni Timer por cooldown: quien posee el controller llama a
 ## tick(delta) una vez por frame de fisica. Testeable sin escena.
 
+const EPSILON := 0.000001
+
 var _remaining: Dictionary = {}
 
 
@@ -16,7 +18,7 @@ func start(cooldown_id: String, duration_sec: float) -> void:
 
 
 func is_ready(cooldown_id: String) -> bool:
-	return float(_remaining.get(cooldown_id, 0.0)) <= 0.0
+	return float(_remaining.get(cooldown_id, 0.0)) <= EPSILON
 
 
 func remaining(cooldown_id: String) -> float:
@@ -34,7 +36,7 @@ func tick(delta: float) -> void:
 		return
 	for key in _remaining.keys():
 		var value := float(_remaining[key]) - delta
-		if value <= 0.0:
+		if value <= EPSILON:
 			_remaining.erase(key)
 		else:
 			_remaining[key] = value
