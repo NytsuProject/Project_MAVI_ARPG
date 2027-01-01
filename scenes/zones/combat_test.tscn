@@ -81,6 +81,37 @@ position = Vector2(-240, -520)
 texture_path = "res://assets/art/environment/architecture/altar.png"
 display_height = 170.0
 
+[node name="DecorSaltCrystals" parent="Actors" instance=ExtResource("7")]
+position = Vector2(-470, 205)
+texture_path = "res://assets/art/environment/props/salt_crystals.png"
+display_height = 64.0
+
+[node name="DecorCrystalsE" parent="Actors" instance=ExtResource("7")]
+position = Vector2(500, -230)
+texture_path = "res://assets/art/environment/props/salt_crystals.png"
+display_height = 56.0
+flip = true
+
+[node name="DecorAnchor" parent="Actors" instance=ExtResource("7")]
+position = Vector2(455, 225)
+texture_path = "res://assets/art/environment/props/rusted_anchor.png"
+display_height = 84.0
+
+[node name="DecorCoralW" parent="Actors" instance=ExtResource("7")]
+position = Vector2(-500, -225)
+texture_path = "res://assets/art/environment/props/coral_cluster.png"
+display_height = 72.0
+
+[node name="DecorLamp" parent="Actors" instance=ExtResource("7")]
+position = Vector2(-520, 55)
+texture_path = "res://assets/art/environment/props/ritual_lamp.png"
+display_height = 74.0
+
+[node name="DecorStatueW" parent="Actors" instance=ExtResource("7")]
+position = Vector2(-850, -270)
+texture_path = "res://assets/art/environment/props/statue_fragment.png"
+display_height = 250.0
+
 [node name="Player" parent="Actors" instance=ExtResource("2")]
 position = Vector2(-350, 0)
 
