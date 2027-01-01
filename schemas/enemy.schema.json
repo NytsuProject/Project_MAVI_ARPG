@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nacar.example/schemas/v2/enemy.schema.json",
+  "title": "Nacar Enemy Definition v2",
+  "description": "Definicion estatica de enemigo para la vertical slice (docs/19). El estado FSM/runtime vive en el actor, nunca aqui. Las resistencias van por tipo elemental; el dano va en porciones por tipo original como en ability.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "role", "max_hp", "move_speed", "radius", "attacks", "xp_reward"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "role": {"enum": ["harasser", "brute", "disruptor", "support", "stalker", "elite", "boss"]},
+    "max_hp": {"type": "number", "exclusiveMinimum": 0},
+    "move_speed": {"type": "number", "minimum": 0},
+    "radius": {"type": "number", "exclusiveMinimum": 0},
+    "armor": {"type": "number", "minimum": 0},
+    "armor_k": {"type": "number", "minimum": 0},
+    "resistances": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fire": {"type": "number"},
+        "frost": {"type": "number"},
+        "storm": {"type": "number"},
+        "decay": {"type": "number"}
+      }
+    },
+    "attacks": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "shape", "portions", "range", "telegraph_sec", "strike_sec", "recovery_sec", "cooldown_sec"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "shape": {"enum": ["melee_sector", "area_circle", "area_ring", "line", "dash_strike"]},
+          "portions": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["type", "amount"],
+              "properties": {
+                "type": {"enum": ["physical", "fire", "frost", "storm", "decay"]},
+                "amount": {"type": "number", "exclusiveMinimum": 0}
+              }
+            }
+          },
+          "range": {"type": "number", "exclusiveMinimum": 0},
+          "inner_radius": {"type": "number", "minimum": 0},
+          "arc_degrees": {"type": "number", "exclusiveMinimum": 0, "maximum": 360},
+          "telegraph_sec": {"type": "number", "minimum": 0},
+          "strike_sec": {"type": "number", "minimum": 0},
+          "recovery_sec": {"type": "number", "minimum": 0},
+          "cooldown_sec": {"type": "number", "minimum": 0},
+          "stagger_amount": {"type": "number", "minimum": 0}
+        }
+      }
+    },
+    "ai": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "aggro_range": {"type": "number", "exclusiveMinimum": 0},
+        "attack_range": {"type": "number", "exclusiveMinimum": 0},
+        "leash_range": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "stagger_threshold": {"type": "number", "minimum": 0},
+    "elite_modifiers": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}},
+    "xp_reward": {"type": "integer", "minimum": 0},
+    "drops": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["item_definition_id", "chance"],
+        "properties": {
+          "item_definition_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "chance": {"type": "number", "minimum": 0, "maximum": 1},
+          "min_item_level": {"type": "integer", "minimum": 1, "maximum": 70},
+          "max_item_level": {"type": "integer", "minimum": 1, "maximum": 70}
+        }
+      }
+    },
+    "notes": {"type": "string"}
+  }
+}

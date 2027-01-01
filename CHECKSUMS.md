@@ -1,93 +1,100 @@
-# Inventario de archivos generado
+# CHECKSUMS SHA-256
 
-Archivos: 89 (este propio CHECKSUMS.md no se lista)
+21df8523c80bb94426d563059d56429e4a95fb9cb650e5c8f062d3b9e513311b  .github/workflows/pre05.yml
+a0de76e63b84f5ac72d2ed332e985451b5332b3ab2a620cebbf4328fef803dc0  .gitignore
+b4eb3d8585d7b18fe46e5b73fee51f121d6618c0e160d62346329e69ae7e6cd8  AGENTS.md
+149f00aedaca409b916606462691997195d8f6181dc4ddea3f57e316f7563f19  AUDITORIA_FASE_10.md
+be140feab845f70d33da8a3b34d6670bf002ed1f592c80c1216f1c14b78ad63b  MANIFEST.md
+8f42005f122948a6c9f01cb1d9554ae320e7c9d4bcc51e8a939432773753e905  PROMPT_MAESTRO.md
+dbb47264558d7deb9665dd9f504d9dcf61230ac93dd7b508806ac2e540699f59  README.md
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/.gitkeep
+e64153554b561ad3891251a6badb3e323879dc82417d654dc05d6a07817dbc39  docs/01_VISION.md
+9fa560e6e84343dafe39931890032d697d9774dd9d46d5ec678ac901435d0ee8  docs/02_GDD.md
+fcd881789529e863bb66ec8d8e7c33280e7b538ab2d01b41450e491cd1cd8499  docs/03_NARRATIVA.md
+bf7a91a74167134d9e6a070ee3c5e55c57b03e2332660c75355353a966040773  docs/04_CLASES_BUILDS.md
+af0f969bf12ec0f5be5971b716760b2b17de3d22eb3ab31ebb040b5205ad58a7  docs/05_SISTEMA_HABILIDADES.md
+282df2a4e86e4307f247400e694e9dac53f531f97504670be1774468e24ab3d1  docs/06_CATALOGO_HABILIDADES.md
+df02a3e46cab9835dc48a3559b75f8c590aa2e1c4c3a9734a4b6ea408848d7e8  docs/07_OBJETOS_CRAFTEO.md
+f6ba08d4715916bbe6ff74a49e72e4d8c1d8607e79aa869251bbaa8d4ae7e88d  docs/08_COMBATE_BALANCE.md
+25291a28d1b8d5df73cd89e8ab5edeea7f7a6d6a0252d4f3a6b22eb672cedade  docs/09_ENDGAME_UX.md
+3819784bc0959f00463c14393ac97f2a8cf525f18c486bbc259104ffeaab6a5d  docs/10_ARQUITECTURA_GODOT_WEB.md
+3915ee72b96468ea5c75886856d5f6b8dd0615474a3d3b31726b86cfebea49da  docs/11_ROADMAP.md
+b51ad246f80c56ed883abc5a7ce475f6de4c783be8cdda28ececa68be6cb1d71  docs/12_QA_ACEPTACION.md
+ed7b762a2ec895b059314fd2c4bda6da41d21a47cae59717200ede1ac0f805f3  docs/13_REFERENCIAS.md
+5ef9642aaff6aae29c5c69b6e4d5691b28d9575a826e6a73251379431e172d3c  docs/14_DECISIONES.md
+671f5c7c10654b8548d510ba0fe685ab2d71854da3d088f5133c324f98a7e4f4  docs/15_MUERTE_REAPARICION.md
+5a7bde91908c3ee3efb2fa70b6eea0243dfe2fb471ea294b3b35638aa2661d0e  docs/16_ECO_Y_WARD.md
+eca64e0dcd9eda7f4fa86dc7358f064bcf8c3b3ae1ddf44dbcf153ce51f42af0  docs/18_ETAPA_PREPARATORIA.md
+fda05387ee95914a5a9b706b7bdbf493e4f587eac1dd95cbd7a951794593bf29  docs/19_VERTICAL_SLICE.md
+659a90f9da01ffda14834bd9b2d2219f47f767db5fe2751a6b3d0303e1855ea6  export_presets.cfg
+da335e22a03748f0d24a2df79d880ecca9d5cac56e629f668c56068dd2d75743  icon.svg
+bbe520b292c9dac6871c717eb5513f266e241d08b623214d01da355f9cc82d11  project.godot
+a44fb68da79505d1b0baf25b186df7c4091ef3c24f4528744c9885ca1d5fc78e  scenes/actors/player/player.tscn
+5c4bc0e6e00be70dc445aa48d54ee34287551d7220c7954b03c5e0c1f43a52a5  scenes/bootstrap/main.tscn
+6888373adfcaddc668b0038ef67ea79c5e781ad4491fb8a9def511af5fa63e31  schemas/README.md
+cd5e137699f72724fe64cc27b86552a18f0d212396bb7c4f947e2469d7bfc76d  schemas/ability.schema.json
+393f4f8418a6ba01f971eb1a9c3980f749af3d8f3110278eb023ea7e31932bd4  schemas/affix-definition.schema.json
+e744fd8880326e033b4d70a927405d6b8f7b92af8e4e7a717889ddbf09d41340  schemas/build.schema.json
+850d4096c4f0e0e85258619684d650592107b05efcf3a7ed0cbb5637138dd012  schemas/conduit.schema.json
+3c2165a70d7e903862a54272838a7fa8c89db0c8a0fc00b8a42c4b3bb98e9286  schemas/enemy.schema.json
+5569237b827e0df9e5b2e762cab0097ee6a4c74bce3ac0c5e113b5cdf74c2858  schemas/examples-negative/ability_conversion_ciclo.json
+3b55fcb839ff706c37d0ebee51e9062b55ddec83ceeff113a7198164f40157af  schemas/examples-negative/ability_conversion_suma_mas_1.json
+cb0ded3eb60e427e8924578e9195c097012815f8bc93450d960e6c85fc4c8989  schemas/examples-negative/ability_fracciones_suman_mas_1.json
+4b68a21cc62387b3ba2b591384553d32ea03f98457f11d60ab13c02365b9e235  schemas/examples-negative/ability_nodo_duplicado.json
+27715e22ca33b8b440c92c2b39ada3fc15798b8d10b5c50b4d5fa8ade71d2348  schemas/examples-negative/ability_requires_inexistente.json
+52b9ca366f2b85d674667d0f5fc397ebbd591f9722cfce503c60de8cb2006313  schemas/examples-negative/ability_tag_fuera_de_registro.json
+db0cf3cad8af23cf848f2c1f99639192596d669229f103d9b1b9c37d07acf786  schemas/examples-negative/ability_tipo_duplicado.json
+4b66465020996b6c8b166407d87744ec35fd3e122b5992f33fce5efe266669b2  schemas/examples-negative/affix_tiers_desordenados.json
+73cf1a052849ae069fd0333b1a108f90681444bcbb5feb29cd74e1a233618d66  schemas/examples-negative/build_conducto_incompatible.json
+0915045eae059aab5200c5f4019989a2fa79e9ce92cad407db546ad550e8bf32  schemas/examples-negative/build_seis_habilidades.json
+fa0ceaddbab9d1029bb0990d62eb0192fba3d364b372834eaab5b65013b90e59  schemas/examples-negative/build_slot_duplicado.json
+9678276e76f0f9aaf9c22e06880272d17e4094a990d959f12a19764655bd66d4  schemas/examples-negative/build_transformacion_inexistente.json
+1d09fcc24bb75d2e5473ab63cc9f5c44fb6e3498913e8c32d4b22c8cbff04bcc  schemas/examples-negative/item_definicion_desconocida.json
+b048ff883759b4d46cc4342c89e524ebca0b0fa78f4099de8b5b6b37ad0af9fb  schemas/examples-negative/item_roll_fuera_de_tier.json
+5c1c0fea1b308c33fa467f55076e393260308f17c14437333d07a5faf0a31105  schemas/examples-negative/item_tres_prefijos.json
+b34ac6465dfd145885b075edf458ff1b5e86512425612fca31775d51af153b47  schemas/examples-negative/manifest.json
+6362050c1660e0e1705c6b4521f0da63ca0c24e2bfa2faf3746f4d0aa1c319e3  schemas/examples/ability_arco_tempestuoso.json
+48e8bb0cdc86b81cadcd0971a7d12f6f6a999d52e07bd05f0463eac5998b4817  schemas/examples/ability_estocada_de_ancla.json
+a9c4a36b797739a564192a8d8006ce46d3fbe67a45e441f297b93f240acbbda9  schemas/examples/ability_flecha_de_sal.json
+410a3f176f84c4631951b052cb3b4ec47027afd79174e6d188d78fa627dd051e  schemas/examples/ability_juicio_del_bastion.json
+327417ff85f703ab0c5eebac0c343f7ca6f8eba3b3615e6ec290f5377ad10e4f  schemas/examples/ability_lazo_de_espinas.json
+de72125052d4a38e25742ab254e2266dbe816b122ba9219c99dd68ce13d833ae  schemas/examples/ability_pliegue_nulo.json
+f3467ec5296c8d4f4fe1638ddb44a175152f0ae81b1b24c09cf64c2ae947782c  schemas/examples/ability_totem_de_vigilia.json
+c1c06b671917ccc9531b1bf13e08e3a00dc893279ef53d175ae315e09d5f2bf8  schemas/examples/ability_trampa_de_hilo.json
+32355c9c1b2268d1c7a3c7a1abc391dc79a57997d3e04381110223b195d3d39c  schemas/examples/affix_resistencia_fuego.json
+671c2e453ec9eda70a2790dbf9d5c411a1e9d6a5737d3b6cc4436a42d69eaa70  schemas/examples/affix_vida_plana.json
+3a7db6e8b2b63567533dad05af23c5b99d90b5742c387fed21f5160566a699f6  schemas/examples/build_custodio_temprano.json
+fe8180d11a60c6fe99f84b7ff843b24c5235789daa2b8441bde970411de64008  schemas/examples/conduit_aguja_gemela.json
+4e471ca7d3bde3b70b3426114e4747f021406ce45aa55f050cf721120aa2080e  schemas/examples/conduit_refran.json
+2cd27145ef0097fecd1c167455984f10529b9c589aff2844e9c056e28a590552  schemas/examples/enemy_bruto_salitre.json
+75603bf48620bb1395f6cc62b55a56c2ad73c707159b0ff702e6cfeab7f8144f  schemas/examples/enemy_campanero_ciego.json
+89ebd6a75669f311f0419d0f981053ae4affe3a7e35dcaf1043020ce40a1f67e  schemas/examples/enemy_heraldo_bruto.json
+8455ec855824440373cb4e54d75aa535503b85c063a693dc5bc0afa441191545  schemas/examples/enemy_hostigador_sal.json
+bb16860650722396a4b6a7a7386c6fd6b99546cac2d6012d9d2c12b6f21af579  schemas/examples/item-definition_anillo_base.json
+efb390000558ed8d1cb5c244bcf8386ef5ec39e24be12d3bcfd6a3a108bcec77  schemas/examples/item-definition_mandoble_base.json
+b5230d994292af48bcb2a6f3cc3e8684a9f161d0416a142f360c29118e9fb15a  schemas/examples/item_item_anillo_reliquia_001.json
+c7f432396ecc12eb5cca6adb0fb1f26de9f8d108e1f4119749d3d7d87eb49b5f  schemas/examples/item_item_mandoble_001.json
+f4229fd610ba291136d1ff7ae7796a2b0a2480b139a99e3d582c2f55cbe84640  schemas/item-definition.schema.json
+987b47382211b23117b141548bbe861b2378cad45f9bc40c2b3cca8d7e890fa4  schemas/item.schema.json
+718517b25f8d43ddc37b525c375273c62e5625577d0ffc39e0da9884571555bc  scripts/bootstrap/arena_visual.gd
+0258d0b242c627d53141b9821c00712f0ec19c7a8c1b5f69924243342c766e28  scripts/bootstrap/bootstrap.gd
+39c4a6a02df782ad06474ef619d3d4f65f6a41831dbf7ba75f2f6b204eed3ca3  scripts/gameplay/combat/damage_resolver.gd
+0e5d8ff0a39c6659800d8c70790dbcfcdc7a0da92809300fe19084703260101e  scripts/gameplay/player/player_controller.gd
+deb5fd8aaeff4ca361cdac827cbae353b836dd4a0f763eed06f23d74d0fc0e19  skills/arpg-qa-balance/SKILL.md
+3144e7f0aacc193b7b62a83cf22be633ec1d284b3f585954f39cc049c812881d  skills/arpg-systems-designer/SKILL.md
+7921a9aac43ee9c8a2826fe50cadd4e59921b323d62648b6035977294163f936  skills/browser-performance-qa/SKILL.md
+4d99f0872314e4315ace865ce4a4697a3f2a129c8a327f6ae1a62a234e2a7555  skills/build-itemization-designer/SKILL.md
+eddaa00b05a45e013cc528ad4a51c38303e324346a17a17b0972448541a5011a  skills/combat-skill-designer/SKILL.md
+a4044a0a060db5eaefadc2c91a32a962afe88aa5563a53fce5849c69972ae072  skills/game-director/SKILL.md
+78c9048f7d4fbc0f1cd8d79ac35765ff8f397d71eba25a32cfdc87c39667ab7a  skills/godot-architect/SKILL.md
+0012db80dc4b24de27ecc35512bff0612e5253f140f0b4eeddb1a7005078855c  skills/godot-gameplay-implementer/SKILL.md
+c8280c4ea466d44cce71918ee99577f8e0cac3a16cb2ae03809cf1526ee13868  skills/narrative-world-designer/SKILL.md
+7345cf70266a2919fa287272246e43e4ad48ce9c7aeda29e782e63cc0ab3e88c  templates/CHANGE_PROPOSAL.md
+3af02942ded11805b8d42825eeb65bc926784d7d3badc2b5bce47192d6c2a829  templates/PLAYTEST_REPORT.md
+b65ad33dc5deb137787cc2c4ca36cb4b762f4d4a816d3c04310d89448a35a639  tests/movement_test.tscn
+487050826006314047090c1344058b6373408e126c2d52ffa9340ebecbfdd68f  tests/test_damage_resolver.gd
+1d2e69e3f8d610b15eb8e5d69fba3d0353d12502fafd00fce8f800184e8bfb6b  tests/test_player_movement.gd
+cb5f485a410cbf95eb7e92cd5ea8b1b7347cc254f0acffad33854ed651bc19ac  tools/browser_probe.py
+199e231f62921434e2150ee867105daf15018d151806f82364c2b59298009f9e  tools/validate_data.py
 
-- `.github/workflows/pre05.yml` — 7021 bytes — SHA256 `21df8523c80bb944`
-- `.gitignore` — 124 bytes — SHA256 `a0de76e63b84f5ac`
-- `AGENTS.md` — 6606 bytes — SHA256 `b4eb3d8585d7b18f`
-- `AUDITORIA_FASE_10.md` — 42150 bytes — SHA256 `149f00aedaca409b`
-- `MANIFEST.md` — 1711 bytes — SHA256 `656f8a363e061b27`
-- `PROMPT_MAESTRO.md` — 4841 bytes — SHA256 `8f42005f122948a6`
-- `README.md` — 4096 bytes — SHA256 `dbb47264558d7deb`
-- `docs/01_VISION.md` — 4841 bytes — SHA256 `e64153554b561ad3`
-- `docs/02_GDD.md` — 6489 bytes — SHA256 `9fa560e6e84343da`
-- `docs/03_NARRATIVA.md` — 6555 bytes — SHA256 `fcd881789529e863`
-- `docs/04_CLASES_BUILDS.md` — 8230 bytes — SHA256 `bf7a91a74167134d`
-- `docs/05_SISTEMA_HABILIDADES.md` — 5643 bytes — SHA256 `af0f969bf12ec0f5`
-- `docs/06_CATALOGO_HABILIDADES.md` — 16605 bytes — SHA256 `282df2a4e86e4307`
-- `docs/07_OBJETOS_CRAFTEO.md` — 5840 bytes — SHA256 `df02a3e46cab9835`
-- `docs/08_COMBATE_BALANCE.md` — 7307 bytes — SHA256 `f6ba08d4715916bb`
-- `docs/09_ENDGAME_UX.md` — 4560 bytes — SHA256 `25291a28d1b8d5df`
-- `docs/10_ARQUITECTURA_GODOT_WEB.md` — 7409 bytes — SHA256 `3819784bc0959f00`
-- `docs/11_ROADMAP.md` — 4586 bytes — SHA256 `8b4324cad797889b`
-- `docs/12_QA_ACEPTACION.md` — 4061 bytes — SHA256 `b51ad246f80c56ed`
-- `docs/13_REFERENCIAS.md` — 6910 bytes — SHA256 `ed7b762a2ec895b0`
-- `docs/14_DECISIONES.md` — 4013 bytes — SHA256 `5ef9642aaff6aae2`
-- `docs/15_MUERTE_REAPARICION.md` — 6607 bytes — SHA256 `671f5c7c10654b85`
-- `docs/16_ECO_Y_WARD.md` — 8816 bytes — SHA256 `5a7bde91908c3ee3`
-- `docs/18_ETAPA_PREPARATORIA.md` — 14357 bytes — SHA256 `eca64e0dcd9eda7f`
-- `export_presets.cfg` — 1023 bytes — SHA256 `659a90f9da01ffda`
-- `icon.svg` — 283 bytes — SHA256 `da335e22a03748f0`
-- `project.godot` — 3543 bytes — SHA256 `bbe520b292c9dac6`
-- `scenes/actors/player/player.tscn` — 538 bytes — SHA256 `a44fb68da79505d1`
-- `scenes/bootstrap/main.tscn` — 2033 bytes — SHA256 `5c4bc0e6e00be70d`
-- `schemas/README.md` — 6320 bytes — SHA256 `78140ccd61759bbf`
-- `schemas/ability.schema.json` — 6963 bytes — SHA256 `cd5e137699f72724`
-- `schemas/affix-definition.schema.json` — 1963 bytes — SHA256 `393f4f8418a6ba01`
-- `schemas/build.schema.json` — 2101 bytes — SHA256 `e744fd8880326e03`
-- `schemas/conduit.schema.json` — 2084 bytes — SHA256 `850d4096c4f0e0e8`
-- `schemas/examples/ability_arco_tempestuoso.json` — 2453 bytes — SHA256 `6362050c1660e0e1`
-- `schemas/examples/ability_estocada_de_ancla.json` — 2576 bytes — SHA256 `48e8bb0cdc86b81c`
-- `schemas/examples/ability_flecha_de_sal.json` — 2531 bytes — SHA256 `a9c4a36b797739a5`
-- `schemas/examples/ability_juicio_del_bastion.json` — 2495 bytes — SHA256 `410a3f176f84c463`
-- `schemas/examples/ability_lazo_de_espinas.json` — 2402 bytes — SHA256 `327417ff85f703ab`
-- `schemas/examples/ability_pliegue_nulo.json` — 2456 bytes — SHA256 `de72125052d4a38e`
-- `schemas/examples/ability_totem_de_vigilia.json` — 2556 bytes — SHA256 `f3467ec5296c8d4f`
-- `schemas/examples/ability_trampa_de_hilo.json` — 2476 bytes — SHA256 `c1c06b671917ccc9`
-- `schemas/examples/affix_resistencia_fuego.json` — 700 bytes — SHA256 `32355c9c1b2268d1`
-- `schemas/examples/affix_vida_plana.json` — 642 bytes — SHA256 `671c2e453ec9eda7`
-- `schemas/examples/build_custodio_temprano.json` — 726 bytes — SHA256 `3a7db6e8b2b63567`
-- `schemas/examples/conduit_aguja_gemela.json` — 441 bytes — SHA256 `fe8180d11a60c6fe`
-- `schemas/examples/conduit_refran.json` — 473 bytes — SHA256 `4e471ca7d3bde3b7`
-- `schemas/examples/item-definition_anillo_base.json` — 229 bytes — SHA256 `bb16860650722396`
-- `schemas/examples/item-definition_mandoble_base.json` — 334 bytes — SHA256 `efb390000558ed8d`
-- `schemas/examples/item_item_anillo_reliquia_001.json` — 398 bytes — SHA256 `b5230d994292af48`
-- `schemas/examples/item_item_mandoble_001.json` — 474 bytes — SHA256 `c7f432396ecc12eb`
-- `schemas/examples-negative/ability_conversion_ciclo.json` — 2847 bytes — SHA256 `5569237b827e0df9`
-- `schemas/examples-negative/ability_conversion_suma_mas_1.json` — 2783 bytes — SHA256 `3b55fcb839ff706c`
-- `schemas/examples-negative/ability_fracciones_suman_mas_1.json` — 2641 bytes — SHA256 `cb0ded3eb60e427e`
-- `schemas/examples-negative/ability_nodo_duplicado.json` — 2756 bytes — SHA256 `4b68a21cc62387b3`
-- `schemas/examples-negative/ability_requires_inexistente.json` — 2590 bytes — SHA256 `27715e22ca33b8b4`
-- `schemas/examples-negative/ability_tag_fuera_de_registro.json` — 2481 bytes — SHA256 `52b9ca366f2b85d6`
-- `schemas/examples-negative/ability_tipo_duplicado.json` — 2645 bytes — SHA256 `db0cf3cad8af23cf`
-- `schemas/examples-negative/affix_tiers_desordenados.json` — 642 bytes — SHA256 `4b66465020996b6c`
-- `schemas/examples-negative/build_conducto_incompatible.json` — 756 bytes — SHA256 `73cf1a052849ae06`
-- `schemas/examples-negative/build_seis_habilidades.json` — 826 bytes — SHA256 `0915045eae059aab`
-- `schemas/examples-negative/build_slot_duplicado.json` — 726 bytes — SHA256 `fa0ceaddbab9d102`
-- `schemas/examples-negative/build_transformacion_inexistente.json` — 750 bytes — SHA256 `9678276e76f0f9aa`
-- `schemas/examples-negative/item_definicion_desconocida.json` — 483 bytes — SHA256 `1d09fcc24bb75d2e`
-- `schemas/examples-negative/item_roll_fuera_de_tier.json` — 476 bytes — SHA256 `b048ff883759b4d4`
-- `schemas/examples-negative/item_tres_prefijos.json` — 729 bytes — SHA256 `5c1c0fea1b308c33`
-- `schemas/examples-negative/manifest.json` — 1680 bytes — SHA256 `b34ac6465dfd1458`
-- `schemas/item-definition.schema.json` — 1690 bytes — SHA256 `f4229fd610ba2911`
-- `schemas/item.schema.json` — 1981 bytes — SHA256 `987b47382211b231`
-- `scripts/bootstrap/arena_visual.gd` — 736 bytes — SHA256 `718517b25f8d43dd`
-- `scripts/bootstrap/bootstrap.gd` — 3418 bytes — SHA256 `0258d0b242c627d5`
-- `scripts/gameplay/combat/damage_resolver.gd` — 14979 bytes — SHA256 `39c4a6a02df782ad`
-- `scripts/gameplay/player/player_controller.gd` — 1285 bytes — SHA256 `0e5d8ff0a39c6659`
-- `skills/arpg-qa-balance/SKILL.md` — 1324 bytes — SHA256 `deb5fd8aaeff4ca3`
-- `skills/arpg-systems-designer/SKILL.md` — 1624 bytes — SHA256 `3144e7f0aacc193b`
-- `skills/browser-performance-qa/SKILL.md` — 1438 bytes — SHA256 `7921a9aac43ee9c8`
-- `skills/build-itemization-designer/SKILL.md` — 1461 bytes — SHA256 `4d99f0872314e431`
-- `skills/combat-skill-designer/SKILL.md` — 1615 bytes — SHA256 `eddaa00b05a45e01`
-- `skills/game-director/SKILL.md` — 1645 bytes — SHA256 `a4044a0a060db5ea`
-- `skills/godot-architect/SKILL.md` — 1384 bytes — SHA256 `78c9048f7d4fbc0f`
-- `skills/godot-gameplay-implementer/SKILL.md` — 1508 bytes — SHA256 `0012db80dc4b24de`
-- `skills/narrative-world-designer/SKILL.md` — 1379 bytes — SHA256 `c8280c4ea466d44c`
-- `templates/CHANGE_PROPOSAL.md` — 757 bytes — SHA256 `7345cf70266a2919`
-- `templates/PLAYTEST_REPORT.md` — 684 bytes — SHA256 `3af02942ded11805`
-- `tests/movement_test.tscn` — 181 bytes — SHA256 `b65ad33dc5deb137`
-- `tests/test_damage_resolver.gd` — 11874 bytes — SHA256 `4870508260063140`
-- `tests/test_player_movement.gd` — 2034 bytes — SHA256 `1d2e69e3f8d610b1`
-- `tools/browser_probe.py` — 6748 bytes — SHA256 `cb5f485a410cbf95`
-- `tools/validate_data.py` — 15004 bytes — SHA256 `d037e630a7b35dd6`
+Total: 96 archivos (VS-00). El propio CHECKSUMS.md no se lista.
