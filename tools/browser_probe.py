@@ -82,7 +82,11 @@ def run_browser(pw, kind: str) -> None:
             extra["firefox_user_prefs"] = {
                 "gfx.webrender.software": True,
                 "webgl.force-enabled": True,
+                "webgl.disabled": False,
+                "gfx.canvas.accelerated": False,
+                "layers.acceleration.force-enabled": False,
             }
+            extra["env"] = {"LIBGL_ALWAYS_SOFTWARE": "1"}
         context = launcher.launch_persistent_context(str(profile), headless=True, **extra)
         try:
             page = context.pages[0] if context.pages else context.new_page()
