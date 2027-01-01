@@ -35,9 +35,9 @@ const TEX_GUARD_WAVE: Texture2D = preload(
 	"res://assets/art/vfx/guard_wave.png"
 )
 
-const CANVAS_SIZE := Vector2(640, 512)
-const FEET_Y := 482.0
-const SPRITE_SCALE := 0.115
+const CANVAS_SIZE := Vector2(448, 358)
+const FEET_Y := 337.0
+const SPRITE_SCALE := 0.164
 
 var _player: PlayerController = null
 var _sprite: AnimatedSprite2D = null

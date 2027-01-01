@@ -1,9 +1,6 @@
 # 22 — Dirección artística: reconstrucción mediante generación de imágenes
 
-Estado: **ART-01 fijada; ART-02 (escenario) producida e integrada en esta 
-  entrega parcial. Props puntuales, personajes, VFX e iconos: pendientes de 
-  la siguiente ronda de generación (límite de 10 imágenes por turno de la 
-  herramienta; ver §7).**
+Estado: **completada (ART-01…ART-06) en esta rama; pendiente de PR/merge y de confirmacion visual del usuario (ver §7).**
 Sustituye la decisión de presentación de `docs/21` (arte procedural por
 geometría en GDScript), rechazada por el usuario. No sustituye la
 arquitectura jugable de docs/21: jerarquía Background/Actors, fuente
@@ -110,3 +107,26 @@ sigue el fade del controlador). Los dibujos procedurales de enemigo
 se retiraron. Pendiente: VFX e iconos/panel de UI (ronda 4) y la
 optimización/QA de ART-06; el HUD conserva su visual de docs/21
 hasta entonces.
+
+### Cierre ART-04…ART-06 (ronda 4)
+
+- **VFX generados e integrados:** `hit_spark` (partículas al dañar),
+  `salt_burst` (estallido al morir), `guard_wave` (onda al ganar
+  Guardia) y `ritual_circle` (recortado a su anillo central; sello
+  del refugio en `floor.gd`). En los bursts se aplico un pase extra
+  de limpieza de flecos magenta tras el chroma-key.
+- **UI generada e integrada:** iconos `icon_basic/estocada/dodge` en
+  `AbilityIcon` y marco `panel_frame` como `StyleBoxTexture`
+  nine-slice (50/48) de todos los paneles del HUD. Sin texto en las
+  imagenes: teclas, cifras, barras y cooldowns siguen nativos.
+- **ART-05 composición:** suelo/fondo/arquitectura/props/personajes/
+  VFX cumplen las capas de §4 con el centro de la arena despejado;
+  las huellas de colision no cambian (docs/21 §4 sigue vigente).
+- **ART-06 optimización:** lienzos de personaje reducidos a
+  448×358 (Custodio/Hostigador) y 512×427 (Bruto) con pivotes y
+  escalas corregidos en ambos visuales; `assets/art/reference/*`
+  excluido del export (`exclude_filter`). Tamano del `web-export`
+  verificado en CI (ver el informe de la PR).
+- **QA:** tests headless + sonda de navegador (movimiento, combate,
+  persistencia, capturas) en verde en CI; las capturas quedan como
+  artefacto `browser-screenshots-*` de la corrida.

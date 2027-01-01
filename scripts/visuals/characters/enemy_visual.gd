@@ -120,15 +120,15 @@ func _ensure_sprite() -> void:
 	_sprite.centered = false
 	var frames := SpriteFrames.new()
 	if role == "brute":
-		_sprite.offset = Vector2(-384, -610)
-		_sprite.scale = Vector2(0.125, 0.125)
+		_sprite.offset = Vector2(-256, -407)
+		_sprite.scale = Vector2(0.187, 0.187)
 		_bar_top = -92.0
 		_add_anim(frames, "idle", BRUTE_IDLE, true)
 		_add_anim(frames, "attack", BRUTE_ATTACK, false)
 		_add_anim(frames, "dead", BRUTE_DEAD, false)
 	else:
-		_sprite.offset = Vector2(-320, -482)
-		_sprite.scale = Vector2(0.105, 0.105)
+		_sprite.offset = Vector2(-224, -337)
+		_sprite.scale = Vector2(0.15, 0.15)
 		_bar_top = -58.0
 		_add_anim(frames, "idle", STALKER_IDLE, true)
 		_add_anim(frames, "attack", STALKER_ATTACK, false)
