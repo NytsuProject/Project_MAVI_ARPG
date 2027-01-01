@@ -100,8 +100,11 @@ Generado e integrado hasta la fecha (registro completo en
   Integrados en `floor.gd`, `visual_obstacle.gd` y props exteriores.
 
 Descartado como uso previsto (reutilizado con otro rol): ver arriba.
-Pendiente de generar en la siguiente ronda: props de detalle
-(cristales, ancla, coral, estatua, lámpara), Custodio/Hostigador/
-Bruto con sprites por estado, VFX e iconos/panel de UI. Hasta
-entonces, personajes y HUD conservan su visual de docs/21; es un
-estado intermedio honesto, no la entrega final.
+Ronda 2 (esta entrega): los 5 props de detalle y el Custodio por
+estados (carrera/ataque/estocada/esquiva) están generados,
+revisados e integrados —el jugador ya usa sprites con volteo por
+apuntado y estelas de esquiva (`player_visual.gd`). La primera pose
+de reposo se descartó (fondo de escena no recortable) y `run` cubre
+el reposo interinamente. Pendiente: reposo/impacto/muerte del
+Custodio, Hostigador/Bruto con sprites, VFX e iconos/panel de UI;
+enemigos y HUD conservan su visual de docs/21 hasta entonces.

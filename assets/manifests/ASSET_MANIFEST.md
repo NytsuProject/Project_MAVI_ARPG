@@ -29,6 +29,16 @@ decoración exterior, donde el resultado es coherente. Si se quiere un
 monolito único o una columna vertical, se regeneran en la ronda
 siguiente (ver Prompts).
 
+| ART-DEC-01 | `assets/art/environment/props/salt_crystals.png` | 384×384 | Sí | Decoración perimetral interior (x2) | Generado, revisado, integrado |
+| ART-DEC-02 | `assets/art/environment/props/rusted_anchor.png` | 384×384 | Sí | Decoración sureste interior | Generado, revisado, integrado |
+| ART-DEC-03 | `assets/art/environment/props/coral_cluster.png` | 384×384 | Sí | Decoración noroeste interior | Generado, revisado, integrado |
+| ART-DEC-04 | `assets/art/environment/props/statue_fragment.png` | 384×384 | Sí | Decoración exterior oeste (monumental) | Generado, revisado, integrado |
+| ART-DEC-05 | `assets/art/environment/props/ritual_lamp.png` | 384×384 | Sí | Decoración oeste interior (luz turquesa) | Generado, revisado, integrado |
+| ART-CHA-01 | `assets/art/characters/custodian/custodian_run.png` | 640×512 | Sí | Custodio: carrera y reposo interino (ver descartes) | Generado, revisado, integrado |
+| ART-CHA-02 | `assets/art/characters/custodian/custodian_attack.png` | 640×512 | Sí | Custodio: ataque básico | Generado, revisado, integrado |
+| ART-CHA-03 | `assets/art/characters/custodian/custodian_lunge.png` | 640×512 | Sí | Custodio: Estocada | Generado, revisado, integrado |
+| ART-CHA-04 | `assets/art/characters/custodian/custodian_dodge.png` | 640×512 | Sí | Custodio: esquiva (+ estelas) | Generado, revisado, integrado |
+
 ## Prompts (resumen por familia)
 
 - **ART-REF-01:** arena circular de ruinas marítimas inundadas vista
@@ -55,6 +65,7 @@ siguiente (ver Prompts).
 |---|---|
 | `column_tall` como columna vertical | La generación la entregó tumbada en diagonal y tocando el borde del encuadre; se reutiliza como columna caída decorativa |
 | `monolith` como obstáculo único | La generación entregó dos losas separadas; se reutiliza como pareja decorativa exterior |
+| `custodian_idle.png` (1ª generación; eliminada) | Fondo de escena púrpura no recortable (el chroma no lo separa): se regenera en la siguiente ronda; `run` cubre el reposo interinamente |
 | `floor_base.png` (generado y descartado; no se conserva en el repo) | Su patrón de medallones/compases repetido se lee como mosaico decorativo demasiado regular para el suelo base |
 
 ## Pendiente de generar (siguiente ronda)
@@ -63,11 +74,9 @@ El límite de la herramienta es de 10 imágenes por turno; esta entrega
 quedó en el lote de escenario. Pendiente, con el mismo prompt
 compartido y la referencia ART-REF-01:
 
-- Props: `props/salt_crystals.png`, `props/rusted_anchor.png`,
-  `props/coral_cluster.png`, `props/statue_fragment.png`,
-  `props/ritual_lamp.png` (el lote que falló por el límite).
-- Personajes: Custodio (reposo/carrera/ataque/estocada/esquiva/
-  impacto/muerte) en `characters/custodian/`; Hostigador de Sal
+- Custodio: regenerar reposo (`custodian_idle.png`, descartado) e
+  impacto/muerte (`custodian_hurt.png`, `custodian_dead.png`).
+- Enemigos: Hostigador de Sal
   (reposo/ataque/muerte) en `characters/enemies/salt_stalker/`;
   Bruto de Salitre (reposo/ataque/muerte) en
   `characters/enemies/salt_brute/`.

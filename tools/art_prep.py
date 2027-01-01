@@ -28,7 +28,13 @@ MAGENTA = np.array([255.0, 0.0, 255.0])
 
 
 def key_magenta(im: Image.Image) -> Image.Image:
-    """RGBA con alpha desde la distancia al magenta + desparramado."""
+    """RGBA con alpha desde la distancia al magenta + desparramado.
+
+    Si la imagen ya trae transparencia real (min alpha < 250), se
+    respeta tal cual: reprocesar un sprite ya listo lo arruinaría.
+    """
+    if im.mode == "RGBA" and im.getchannel("A").getextrema()[0] < 250:
+        return im.convert("RGBA")
     rgb = np.asarray(im.convert("RGB")).astype(np.float32)
     dist = np.sqrt(((rgb - MAGENTA) ** 2).sum(axis=2))
     # Fondo casi puro: dist ~0-55; bordes mezclados: 55-160; objeto: >160.
