@@ -100,11 +100,13 @@ Generado e integrado hasta la fecha (registro completo en
   Integrados en `floor.gd`, `visual_obstacle.gd` y props exteriores.
 
 Descartado como uso previsto (reutilizado con otro rol): ver arriba.
-Ronda 2 (esta entrega): los 5 props de detalle y el Custodio por
-estados (carrera/ataque/estocada/esquiva) están generados,
-revisados e integrados —el jugador ya usa sprites con volteo por
-apuntado y estelas de esquiva (`player_visual.gd`). La primera pose
-de reposo se descartó (fondo de escena no recortable) y `run` cubre
-el reposo interinamente. Pendiente: reposo/impacto/muerte del
-Custodio, Hostigador/Bruto con sprites, VFX e iconos/panel de UI;
-enemigos y HUD conservan su visual de docs/21 hasta entonces.
+Ronda 2: los 5 props de detalle y el Custodio (carrera/ataque/
+estocada/esquiva) generados e integrados; la primera pose de reposo
+se descartó (fondo de escena no recortable).
+Ronda 3 (esta entrega): Custodio completo (reposo regenerado,
+impacto y muerte) y Hostigador/Bruto con sprites por rol integrados
+en `enemy_visual.gd` (telegráfico y barras se conservan; la muerte
+sigue el fade del controlador). Los dibujos procedurales de enemigo
+se retiraron. Pendiente: VFX e iconos/panel de UI (ronda 4) y la
+optimización/QA de ART-06; el HUD conserva su visual de docs/21
+hasta entonces.

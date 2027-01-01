@@ -34,10 +34,19 @@ siguiente (ver Prompts).
 | ART-DEC-03 | `assets/art/environment/props/coral_cluster.png` | 384×384 | Sí | Decoración noroeste interior | Generado, revisado, integrado |
 | ART-DEC-04 | `assets/art/environment/props/statue_fragment.png` | 384×384 | Sí | Decoración exterior oeste (monumental) | Generado, revisado, integrado |
 | ART-DEC-05 | `assets/art/environment/props/ritual_lamp.png` | 384×384 | Sí | Decoración oeste interior (luz turquesa) | Generado, revisado, integrado |
-| ART-CHA-01 | `assets/art/characters/custodian/custodian_run.png` | 640×512 | Sí | Custodio: carrera y reposo interino (ver descartes) | Generado, revisado, integrado |
+| ART-CHA-00 | `assets/art/characters/custodian/custodian_idle.png` | 640×512 | Sí | Custodio: reposo (2ª generación, misma silueta) | Generado, revisado, integrado |
+| ART-CHA-01 | `assets/art/characters/custodian/custodian_run.png` | 640×512 | Sí | Custodio: carrera | Generado, revisado, integrado |
 | ART-CHA-02 | `assets/art/characters/custodian/custodian_attack.png` | 640×512 | Sí | Custodio: ataque básico | Generado, revisado, integrado |
 | ART-CHA-03 | `assets/art/characters/custodian/custodian_lunge.png` | 640×512 | Sí | Custodio: Estocada | Generado, revisado, integrado |
 | ART-CHA-04 | `assets/art/characters/custodian/custodian_dodge.png` | 640×512 | Sí | Custodio: esquiva (+ estelas) | Generado, revisado, integrado |
+| ART-CHA-05 | `assets/art/characters/custodian/custodian_hurt.png` | 640×512 | Sí | Custodio: impacto | Generado, revisado, integrado |
+| ART-CHA-06 | `assets/art/characters/custodian/custodian_dead.png` | 640×512 | Sí | Custodio: muerte (tendida) | Generado, revisado, integrado |
+| ART-ENE-01 | `assets/art/characters/enemies/salt_stalker/salt_stalker_idle.png` | 640×512 | Sí | Hostigador de Sal: reposo | Generado, revisado, integrado |
+| ART-ENE-02 | `assets/art/characters/enemies/salt_stalker/salt_stalker_attack.png` | 640×512 | Sí | Hostigador de Sal: ataque (doble hoja) | Generado, revisado, integrado |
+| ART-ENE-03 | `assets/art/characters/enemies/salt_stalker/salt_stalker_dead.png` | 640×512 | Sí | Hostigador de Sal: cadáver (con fade del controlador) | Generado, revisado, integrado |
+| ART-ENE-04 | `assets/art/characters/enemies/salt_brute/salt_brute_idle.png` | 768×640 | Sí | Bruto de Salitre: reposo (escudo-losa + mazo) | Generado, revisado, integrado |
+| ART-ENE-05 | `assets/art/characters/enemies/salt_brute/salt_brute_attack.png` | 768×640 | Sí | Bruto de Salitre: ataque (mazo en alto) | Generado, revisado, integrado |
+| ART-ENE-06 | `assets/art/characters/enemies/salt_brute/salt_brute_dead.png` | 768×640 | Sí | Bruto de Salitre: cadáver (con fade del controlador) | Generado, revisado, integrado |
 
 ## Prompts (resumen por familia)
 
@@ -70,12 +79,15 @@ siguiente (ver Prompts).
 
 ## Pendiente de generar (siguiente ronda)
 
+Personajes completados en la ronda 3: Custodio con su set completo
+(reposo regenerado, carrera, básico, estocada, esquiva, impacto,
+muerte) y Hostigador/Bruto con reposo/ataque/cadáver integrados en
+`enemy_visual.gd` (los dibujos procedurales por rol se retiraron).
+
 El límite de la herramienta es de 10 imágenes por turno; esta entrega
 quedó en el lote de escenario. Pendiente, con el mismo prompt
 compartido y la referencia ART-REF-01:
 
-- Custodio: regenerar reposo (`custodian_idle.png`, descartado) e
-  impacto/muerte (`custodian_hurt.png`, `custodian_dead.png`).
 - Enemigos: Hostigador de Sal
   (reposo/ataque/muerte) en `characters/enemies/salt_stalker/`;
   Bruto de Salitre (reposo/ataque/muerte) en

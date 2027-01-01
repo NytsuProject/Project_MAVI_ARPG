@@ -1,19 +1,44 @@
 class_name EnemyVisual
 extends Node2D
-## Visual de enemigos (base comun). El controlador NO dibuja: solo lleva
-## la logica (FSM, movimiento, dano). Este nodo dibuja, en orden:
-## telegráfico (misma geometria que el impacto), cuerpo (delegado a
-## _draw_body segun rol en subclases), barra de vida y de stagger.
-##
-## Se reparte en _process con queue_redraw: hay muy pocos actores y el
-## cuerpo necesita animacion de locomocion; el coste es despreciable
-## frente al resto del frame (documentado en docs/21).
+## Visual de enemigos con sprites GENERADOS (docs/22, ART-03). El
+## controlador NO dibuja: lleva FSM/movimiento/daño (su fade de muerte
+## modula al sprite). Este nodo:
+##  - crea un AnimatedSprite2D con las poses del rol (Hostigador fino
+##    `salt_stalker_*` vs Bruto pesado `salt_brute_*`, lienzos con
+##    pivote en los pies, volteo por `flip_h` según el facing);
+##  - dibuja el telegráfico con la MISMA geometría que el impacto;
+##  - dibuja barras de vida/stagger diferenciadas por rol (docs/21 §6.5)
+##    por encima del sprite.
+## Los dibujos procedurales por rol (HarasserDrawing/BruteDrawing) se
+## retiraron: el cuerpo ya no se compone de primitivas.
+
+const STALKER_IDLE: Texture2D = preload(
+	"res://assets/art/characters/enemies/salt_stalker/salt_stalker_idle.png"
+)
+const STALKER_ATTACK: Texture2D = preload(
+	"res://assets/art/characters/enemies/salt_stalker/salt_stalker_attack.png"
+)
+const STALKER_DEAD: Texture2D = preload(
+	"res://assets/art/characters/enemies/salt_stalker/salt_stalker_dead.png"
+)
+const BRUTE_IDLE: Texture2D = preload(
+	"res://assets/art/characters/enemies/salt_brute/salt_brute_idle.png"
+)
+const BRUTE_ATTACK: Texture2D = preload(
+	"res://assets/art/characters/enemies/salt_brute/salt_brute_attack.png"
+)
+const BRUTE_DEAD: Texture2D = preload(
+	"res://assets/art/characters/enemies/salt_brute/salt_brute_dead.png"
+)
 
 var _enemy: EnemyController = null
+var _sprite: AnimatedSprite2D = null
+var _built_role: String = ""
 var _flash: float = 0.0
 var _walk_phase: float = 0.0
 var _elapsed: float = 0.0
 var _font: Font = null
+var _bar_top: float = -58.0
 
 
 func _ready() -> void:
@@ -35,31 +60,84 @@ func _process(delta: float) -> void:
 		_flash = maxf(_flash - delta, 0.0)
 	_elapsed += delta
 	_walk_phase += _enemy.velocity.length() * delta * 0.06
+	_ensure_sprite()
+	_update_sprite()
 	queue_redraw()
 
 
-## Color corporal por rol (las subclases lo especializan en _draw_body).
-func body_color() -> Color:
-	var color := Color(0.85, 0.45, 0.35)
-	match str(_enemy.def.get("role", "")):
-		"brute":
-			color = Color(0.75, 0.45, 0.25)
-		"boss":
-			color = Color(0.55, 0.3, 0.55)
+## Construye el sprite cuando el rol ya es conocido (la definición la
+## carga el controlador en su _ready, posterior al de los hijos).
+func _ensure_sprite() -> void:
+	if _sprite != null or _enemy == null or _enemy.def.is_empty():
+		return
+	var role := str(_enemy.def.get("role", ""))
+	_built_role = role
+	_sprite = AnimatedSprite2D.new()
+	_sprite.centered = false
+	var frames := SpriteFrames.new()
+	if role == "brute":
+		_sprite.offset = Vector2(-384, -610)
+		_sprite.scale = Vector2(0.125, 0.125)
+		_bar_top = -92.0
+		_add_anim(frames, "idle", BRUTE_IDLE, true)
+		_add_anim(frames, "attack", BRUTE_ATTACK, false)
+		_add_anim(frames, "dead", BRUTE_DEAD, false)
+	else:
+		_sprite.offset = Vector2(-320, -482)
+		_sprite.scale = Vector2(0.105, 0.105)
+		_bar_top = -58.0
+		_add_anim(frames, "idle", STALKER_IDLE, true)
+		_add_anim(frames, "attack", STALKER_ATTACK, false)
+		_add_anim(frames, "dead", STALKER_DEAD, false)
+	_sprite.sprite_frames = frames
+	add_child(_sprite)
+	_sprite.play("idle")
+
+
+func _add_anim(frames: SpriteFrames, anim: String, tex: Texture2D,
+		loop: bool) -> void:
+	frames.add_animation(anim)
+	frames.set_animation_loop(anim, loop)
+	frames.set_animation_speed(anim, 8.0)
+	frames.add_frame(anim, tex)
+
+
+func _update_sprite() -> void:
+	if _sprite == null:
+		return
+	_sprite.flip_h = _enemy.facing_dir.x < 0.0
+	var moving := _enemy.velocity.length() > 5.0
+	var bob := -absf(sin(_walk_phase * 2.0)) * 1.8 if moving \
+		else sin(_elapsed * 2.0) * 0.5
+	_sprite.position = Vector2(0, bob)
+	var anim := "idle"
+	match _enemy.state:
+		EnemyController.State.DEAD:
+			anim = "dead"
+		EnemyController.State.ATTACK:
+			anim = "attack"
+		_:
+			anim = "idle"
+	if _sprite.animation != anim:
+		_sprite.play(anim)
+	elif not _sprite.is_playing():
+		_sprite.play(anim)
+	# Flash de impacto y tinte de stagger sobre el sprite (la muerte la
+	# funde el modulate del controlador, no hace falta tocarlo aqui).
+	var mod := Color(1, 1, 1)
 	if _flash > 0.0:
-		color = color.lerp(
-			Color(1, 1, 1), clampf(_flash / 0.12, 0.0, 1.0) * 0.7
+		mod = mod.lerp(
+			Color(1.6, 1.45, 1.35), clampf(_flash / 0.12, 0.0, 1.0) * 0.7
 		)
 	if _enemy.state == EnemyController.State.STAGGER:
-		color = color.lerp(Color(1.0, 0.9, 0.4), 0.45)
-	return color
+		mod = mod.lerp(Color(1.3, 1.15, 0.6), 0.35)
+	_sprite.modulate = mod
 
 
 func _draw() -> void:
 	if _enemy == null or _enemy.stats == null or _enemy.health == null:
 		return
 	_draw_telegraph()
-	_draw_body()
 	_draw_bars()
 
 
@@ -88,35 +166,13 @@ func _draw_telegraph() -> void:
 	draw_polyline(outline, Color(0.98, 0.5, 0.38, 0.95), 2.0)
 
 
-## Cuerpo segun rol: Hostigador estrecho (HarasserDrawing) vs Bruto
-## pesado (BruteDrawing); el jefe aun no existe en la zona.
-func _draw_body() -> void:
-	match str(_enemy.def.get("role", "")):
-		"brute":
-			BruteDrawing.draw_body(self)
-		"boss":
-			_draw_body_circle()
-		_:
-			HarasserDrawing.draw_body(self)
-
-
-func _draw_body_circle() -> void:
-	var radius := float(_enemy.def.get("radius", 14.0))
-	draw_circle(Vector2.ZERO, radius, body_color())
-	var tip := _enemy.facing_dir * radius * 1.5
-	var side := _enemy.facing_dir.rotated(0.55) * radius * 0.75
-	var side2 := _enemy.facing_dir.rotated(-0.55) * radius * 0.75
-	draw_colored_polygon(
-		PackedVector2Array([tip, side, side2]), Color(0.15, 0.12, 0.1, 0.85)
-	)
-
-
 func _draw_bars() -> void:
 	var health := _enemy.health
 	var radius := float(_enemy.def.get("radius", 14.0))
-	# Barras diferenciadas por rol (docs/21 §6.5): Bruto/jefe con
-	# marco de bronce, barra mas ancha y nombre; Hostigador minima.
-	var role := str(_enemy.def.get("role", ""))
+	# Barras diferenciadas por rol (docs/21 §6.5): Bruto/jefe con marco
+	# de bronce, barra mas ancha y nombre; Hostigador minima. La altura
+	# sigue al tamano del sprite del rol (`_bar_top`).
+	var role := str(_enemy.def.get("role", _built_role))
 	var tier := 1.0
 	var frame := false
 	if role == "brute":
@@ -128,15 +184,16 @@ func _draw_bars() -> void:
 	var bar_w := radius * 2.0 * tier
 	if _enemy.state != EnemyController.State.DEAD \
 			and health.current_hp < health.max_hp:
-		var bar_pos := Vector2(-bar_w * 0.5, -radius - 13.0)
+		var bar_pos := Vector2(-bar_w * 0.5, _bar_top)
 		if frame:
-			draw_rect(Rect2(bar_pos - Vector2(2, 2), Vector2(bar_w + 4.0, 9.0)),
-				Color(0.72, 0.55, 0.3, 0.9), false, 1.5)
+			draw_rect(Rect2(bar_pos - Vector2(2, 2),
+				Vector2(bar_w + 4.0, 9.0)), Color(0.72, 0.55, 0.3, 0.9), false, 1.5)
 			if _font != null:
 				var label_text := str(_enemy.def.get("name", role.to_upper()))
 				if label_text != "":
 					draw_string(_font, bar_pos + Vector2(0, -5), label_text,
-						HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.9, 0.8, 0.6))
+						HORIZONTAL_ALIGNMENT_LEFT, -1, 10,
+						Color(0.9, 0.8, 0.6))
 		_draw_bar(
 			bar_pos, bar_w, 5.0,
 			health.current_hp / maxf(health.max_hp, 1.0), Color(0.35, 0.8, 0.4)
@@ -148,7 +205,7 @@ func _draw_bars() -> void:
 		var frac := 1.0 if _enemy.state == EnemyController.State.STAGGER \
 			else _enemy.stagger_meter / threshold
 		_draw_bar(
-			Vector2(-radius, -radius - 6.0), radius * 2.0, 4.0, frac,
+			Vector2(-bar_w * 0.5, _bar_top + 8.0), bar_w, 4.0, frac,
 			Color(0.95, 0.8, 0.3)
 		)
 
