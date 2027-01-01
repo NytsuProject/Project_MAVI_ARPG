@@ -59,7 +59,7 @@ func _run() -> void:
 	_expect_true("hay un Bruto en la zona", brute != null)
 
 	# --- FSM: Approach -> Telegraph -> golpe real -> Recovery ---
-	_place(harasser, player.global_position + Vector2(-260, 0))
+	_place(harasser, player.global_position + Vector2(-180, 0))
 	var saw_approach := false
 	var hp_before := player.health.current_hp
 	var reached_telegraph := false
@@ -168,9 +168,12 @@ func _run() -> void:
 	harasser.health.apply_damage(9999.0)
 	_expect_true("Hostigador entra en Dead al morir",
 		harasser.current_state_name() == "Dead")
-	var freed := await _wait_until(
-		func() -> bool: return not is_instance_valid(harasser), 180
-	)
+	var freed := false
+	for i in range(180):
+		await get_tree().physics_frame
+		if not is_instance_valid(harasser):
+			freed = true
+			break
 	_expect_true("el cadaver se libera tras el fundido", freed)
 
 	# --- Muerte del jugador: reaparece en el refugio sin perder nada ---
