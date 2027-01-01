@@ -1,0 +1,65 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/bootstrap/bootstrap.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/bootstrap/arena_visual.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player/player.tscn" id="3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_wall_h"]
+size = Vector2(1160, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_wall_v"]
+size = Vector2(16, 632)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_obstacle"]
+size = Vector2(120, 80)
+
+[node name="Bootstrap" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1")
+
+[node name="ArenaVisual" type="Node2D" parent="."]
+script = ExtResource("2")
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="Top" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(0, -308)
+shape = SubResource("RectangleShape_wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(0, 308)
+shape = SubResource("RectangleShape_wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-568, 0)
+shape = SubResource("RectangleShape_wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(568, 0)
+shape = SubResource("RectangleShape_wall_v")
+
+[node name="Obstacle" type="StaticBody2D" parent="."]
+position = Vector2(180, 60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacle"]
+shape = SubResource("RectangleShape_obstacle")
+
+[node name="Player" parent="." instance=ExtResource("3")]
+position = Vector2(-350, 0)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+limit_left = -576
+limit_top = -316
+limit_right = 576
+limit_bottom = 316
+
+[node name="ProbeLayer" type="CanvasLayer" parent="."]
+
+[node name="ProbeLabel" type="Label" parent="ProbeLayer"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 900.0
+offset_bottom = 60.0
+text = "PRE-02 persistencia: comprobando..."
