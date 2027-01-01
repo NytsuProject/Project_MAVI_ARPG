@@ -55,7 +55,7 @@ gh api -X PUT repos/NytsuProject/Project_MAVI_ARPG/pages -f build_type=workflow
 
 o manualmente en **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-⚠️ Al cambiar el origen desde rama a Actions, la web anterior (README/Jekyll) deja de servirse hasta que el primer despliegue desde `main` termine; por eso el cambio se hace en el momento de integrar este pipeline.
+⚠️ Al cambiar el origen desde rama a Actions, la web anterior (README/Jekyll) deja de servirse hasta que el primer despliegue desde `main` termine. **Orden recomendado al integrar este pipeline:** (1) cambiar el origen a *GitHub Actions*, (2) mergear la PR — el push a `main` resultante despliega en verde a la primera. Si se mergea antes de cambiar el origen, el job de despliegue fallará de forma visible sin publicar nada (la web de rama sigue sirviendo el README); basta cambiar el origen y re-ejecutar el workflow (`workflow_dispatch` desde `main` está permitido). El token de integración de esta sesión no tiene permiso de administración sobre Pages (403 verificado), por eso este paso queda como acción manual del administrador.
 
 ## 3. Generación del build web
 
