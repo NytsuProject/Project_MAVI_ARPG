@@ -31,8 +31,8 @@ El diseño es original: Path of Exile, Diablo IV, Torchlight: Infinite y Last Ep
 
 Requiere **Godot 4.8 Stable estándar** con sus plantillas de exportación web instaladas desde el propio editor (Editor → Manage Export Templates).
 
-1. Abre el proyecto: `godot --path .` o abre `project.godot` desde el editor.
-2. Escena principal: `scenes/bootstrap/main.tscn` (arena gris PRE-03 con sonda de persistencia PRE-02).
+1. En un clon limpio, genera las hojas derivadas con `python3 tools/iso_kit_prep.py` y `python3 tools/iso_tilesets.py`. Después abre el proyecto con `godot --path .` o desde el editor.
+2. Escena principal de playtest: `scenes/zones/salinas_lumbre_playtest.tscn` (MAP-02A: Las Salinas de Lumbre). La arena clásica permanece en `scenes/zones/combat_test.tscn` como escenario alternativo.
 3. Controles PRE: WASD/flechas. Las acciones `move_left/right/up/down` están definidas en `project.godot`.
 4. Tests sin abrir el juego:
    - Datos: `python3 tools/validate_data.py`
