@@ -35,6 +35,7 @@ SCHEMA_FILES = {
     "affix-definition": "affix-definition.schema.json",
     "item-definition": "item-definition.schema.json",
     "item": "item.schema.json",
+    "enemy": "enemy.schema.json",
 }
 
 EXAMPLE_SCHEMA_PREFIXES = [
@@ -44,6 +45,7 @@ EXAMPLE_SCHEMA_PREFIXES = [
     ("affix_", "affix-definition"),
     ("item-definition_", "item-definition"),
     ("item_", "item"),
+    ("enemy_", "enemy"),
 ]
 
 DAMAGE_TYPES = {"physical", "fire", "frost", "storm", "decay"}
@@ -248,6 +250,29 @@ def check_item(it: dict, definitions: dict, affixes: dict) -> list[str]:
     return errors
 
 
+
+def check_enemy(e: dict, definitions: dict) -> list[str]:
+    errors: list[str] = []
+    label = f"enemy {e.get('id', '?')}"
+    attack_ids = [a.get("id") for a in e.get("attacks") or []]
+    if len(attack_ids) != len(set(attack_ids)):
+        errors.append(f"{label}: ataques duplicados")
+    for a in e.get("attacks") or []:
+        types = [p.get("type") for p in a.get("portions") or []]
+        if len(types) != len(set(types)):
+            errors.append(f"{label}: ataque {a.get('id')} con tipo de dano duplicado")
+    for d in e.get("drops") or []:
+        if definitions and d.get("item_definition_id") not in definitions:
+            errors.append(
+                f"{label}: drop referencia definicion desconocida {d.get('item_definition_id')}"
+            )
+        lo = d.get("min_item_level")
+        hi = d.get("max_item_level")
+        if lo is not None and hi is not None and int(lo) > int(hi):
+            errors.append(f"{label}: drop con min_item_level > max_item_level")
+    return errors
+
+
 def duplicate_id_errors(items: list[dict], category: str) -> list[str]:
     ids = [i.get("id") for i in items]
     dupes = sorted({i for i in ids if ids.count(i) > 1})
@@ -315,6 +340,8 @@ def main() -> int:
         errors.extend(check_affix(a))
     for it in examples["item"]:
         errors.extend(check_item(it, item_defs, affixes))
+    for e in examples["enemy"]:
+        errors.extend(check_enemy(e, item_defs))
 
     def cross_errors(key: str, data: dict) -> list[str]:
         if key == "ability":
@@ -325,6 +352,8 @@ def main() -> int:
             return check_affix(data)
         if key == "item":
             return check_item(data, item_defs, affixes)
+        if key == "enemy":
+            return check_enemy(data, item_defs)
         return []
 
     # --- Ejemplos negativos: cada uno DEBE ser rechazado -------------------

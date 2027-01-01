@@ -92,3 +92,8 @@ El jugador debe poder:
 ## Regla para cada PR/commit
 
 Debe tener un objetivo de jugador, una prueba demostrable, una lista de archivos y una nota de riesgo. Evitar PR gigantes que combinen arquitectura, contenido y balance sin separación.
+
+
+## Vertical slice (2027-01-01)
+
+La etapa activa es la Vertical Slice especificada en `docs/19_VERTICAL_SLICE.md`: VS-00 (especificación y contratos) → VS-01 (primer combate) → VS-02 (especialización/conductos) → VS-03 (botín/progresión) → VS-04 (zona/jefe/guardado). Hasta cerrarla no se amplía el catálogo completo ni se añaden clases.

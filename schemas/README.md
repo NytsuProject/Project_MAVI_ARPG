@@ -49,7 +49,7 @@ Motivo: CR-03, CR-04, CR-11 de `AUDITORIA_FASE_10.md`. No hay instancias v1 en p
 
 ## Pendiente (fuera de v2)
 
-Esquemas de estado alterado, enemigo, clase/maestría, nodo pasivo y guardado (con `schema_version` y migración) se definirán cuando existan esos sistemas; este README se amplía entonces. Las reglas cruzadas de `tools/validate_data.py` se extienden con cada contrato nuevo.
+El esquema de enemigo v2 (VS-00, `enemy.schema.json` + 4 ejemplos: Hostigador, Bruto, Heraldo élite y Campanero Ciego) ya existe y se valida junto a los demás (7 esquemas y 21 ejemplos positivos en total). Esquemas de estado alterado, clase/maestría, nodo pasivo y guardado se definirán cuando existan esos sistemas; el formato de guardado v1 está especificado en `docs/19` §9. Las reglas cruzadas de `tools/validate_data.py` se extienden con cada contrato nuevo.
 
 ## Actualizacion PRE-05 (2027-01-01)
 
