@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "id": "mandoble_base",
+  "name": "Mandoble",
+  "slot": "weapon",
+  "weapon_family": "greatsword",
+  "item_level_min": 1,
+  "item_level_max": 70,
+  "implicit_modifiers": [
+    {
+      "stat": "weapon_damage",
+      "value": 4
+    }
+  ],
+  "allowed_affix_group_ids": [
+    "life",
+    "fire_resistance"
+  ]
+}

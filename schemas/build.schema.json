@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nacar.example/schemas/v2/build.schema.json",
+  "title": "Nacar Build Definition v2",
+  "description": "Configuracion de build. active_skills admite 0..5: la barra NO esta obrigada a llevar cinco habilidades y la definitiva compite por una de esas ranuras (D-08). mastery_id es null antes del desbloqueo de maestría (CR-09 pendiente de nivel).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "class_id", "mastery_id", "active_skills", "passive_nodes"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "name": {"type": "string"},
+    "class_id": {"enum": ["custodian", "stalker", "weaver", "binder"]},
+    "mastery_id": {"type": ["string", "null"], "pattern": "^[a-z0-9_]*$"},
+    "active_skills": {
+      "type": "array", "minItems": 0, "maxItems": 5,
+      "description": "0..5 ranuras ocupadas. Un build de early game puede tener menos (incluso solo el basico). slot_index 0..4 sin duplicados: lo verifica tools/validate_data.py ademas del esquema.",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["slot_index", "ability_id"],
+        "properties": {
+          "slot_index": {"type": "integer", "minimum": 0, "maximum": 4},
+          "ability_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "conduits": {"type": "array", "maxItems": 2, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}},
+          "transformation_id": {"type": ["string", "null"], "pattern": "^[a-z0-9_]*$"},
+          "specialization_points": {"type": "integer", "minimum": 0, "maximum": 15}
+        }
+      }
+    },
+    "passive_nodes": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}},
+    "equipped_item_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "target_content": {"enum": ["campaign", "expedition", "boss", "speed_clear"]},
+    "notes": {"type": "string"}
+  }
+}

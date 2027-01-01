@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "resistencia_fuego",
+  "name": "Resistencia al fuego",
+  "kind": "suffix",
+  "group_id": "fire_resistance",
+  "slots": [
+    "head",
+    "chest",
+    "gloves",
+    "boots",
+    "belt",
+    "amulet",
+    "ring"
+  ],
+  "roll_stat": "resistance",
+  "tier_ranges": [
+    {
+      "tier": 1,
+      "min_roll": 0.03,
+      "max_roll": 0.05
+    },
+    {
+      "tier": 2,
+      "min_roll": 0.06,
+      "max_roll": 0.1
+    },
+    {
+      "tier": 3,
+      "min_roll": 0.09,
+      "max_roll": 0.15000000000000002
+    },
+    {
+      "tier": 4,
+      "min_roll": 0.12,
+      "max_roll": 0.2
+    },
+    {
+      "tier": 5,
+      "min_roll": 0.15,
+      "max_roll": 0.25
+    }
+  ]
+}

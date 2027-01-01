@@ -12,7 +12,7 @@ NÁCAR es un ARPG 2D de perspectiva cenital oblicua. El jugador controla directa
 
 **Esquiva:** Shift o Space configurable. Desplazamiento corto con breve ventana de evasión, cooldown base objetivo de 2,5 s. La invulnerabilidad inicial es una hipótesis de 0,12–0,18 s que debe probarse, no una regla definitiva. No debe permitir atravesar cualquier patrón sin coste.
 
-**Ataque básico:** clic izquierdo o tecla configurable. Las habilidades equipadas se asignan a cinco ranuras configurables, con teclas predeterminadas Q, E, R, F y 1. La interacción contextual usa G por defecto y se puede reasignar; no comparte tecla con una habilidad activa. La UI debe permitir remapear y mostrar el conflicto de teclas.
+**Ataque básico:** clic izquierdo o tecla configurable. Las habilidades equipadas se asignan a cinco ranuras configurables, con teclas predeterminadas Q, E, R, F y 1. Hay **como máximo** cinco espacios activos y no es obligatorio llenarlos (D-08). La definitiva, si se equipa, ocupa uno de esos cinco espacios; no existe una ranura de definitiva independiente. La interacción contextual usa G por defecto y se puede reasignar; no comparte tecla con una habilidad activa. La UI debe permitir remapear y mostrar el conflicto de teclas.
 
 **Interacción:** clic o tecla contextual sobre NPC, portal, cofre y objeto; no se deben activar diálogos por un clic accidental durante combate.
 

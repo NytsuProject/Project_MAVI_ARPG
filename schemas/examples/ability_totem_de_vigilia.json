@@ -1,0 +1,114 @@
+{
+  "schema_version": 2,
+  "id": "totem_de_vigilia",
+  "name": "Tótem de Vigilia",
+  "class_id": "binder",
+  "resource_id": "bond",
+  "tags": [
+    "use:totem",
+    "use:minion",
+    "delivery:summon",
+    "damage:storm",
+    "function:support"
+  ],
+  "delivery": "summon",
+  "role": [
+    "support"
+  ],
+  "targeting": "ground_point",
+  "resource_cost": 0,
+  "cooldown_sec": 6,
+  "empowered_cost": {
+    "resource_id": "bond",
+    "amount": 20,
+    "condition": "colocacion reforzada"
+  },
+  "damage_profile": {
+    "scaling": "spell_flat",
+    "base_damage": 12,
+    "damage_types": [
+      {
+        "type": "storm",
+        "fraction": 1.0
+      }
+    ]
+  },
+  "max_repeats": 1,
+  "specialization": {
+    "point_cap": 15,
+    "routes": [
+      {
+        "id": "centinela",
+        "nodes": [
+          {
+            "id": "centinela_1",
+            "name": "Ataque",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "centinela_2",
+            "name": "Alcance",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "ancla",
+        "nodes": [
+          {
+            "id": "ancla_1",
+            "name": "Aura defensiva",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "ancla_2",
+            "name": "Radio",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "campana",
+        "nodes": [
+          {
+            "id": "campana_1",
+            "name": "Pulso de stagger",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "campana_2",
+            "name": "Stagger mayor",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      }
+    ],
+    "major_transformations": [
+      {
+        "id": "totem_gemelo",
+        "name": "Tótem Gemelo",
+        "trade_off": "Dos totems debiles; limite global compartido",
+        "requires_route_points": 10
+      },
+      {
+        "id": "monolito_tom",
+        "name": "Monolito",
+        "trade_off": "Un totem persistente y fuerte, sin movilidad",
+        "requires_route_points": 10
+      }
+    ]
+  },
+  "notes": "Renombrado monolito_tom para no colisionar con la maestria Monolito del Tejedor (glosario)."
+}

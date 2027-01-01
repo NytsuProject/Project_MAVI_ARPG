@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "id": "anillo_base",
+  "name": "Anillo",
+  "slot": "ring",
+  "weapon_family": null,
+  "item_level_min": 1,
+  "item_level_max": 70,
+  "allowed_affix_group_ids": [
+    "life",
+    "fire_resistance"
+  ]
+}

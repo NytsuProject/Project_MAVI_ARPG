@@ -1,0 +1,110 @@
+{
+  "schema_version": 2,
+  "id": "pliegue_nulo",
+  "name": "Pliegue Nulo",
+  "class_id": "weaver",
+  "resource_id": "flow",
+  "tags": [
+    "use:mobility",
+    "use:spell",
+    "delivery:teleport"
+  ],
+  "delivery": "teleport",
+  "role": [
+    "mobility"
+  ],
+  "targeting": "cursor_direction",
+  "resource_cost": 0,
+  "cooldown_sec": 10,
+  "empowered_cost": {
+    "resource_id": "flow",
+    "amount": 20,
+    "condition": "aumenta radio o anade slow"
+  },
+  "damage_profile": {
+    "scaling": "none",
+    "damage_types": [
+      {
+        "type": "storm",
+        "fraction": 1.0
+      }
+    ]
+  },
+  "specialization": {
+    "point_cap": 15,
+    "routes": [
+      {
+        "id": "salto",
+        "nodes": [
+          {
+            "id": "salto_1",
+            "name": "Distancia",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "salto_2",
+            "name": "Cooldown",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "vacio",
+        "nodes": [
+          {
+            "id": "vacio_1",
+            "name": "Zona danina",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "vacio_2",
+            "name": "Radio",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "retorno",
+        "nodes": [
+          {
+            "id": "retorno_1",
+            "name": "Energia al recibir dano",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "retorno_2",
+            "name": "Umbral",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      }
+    ],
+    "major_transformations": [
+      {
+        "id": "pliegue_largo",
+        "name": "Pliegue Largo",
+        "trade_off": "Mayor distancia, sin zona de dano",
+        "requires_route_points": 10
+      },
+      {
+        "id": "nudo_espacial",
+        "name": "Nudo Espacial",
+        "trade_off": "Zona que agrupa enemigos ligeros; teletransporte corto",
+        "requires_route_points": 10
+      }
+    ]
+  },
+  "notes": "Interaccion con la esquiva universal: presupuesto de i-frames pendiente (CR-13)."
+}

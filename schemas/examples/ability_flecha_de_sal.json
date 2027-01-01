@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "id": "flecha_de_sal",
+  "name": "Flecha de Sal",
+  "class_id": "stalker",
+  "resource_id": "momentum",
+  "tags": [
+    "use:attack",
+    "delivery:projectile",
+    "damage:physical",
+    "function:mark",
+    "function:single_target"
+  ],
+  "delivery": "projectile",
+  "role": [
+    "single_target",
+    "mark"
+  ],
+  "targeting": "nearest_to_cursor",
+  "resource_cost": 0,
+  "resource_gain": 4,
+  "cooldown_sec": 0,
+  "damage_profile": {
+    "scaling": "weapon",
+    "weapon_coefficient": 1.2,
+    "damage_types": [
+      {
+        "type": "physical",
+        "fraction": 1.0
+      }
+    ]
+  },
+  "status_ids": [
+    "status:stagger"
+  ],
+  "specialization": {
+    "point_cap": 15,
+    "routes": [
+      {
+        "id": "punteria",
+        "nodes": [
+          {
+            "id": "punteria_1",
+            "name": "Precision",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "punteria_2",
+            "name": "Critico",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "salmuera",
+        "nodes": [
+          {
+            "id": "salmuera_1",
+            "name": "Marca duradera",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "salmuera_2",
+            "name": "Marca potente",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "cadencia",
+        "nodes": [
+          {
+            "id": "cadencia_1",
+            "name": "Cadencia",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "cadencia_2",
+            "name": "Rafaga",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      }
+    ],
+    "major_transformations": [
+      {
+        "id": "flecha_testigo",
+        "name": "Flecha Testigo",
+        "trade_off": "Revela postura; menos dano inicial",
+        "requires_route_points": 10
+      },
+      {
+        "id": "sal_de_herida",
+        "name": "Sal de Herida",
+        "trade_off": "Consume la marca para sangrado reforzado",
+        "requires_route_points": 10
+      }
+    ]
+  },
+  "notes": "La marca se modela como tag de funcion; el estado concreto es de balance pendiente."
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "id": "juicio_del_bastion",
+  "name": "Juicio del Bastion",
+  "class_id": "custodian",
+  "resource_id": "guard",
+  "tags": [
+    "use:ultimate",
+    "use:attack",
+    "delivery:melee",
+    "delivery:area",
+    "damage:physical",
+    "function:clear",
+    "function:control"
+  ],
+  "delivery": "area",
+  "role": [
+    "clear",
+    "control"
+  ],
+  "targeting": "cursor_direction",
+  "resource_cost": 0,
+  "cooldown_sec": 45,
+  "damage_profile": {
+    "scaling": "weapon",
+    "weapon_coefficient": 3.0,
+    "damage_types": [
+      {
+        "type": "physical",
+        "fraction": 1.0
+      }
+    ]
+  },
+  "specialization": {
+    "point_cap": 15,
+    "routes": [
+      {
+        "id": "sentencia",
+        "nodes": [
+          {
+            "id": "sentencia_1",
+            "name": "Dano concentrado",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "sentencia_2",
+            "name": "Impacto",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "circulo",
+        "nodes": [
+          {
+            "id": "circulo_1",
+            "name": "Area",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "circulo_2",
+            "name": "Stagger",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "estandarte",
+        "nodes": [
+          {
+            "id": "estandarte_1",
+            "name": "Bono defensivo",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "estandarte_2",
+            "name": "Duracion",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      }
+    ],
+    "major_transformations": [
+      {
+        "id": "ultimo_muro",
+        "name": "Ultimo Muro",
+        "trade_off": "Zona protectora; dano reducido",
+        "requires_route_points": 10
+      },
+      {
+        "id": "cisma",
+        "name": "Cisma",
+        "trade_off": "Golpe en linea que rompe armadura; area reducida",
+        "requires_route_points": 10
+      }
+    ]
+  },
+  "notes": "Definitiva: ocupa una de las 5 ranuras si se equipa (D-08); consume Guardia acumulada segun ruta."
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "vida_plana",
+  "name": "Vida",
+  "kind": "prefix",
+  "group_id": "life",
+  "slots": [
+    "head",
+    "chest",
+    "gloves",
+    "boots",
+    "belt",
+    "amulet",
+    "ring",
+    "weapon"
+  ],
+  "roll_stat": "max_life",
+  "tier_ranges": [
+    {
+      "tier": 1,
+      "min_roll": 5,
+      "max_roll": 9
+    },
+    {
+      "tier": 2,
+      "min_roll": 10,
+      "max_roll": 18
+    },
+    {
+      "tier": 3,
+      "min_roll": 15,
+      "max_roll": 27
+    },
+    {
+      "tier": 4,
+      "min_roll": 20,
+      "max_roll": 36
+    },
+    {
+      "tier": 5,
+      "min_roll": 25,
+      "max_roll": 45
+    }
+  ]
+}
