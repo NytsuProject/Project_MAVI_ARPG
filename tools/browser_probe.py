@@ -87,7 +87,9 @@ def run_browser(pw, kind: str) -> None:
                 "gfx.canvas.accelerated": False,
                 "layers.acceleration.force-enabled": False,
             }
-            extra["env"] = {"LIBGL_ALWAYS_SOFTWARE": "1"}
+            # Playwright env= REEMPLAZA el entorno: hay que fusionar con os.environ
+            # o el navegador headed pierde DISPLAY (y HOME).
+            extra["env"] = {**os.environ, "LIBGL_ALWAYS_SOFTWARE": "1"}
         # Firefox headless (juggler) no crea contexto WebGL2 ("FEATURE_FAILURE_
         # WEBGL_EXHAUSTED_DRIVERS"); bajo Xvfb se lanza headed sobre el display
         # virtual, donde llvmpipe/EGL si crea el contexto. Chromium headless
