@@ -31,7 +31,14 @@ func _draw() -> void:
 		return
 	# Obstaculos: huella fisica exacta (misma fuente que la colision).
 	for node in get_tree().get_nodes_in_group("obstacles"):
-		if node.has_method("get_footprint_rect"):
+		if node.has_method("get_debug_segments"):
+			var segments: Array = node.call("get_debug_segments")
+			for segment in segments:
+				var points: PackedVector2Array = segment
+				if points.size() >= 2:
+					draw_line(points[0], points[1],
+						Color(0.2, 0.9, 1.0, 0.9), 3.0, true)
+		elif node.has_method("get_footprint_rect"):
 			var rect: Rect2 = node.call("get_footprint_rect")
 			draw_rect(rect, Color(0.2, 0.9, 1.0, 0.9), false, 2.0)
 			draw_string(_font, rect.position + Vector2(2, -4), node.name,
