@@ -29,6 +29,9 @@ const PANEL_TEX: Texture2D = preload(
 const TEX_ORB_LIFE: Texture2D = preload(
 	"res://assets/art/ui/orb_life_frame.png"
 )
+const TEX_PORTRAIT: Texture2D = preload(
+	"res://assets/art/ui/custodian_portrait.png"
+)
 const TEX_ORB_GUARD: Texture2D = preload(
 	"res://assets/art/ui/orb_guard_frame.png"
 )
@@ -362,6 +365,14 @@ func _build_death_overlay() -> void:
 	panel.add_child(inner)
 	var box := _vbox(6)
 	inner.add_child(box)
+	# Retrato generado del Custodio (docs/23 ronda 2, imagen 9/10).
+	var portrait := TextureRect.new()
+	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	portrait.texture = TEX_PORTRAIT
+	portrait.custom_minimum_size = Vector2(84, 84)
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.expansion_mode = TextureRect.EXPAND_IGNORE_SIZE
+	box.add_child(portrait)
 	var title := _label("HAS CAÍDO", 30, Color(0.88, 0.55, 0.45))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)

@@ -81,8 +81,14 @@ flags; textos, cifras y cooldowns nativos.
 | 1/10 | Atlas de orbes de vida/Guardia (2 marcos en 1 imagen) | 1 |
 | 2/10 | Kit modular de muros (recto/esquina/terminal/dañado en 1 imagen) | 1 |
 | 3/10 | Atlas de iconos futuros Barrido/Muro (en 1 imagen) | 1 |
-| — | Reserva para correcciones (sin consumir salvo necesidad vista en capturas) | 7 |
-| | **Total previsto** | **3/10** |
+| 4/10 | Torreon de esquina (ronda 2) | 1 |
+| 5/10 | Variante B de muro recto (tileo alterno) | 1 |
+| 6/10 | Icono Barrido v2 horizontal | 1 |
+| 7/10 | Anillo de Guardia v2 | 1 |
+| 8/10 | Chispa de impacto v2 | 1 |
+| 9/10 | Retrato del Custodio (muerte) | 1 |
+| 10/10 | **Reserva sin consumir** (correcciones) | 0 |
+| | **Total sesión** | **9/10** |
 
 Al cerrar la sesión se detiene la generación y se pide autorización
 expresa para una nueva sesión si hiciera falta (ART-02).
@@ -161,11 +167,39 @@ QA-01…03, ART-01…02. Estado por criterio al cierre (§8).
 | QA-01 sin regresiones | Suite completa en CI (pendiente de esta corrida) |
 | QA-02 capturas reales | Sonda Chromium/Firefox en CI (artefacto `browser-screenshots-*`) |
 | QA-03 Chromium + Firefox | Job de navegador en CI |
-| ART-01 máx. 10 imágenes | **3/10** (ver §5) |
+| ART-01 máx. 10 imágenes | **9/10** (3 ronda 1 + 6 ronda 2, §9; reserva 1/10) |
 | ART-02 pedir permiso | Al cierre de sesión se pregunta antes de generar más |
 
-Limitaciones conocidas: la esquina del kit es cóncava (interior)
-y se usa en los 4 vértices como torre de unión estilizada; el
-icono Barrido (ola) se lee como creciente a 38 px aunque su
-nombre va debajo; el contorno del shader no sigue el fade de
-muerte en texeles transparentes (anillo tenue durante 0,6 s).
+Limitaciones conocidas: el contorno del shader no sigue el fade
+de muerte en texeles transparentes (anillo tenue durante 0,6 s).
+Resueltas en la ronda 2 (§9): la esquina cóncava se sustituyó por
+torreones y el icono Barrido v1 (leído como creciente) por la v2
+horizontal.
+
+## 9. Ronda 2 (misma sesion, con autorizacion expresa)
+
+El usuario autorizo continuar la generacion hasta 10 imagenes
+antes de volver a pedir permiso. Se consumieron 6 mas (4/10 a
+9/10; la 10.a queda en reserva para correcciones tras la revision
+visual del usuario):
+
+- **4/10 Torreones de esquina:** sustituyen a la esquina concava
+  de la ronda 1 en los 4 vertices (150x143 px dibujados, misma
+  huella global 210x24 dentro de las bandas de muro). La pieza
+  concava se conserva en el repo sin uso en escena.
+- **5/10 Muro recto B:** segunda variante aplanada; el tileo de
+  `VisualObstacle` alterna A/B (`visual_texture_alt_path`) para
+  romper la repeticion periodica del perimetro.
+- **6/10 Icono Barrido v2:** ola horizontal de barrido (la v1 en
+  forma de creciente se sustituye); sigue bloqueado (VS-02).
+- **7/10 Anillo de Guardia v2:** anillo eliptico hueco que
+  sustituye al disco de ART-04 en la onda de Guardia.
+- **8/10 Chispa de impacto v2:** estallido limpio marfil/
+  turquesa sin morado; sustituye a la de ART-04.
+- **9/10 Retrato del Custodio:** busto con capucha y gemas de
+  nácar en la pantalla de muerte del HUD (84 px), identidad
+  ARPG sin tocar el layout superior.
+
+Postproceso: `tools/refinement_prep_round2.py`. Al llegar a 9/10
+se detiene la generacion (reserva 10/10 intacta) y se pide nueva
+autorizacion antes de consumir la ultima o de abrir otra sesion.

@@ -27,6 +27,9 @@ extends StaticBody2D
 ## procedural. `tile_visual` repite la textura a lo largo del muro;
 ## si no, se dibuja una pieza con su base sobre el borde cercano.
 @export var visual_texture_path: String = ""
+## Segunda textura para alternar en el tileo (variante A/B: rompe la
+## repeticion visible del muro recto, docs/23 ronda 2).
+@export var visual_texture_alt_path: String = ""
 @export var visual_height: float = 150.0
 @export var visual_width: float = 170.0
 @export var tile_visual: bool = false
@@ -38,6 +41,7 @@ extends StaticBody2D
 @export var flip_visual_h: bool = false
 
 var _visual_texture: Texture2D = null
+var _visual_texture_alt: Texture2D = null
 
 var _salt_top: Array = []  # PackedVector2Array en (u,v), banda superior
 var _salt_front: Array = []  # idem, cara frontal
@@ -56,6 +60,9 @@ func _ready() -> void:
 	add_child(shape_node)
 	if visual_texture_path != "" and ResourceLoader.exists(visual_texture_path):
 		_visual_texture = load(visual_texture_path) as Texture2D
+	if visual_texture_alt_path != "" \
+			and ResourceLoader.exists(visual_texture_alt_path):
+		_visual_texture_alt = load(visual_texture_alt_path) as Texture2D
 	if _visual_texture == null:
 		_build_details()
 	queue_redraw()
@@ -262,24 +269,30 @@ func _draw_texture_visual() -> void:
 	if tile_visual:
 		# Modulos al aspecto NATURAL de la textura (ancho = altura x
 		# aspecto): nunca se deforma la pieza; el ultimo modulo se
-		# recorta por region si no cabe entero (docs/23 ENV-01).
-		var tex_size := _visual_texture.get_size()
-		var aspect := tex_size.x / maxf(tex_size.y, 1.0)
-		var tile_w := visual_height * aspect
-		if tile_w < 4.0:
-			tile_w = maxf(visual_height, 4.0)
+		# recorta por region si no cabe entero (docs/23 ENV-01). Si hay
+		# textura alterna, A/B se suceden para romper la repeticion.
 		var u := -hl
+		var tile_index := 0
 		while u < hl - 0.5:
+			var tex := _visual_texture
+			if tile_index % 2 == 1 and _visual_texture_alt != null:
+				tex = _visual_texture_alt
+			var tex_size := tex.get_size()
+			var aspect := tex_size.x / maxf(tex_size.y, 1.0)
+			var tile_w := visual_height * aspect
+			if tile_w < 4.0:
+				tile_w = maxf(visual_height, 4.0)
 			var remain := hl - u
 			var dest_w := minf(tile_w, remain)
 			var src_w := tex_size.x * clampf(dest_w / tile_w, 0.0, 1.0)
 			draw_texture_rect_region(
-				_visual_texture,
+				tex,
 				Rect2(u, hw - visual_height, dest_w + 1.5, visual_height),
 				Rect2(0, 0, src_w, tex_size.y),
 				Color.WHITE
 			)
 			u += tile_w
+			tile_index += 1
 	else:
 		draw_texture_rect(
 			_visual_texture,

@@ -40,6 +40,7 @@ seed_value = 301
 visual_texture_path = "res://assets/art/environment/architecture/wall_straight.png"
 visual_height = 96.0
 tile_visual = true
+visual_texture_alt_path = "res://assets/art/environment/architecture/wall_straight_b.png"
 
 [node name="WallBottom" parent="Actors" instance=ExtResource("6")]
 position = Vector2(0, 244)
@@ -48,6 +49,7 @@ seed_value = 302
 visual_texture_path = "res://assets/art/environment/architecture/wall_straight.png"
 visual_height = 96.0
 tile_visual = true
+visual_texture_alt_path = "res://assets/art/environment/architecture/wall_straight_b.png"
 
 [node name="WallLeft" parent="Actors" instance=ExtResource("6")]
 position = Vector2(-588, -424)
@@ -56,6 +58,7 @@ seed_value = 303
 visual_texture_path = "res://assets/art/environment/architecture/wall_straight.png"
 visual_height = 96.0
 tile_visual = true
+visual_texture_alt_path = "res://assets/art/environment/architecture/wall_straight_b.png"
 
 [node name="WallRight" parent="Actors" instance=ExtResource("6")]
 position = Vector2(588, -424)
@@ -65,40 +68,39 @@ flip_visual_rotation = true
 visual_texture_path = "res://assets/art/environment/architecture/wall_straight.png"
 visual_height = 96.0
 tile_visual = true
+visual_texture_alt_path = "res://assets/art/environment/architecture/wall_straight_b.png"
 
 [node name="CornerNW" parent="Actors" instance=ExtResource("6")]
-position = Vector2(-588, -456)
-footprint = Rect2(-105, 116, 210, 24)
+position = Vector2(-588, -459)
+footprint = Rect2(-105, 119, 210, 24)
 seed_value = 401
-visual_texture_path = "res://assets/art/environment/architecture/wall_corner.png"
-visual_width = 210.0
-visual_height = 129.0
+visual_texture_path = "res://assets/art/environment/architecture/wall_turret.png"
+visual_width = 150.0
+visual_height = 143.0
 
 [node name="CornerNE" parent="Actors" instance=ExtResource("6")]
-position = Vector2(588, -456)
-footprint = Rect2(-105, 116, 210, 24)
+position = Vector2(588, -459)
+footprint = Rect2(-105, 119, 210, 24)
 seed_value = 402
-flip_visual_h = true
-visual_texture_path = "res://assets/art/environment/architecture/wall_corner.png"
-visual_width = 210.0
-visual_height = 129.0
+visual_texture_path = "res://assets/art/environment/architecture/wall_turret.png"
+visual_width = 150.0
+visual_height = 143.0
 
 [node name="CornerSW" parent="Actors" instance=ExtResource("6")]
-position = Vector2(-588, 200)
-footprint = Rect2(-105, 116, 210, 24)
+position = Vector2(-588, 197)
+footprint = Rect2(-105, 119, 210, 24)
 seed_value = 403
-visual_texture_path = "res://assets/art/environment/architecture/wall_corner.png"
-visual_width = 210.0
-visual_height = 129.0
+visual_texture_path = "res://assets/art/environment/architecture/wall_turret.png"
+visual_width = 150.0
+visual_height = 143.0
 
 [node name="CornerSE" parent="Actors" instance=ExtResource("6")]
-position = Vector2(588, 200)
-footprint = Rect2(-105, 116, 210, 24)
+position = Vector2(588, 197)
+footprint = Rect2(-105, 119, 210, 24)
 seed_value = 404
-flip_visual_h = true
-visual_texture_path = "res://assets/art/environment/architecture/wall_corner.png"
-visual_width = 210.0
-visual_height = 129.0
+visual_texture_path = "res://assets/art/environment/architecture/wall_turret.png"
+visual_width = 150.0
+visual_height = 143.0
 
 [node name="RuinDamagedNE" parent="Actors" instance=ExtResource("6")]
 position = Vector2(740, -360)

@@ -100,11 +100,11 @@ personajes/VFX: contraste por shader y recoloreo de bursts.
 | REF-UI-03 | `assets/art/ui/orb_guard_frame.png` | 256×256 | Sí | Marco del orbe de GUARDIA (`HudOrb`, turquesa/nácar) | Generado, revisado, integrado |
 | REF-ARQ-01 | `assets/art/reference/wall_kit_atlas.png` | 1280×720 | No | Atlas fuente (imagen 2/10): kit 2×2 de muros | Generado, revisado (fuente; no integrado directo) |
 | REF-ARQ-02 | `assets/art/environment/architecture/wall_straight.png` | 384×213 | Sí | Muros perimetrales tileados (aplanado por columnas; `VisualObstacle.tile_visual`) | Generado, revisado, integrado |
-| REF-ARQ-03 | `assets/art/environment/architecture/wall_corner.png` | 384×236 | Sí | 4 vértices del perímetro (este con `flip_visual_h`) | Generado, revisado, integrado |
+| REF-ARQ-03 | `assets/art/environment/architecture/wall_corner.png` | 384×236 | Sí | 4 vértices del perímetro (este con `flip_visual_h`) | Generado, revisado; **sustituido por REF2-ARQ-01 (torreones)** en la ronda 2 de docs/23; se conserva en el repo |
 | REF-ARQ-04 | `assets/art/environment/architecture/wall_terminal.png` | 384×266 | Sí | Ruinas terminales exteriores O/E (este con `flip_visual_h`) | Generado, revisado, integrado |
 | REF-ARQ-05 | `assets/art/environment/architecture/wall_damaged.png` | 384×270 | Sí | Ruina dañada exterior NE | Generado, revisado, integrado |
 | REF-UI-04 | `assets/art/reference/future_icons_atlas.png` | 1280×720 | No | Atlas fuente (imagen 3/10): iconos futuros VS-02 | Generado, revisado (fuente; no integrado directo) |
-| REF-UI-05 | `assets/art/ui/icon_barrido.png` | 256×256 | Sí | Icono Barrido (ola creciente); slot BLOQUEADO (VS-02) | Generado, revisado, integrado |
+| REF-UI-05 | `assets/art/ui/icon_barrido.png` | 256×256 | Sí | Icono Barrido (ola creciente); slot BLOQUEADO (VS-02) | Generado, revisado; **sustituido por REF2-UI-01 (v2)** en la ronda 2 de docs/23 |
 | REF-UI-06 | `assets/art/ui/icon_muro.png` | 256×256 | Sí | Icono Muro Andante (losa con núcleo); slot BLOQUEADO (VS-02) | Generado, revisado, integrado |
 
 Notas: `hit_spark.png`/`salt_burst.png` (ART-04) se recolorearon por
@@ -112,6 +112,30 @@ código (morado ajeno a la paleta → gris-turquesa) sin consumir
 imágenes; las variantes espejo de muro no se generaron como
 archivos (`flip_visual_h` en `VisualObstacle`). `stat_bar.gd` deja
 de usarse (sustituido por `HudOrb`); el archivo se conserva.
+
+
+## Refinamiento visual — ronda 2 (docs/23 §9, misma sesión)
+
+Autorización del usuario para continuar la generación hasta 10
+imágenes antes de volver a pedir permiso. Consumidas en esta
+ronda: **6** (total de sesión **9/10**; la 10.ª queda en reserva).
+
+| ID | Archivo | Dimensiones finales | Transparencia | Uso | Estado |
+|---|---|---|---|---|---|
+| REF2-ARQ-01 | `assets/art/environment/architecture/wall_turret.png` | 539×512 | Sí | Torreones de las 4 esquinas (imagen 4/10) | Generado, revisado, integrado |
+| REF2-ARQ-01f | `assets/art/reference/wall_turret_atlas.png` | 1280×720 | No | Atlas fuente (imagen 4/10) | Generado (fuente; no integrado directo) |
+| REF2-ARQ-02 | `assets/art/environment/architecture/wall_straight_b.png` | 384×233 | Sí | Variante B alterna del tileo de muros A/B (imagen 5/10) | Generado, revisado, integrado |
+| REF2-ARQ-02f | `assets/art/reference/wall_straight_b_atlas.png` | 1280×720 | No | Atlas fuente (imagen 5/10) | Generado (fuente) |
+| REF2-UI-01 | `assets/art/ui/icon_barrido.png` (v2) | 256×256 | Sí | Icono Barrido horizontal; slot bloqueado VS-02 (imagen 6/10; sustituye REF-UI-05 v1) | Generado, revisado, integrado |
+| REF2-UI-01f | `assets/art/reference/barrido_icon_v2_atlas.png` | 1280×720 | No | Atlas fuente (imagen 6/10) | Generado (fuente) |
+| REF2-VFX-01 | `assets/art/vfx/guard_wave.png` (v2) | 512×512 | Sí | Anillo elíptico de Guardia del Custodio (imagen 7/10; sustituye al disco de ART-04) | Generado, revisado, integrado |
+| REF2-VFX-01f | `assets/art/reference/guard_ring_atlas.png` | 1280×720 | No | Atlas fuente (imagen 7/10) | Generado (fuente) |
+| REF2-VFX-02 | `assets/art/vfx/hit_spark.png` (v2) | 512×512 | Sí | Chispa de impacto al dañar enemigos (imagen 8/10; sustituye a ART-04) | Generado, revisado, integrado |
+| REF2-VFX-02f | `assets/art/reference/hit_spark_v2_atlas.png` | 1280×720 | No | Atlas fuente (imagen 8/10) | Generado (fuente) |
+| REF2-UI-02 | `assets/art/ui/custodian_portrait.png` | 256×256 | Sí | Retrato del Custodio en la pantalla de muerte (imagen 9/10) | Generado, revisado, integrado |
+| REF2-UI-02f | `assets/art/reference/custodian_portrait_atlas.png` | 1280×720 | No | Atlas fuente (imagen 9/10) | Generado (fuente) |
+
+Postproceso reproducible: `tools/refinement_prep_round2.py`.
 
 ## Descartados
 
