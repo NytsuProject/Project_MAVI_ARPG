@@ -31,11 +31,16 @@ func _ready() -> void:
 
 
 func _spawn_enemies() -> void:
+	# Misma composicion que la arena (2 Hostigadores + 1 Bruto),
+	# sobre la mitad este de la sala: deja el eje de combate este
+	# despejado como en la arena clasica.
 	var specs: Array = [
 		{"scene": HOSTIGADOR_DEMO, "id": "hostigador_sal",
-			"pos": IsoRoomBuilder.cell_center(5, 2)},
+			"pos": IsoRoomBuilder.cell_center(8, 2)},
+		{"scene": HOSTIGADOR_DEMO, "id": "hostigador_sal",
+			"pos": IsoRoomBuilder.cell_center(9, 4)},
 		{"scene": BRUTO_DEMO, "id": "bruto_salitre",
-			"pos": IsoRoomBuilder.cell_center(6, 1)},
+			"pos": IsoRoomBuilder.cell_center(10, 1)},
 	]
 	for spec in specs:
 		var def := _load_enemy_def(str(spec["id"]))

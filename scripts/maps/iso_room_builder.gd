@@ -8,7 +8,7 @@ extends Node2D
 ## La arena anterior (combat_test.tscn) no se toca: esta sala es
 ## la alternativa hasta verificarla jugable.
 
-const COLS := 8
+const COLS := 11
 const ROWS := 6
 const ORIGIN := Vector2(-64.0, -140.0)
 const WALL_OFFSET := Vector2(-71.0, -67.0)
@@ -130,8 +130,8 @@ func _crate(actors: Node2D, tex: Texture2D, c: int, r: int,
 
 
 func _build_props(actors: Node2D) -> void:
-	_crate(actors, CRATE_WOOD_A, 5, 4, "CrateWoodA")
-	_crate(actors, CRATE_WOOD_B, 6, 3, "CrateWoodB")
+	_crate(actors, CRATE_WOOD_A, 7, 4, "CrateWoodA")
+	_crate(actors, CRATE_WOOD_B, 8, 3, "CrateWoodB")
 	_crate(actors, CRATE_METAL_A, 1, 4, "CrateMetalA")
 
 
@@ -186,8 +186,8 @@ func _build_colliders(actors: Node2D) -> void:
 	# camara): impide salir de la sala sin muro visible al sur.
 	_edge_body(actors, "EdgeFrontSE", e_pt, s_pt, 2.0, 26.0, center)
 	_edge_body(actors, "EdgeFrontSW", w_pt, s_pt, 2.0, 26.0, center)
-	_crate_body(actors, 5, 4, "CrateWoodA_body")
-	_crate_body(actors, 6, 3, "CrateWoodB_body")
+	_crate_body(actors, 7, 4, "CrateWoodA_body")
+	_crate_body(actors, 8, 3, "CrateWoodB_body")
 	_crate_body(actors, 1, 4, "CrateMetalA_body")
 	# Huella minima de los pilares de esquina.
 	var body := StaticBody2D.new()

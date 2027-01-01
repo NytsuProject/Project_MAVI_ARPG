@@ -212,7 +212,7 @@ La carpeta fuente NO se modifica; las salidas viven en
   `scripts/zones/iso_demo_zone.gd` (hereda intacta la lógica de
   `combat_test_zone`: sonda PRE-02, HUD, FSM, reaparición) +
   `scripts/maps/iso_room_builder.gd`.
-- Sala manual 8×6 celdas: suelos de piedra gris de la hoja
+- Sala manual 11×6 celdas: suelos de piedra gris de la hoja
   `floor_stone_02` (variantes 0, 1, 6, 11, 13, 14; la hoja 01 se
   descarto para la sala por pastel en el QA), esquina trasera +
   tramos NE/NW,
@@ -220,8 +220,12 @@ La carpeta fuente NO se modifica; las salidas viven en
   muros traseros abrazando la arista, cajas por su huella y
   retención invisible del borde frontal (plataforma abierta a
   cámara, sin muro sur visible).
-- Jugable con el combate intacto: Custodio en (1,3),
-  Hostigador en (5,2), Bruto en (6,1). Profundidad por y-sort
+- Jugable con el combate intacto: Custodio en (1,3); dos
+  Hostigadores en (8,2) y (9,4) y Bruto en (10,1) — misma
+  composicion que la arena clasica, con el eje este despejado
+  (la sonda de navegador combate hacia el este: con la sala
+  8×6 y un solo Hostigador la Estocada no alcanzaba objetivo
+  tras la esquiva, verificado en CI). Profundidad por y-sort
   dentro de `Actors` (suelos a z=-10); los sprites de muro se
   anclan por la costura de la esquina para que la fila de
   profundidad coincida con la celda lógica.
