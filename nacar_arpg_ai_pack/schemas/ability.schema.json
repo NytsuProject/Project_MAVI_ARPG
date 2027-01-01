@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nacar.example/schemas/ability.schema.json",
+  "title": "Nacar Ability Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "class_id",
+    "tags",
+    "delivery",
+    "resource_cost",
+    "cooldown_sec",
+    "role",
+    "targeting"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "class_id": {
+      "enum": [
+        "custodian",
+        "stalker",
+        "weaver",
+        "binder"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "delivery": {
+      "enum": [
+        "melee",
+        "projectile",
+        "area",
+        "cone",
+        "line",
+        "chain",
+        "ground",
+        "self",
+        "targeted",
+        "summon",
+        "dash"
+      ]
+    },
+    "role": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "clear",
+          "single_target",
+          "control",
+          "defense",
+          "mobility",
+          "resource",
+          "summon",
+          "support"
+        ]
+      },
+      "minItems": 1
+    },
+    "targeting": {
+      "enum": [
+        "cursor_direction",
+        "cursor_area",
+        "nearest_to_cursor",
+        "self",
+        "ground_point",
+        "automatic"
+      ]
+    },
+    "resource_cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "resource_gain": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cooldown_sec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "range": {
+      "type": "number",
+      "minimum": 0
+    },
+    "base_damage": {
+      "type": "number",
+      "minimum": 0
+    },
+    "weapon_coefficient": {
+      "type": "number",
+      "minimum": 0
+    },
+    "status_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "specialization": {
+      "type": "object",
+      "required": [
+        "point_cap",
+        "routes",
+        "major_transformations"
+      ],
+      "properties": {
+        "point_cap": {
+          "const": 15
+        },
+        "routes": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "nodes"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "major_transformations": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "support_tags_allowed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

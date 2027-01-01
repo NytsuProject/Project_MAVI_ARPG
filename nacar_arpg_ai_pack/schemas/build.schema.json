@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nacar.example/schemas/build.schema.json",
+  "title": "Nacar Build Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "class_id",
+    "mastery_id",
+    "active_skills",
+    "passive_nodes",
+    "gear_ids"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "class_id": {
+      "enum": [
+        "custodian",
+        "stalker",
+        "weaver",
+        "binder"
+      ]
+    },
+    "mastery_id": {
+      "type": "string"
+    },
+    "active_skills": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "ability_id",
+          "conduits"
+        ],
+        "properties": {
+          "ability_id": {
+            "type": "string"
+          },
+          "conduits": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "transformation_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "passive_nodes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "gear_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "target_content": {
+      "enum": [
+        "campaign",
+        "expedition",
+        "boss",
+        "speed_clear"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
