@@ -12,15 +12,15 @@ prompt real usado en cada generación; todos comparten la referencia
 | ID | Archivo | Dimensiones finales | Transparencia | Uso | Estado |
 |---|---|---|---|---|---|
 | ART-REF-01 | `assets/art/reference/concept_arena.png` | 1536×1024 | No | Referencia de estilo (ART-01). **No** es fondo del juego | Generado, revisado (NO integrado como recurso) |
-| ART-FLR-01 | `assets/art/environment/floors/floor_wet.png` | 1024×1024 | No | Suelo jugable (mosaico 3×2 con volteos) en `floor.gd` | Generado, revisado, integrado |
+| ART-FLR-01 | `assets/art/environment/floors/floor_wet.png` | 768×768 | No | Suelo jugable (mosaico 3×2 con volteos) en `floor.gd` | Generado, revisado, integrado |
 | ART-FLR-02 | `assets/art/environment/floors/floor_salt.png` | 1024×1024 | No | Velo translúcido de sal sobre la arena (`floor.gd`) | Generado, revisado, integrado |
 | ART-BG-01 | `assets/art/environment/background/bg_far_ruins.png` | 2048×869 | No | Fondo lejano: ciudad hundida tras el perímetro (`floor.gd`) | Generado, revisado, integrado |
-| ART-ARQ-01 | `assets/art/environment/architecture/arch_ruin.png` | 768×768 | Sí | Obstáculo `BlockNorth` (misma huella 130×64) | Generado, revisado, integrado |
-| ART-ARQ-02 | `assets/art/environment/architecture/column_broken.png` | 768×768 | Sí | Obstáculo `BlockSouth` (misma huella 130×64) | Generado, revisado, integrado |
-| ART-ARQ-03 | `assets/art/environment/architecture/wall_segment.png` | 768×768 | Sí | Muros perimetrales (textura repetida; mismas huellas VS-01) | Generado, revisado, integrado |
-| ART-ARQ-04 | `assets/art/environment/architecture/altar.png` | 768×768 | Sí | Decoración exterior norte (`DecorAltarN`, sin colisión) | Generado, revisado, integrado |
-| ART-ARQ-05 | `assets/art/environment/architecture/monolith.png` | 768×768 | Sí | Decoración exterior este (`DecorMonolithE`, sin colisión) | Generado, revisado, integrado con otro rol* |
-| ART-ARQ-06 | `assets/art/environment/architecture/column_tall.png` | 768×768 | Sí | Decoración exterior oeste (`DecorFallenColumnW`, sin colisión) | Generado, revisado, integrado con otro rol* |
+| ART-ARQ-01 | `assets/art/environment/architecture/arch_ruin.png` | 512×512 | Sí | Obstáculo `BlockNorth` (misma huella 130×64) | Generado, revisado, integrado |
+| ART-ARQ-02 | `assets/art/environment/architecture/column_broken.png` | 512×512 | Sí | Obstáculo `BlockSouth` (misma huella 130×64) | Generado, revisado, integrado |
+| ART-ARQ-03 | `assets/art/environment/architecture/wall_segment.png` | 512×512 | Sí | Muros perimetrales (textura repetida; mismas huellas VS-01) | Generado, revisado, integrado |
+| ART-ARQ-04 | `assets/art/environment/architecture/altar.png` | 512×512 | Sí | Decoración exterior norte (`DecorAltarN`, sin colisión) | Generado, revisado, integrado |
+| ART-ARQ-05 | `assets/art/environment/architecture/monolith.png` | 512×512 | Sí | Decoración exterior este (`DecorMonolithE`, sin colisión) | Generado, revisado, integrado con otro rol* |
+| ART-ARQ-06 | `assets/art/environment/architecture/column_tall.png` | 512×512 | Sí | Decoración exterior oeste (`DecorFallenColumnW`, sin colisión) | Generado, revisado, integrado con otro rol* |
 
 \* ART-ARQ-05 salió como **pareja de losas** (no monolito único) y
 ART-ARQ-06 como columna **tumbada** (no vertical): se descartan para el
