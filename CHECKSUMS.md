@@ -1,7 +1,7 @@
 # CHECKSUMS SHA-256
 
 fa16da22c860ad5ac9fa8f98d2f8146aeeadd2012fdcd1070d6d4721ba1705d2  .github/workflows/pre05.yml
-a0de76e63b84f5ac72d2ed332e985451b5332b3ab2a620cebbf4328fef803dc0  .gitignore
+143d1160a5ad64b79ec31022254b7486d0e2828318cf5ad4edb3d2a13835030b  .gitignore
 b4eb3d8585d7b18fe46e5b73fee51f121d6618c0e160d62346329e69ae7e6cd8  AGENTS.md
 149f00aedaca409b916606462691997195d8f6181dc4ddea3f57e316f7563f19  AUDITORIA_FASE_10.md
 be140feab845f70d33da8a3b34d6670bf002ed1f592c80c1216f1c14b78ad63b  MANIFEST.md
@@ -127,8 +127,7 @@ b7a6f347a4327bff16081ec5bfb394c4cad066417e2e6c4ef67c86d2f5fc6272  tests/test_ene
 52bf15e7e66d7e74d8008057a9ed9f21f5437d36c63ce86f780c4506b8ffec4a  tests/test_health_component.gd
 1d2e69e3f8d610b15eb8e5d69fba3d0353d12502fafd00fce8f800184e8bfb6b  tests/test_player_movement.gd
 f81d0d8b3f27b8c3762991185e0f4ebd2eb54aa43081254c2a69c477b10ca865  tests/test_skill_combat.gd
-99aa70d880be7dd999ba71acc7172f49184f2ab4996f8d0f09def013665eab69  tools/__pycache__/browser_probe.cpython-311.pyc
 425c84b6c2e831444d9633a54fc51fa51be212518bcf55f3d838be43cef5bd63  tools/browser_probe.py
 199e231f62921434e2150ee867105daf15018d151806f82364c2b59298009f9e  tools/validate_data.py
 
-Total: 130 archivos (VS-01). El propio CHECKSUMS.md no se lista.
+Total: 129 archivos (VS-01). El propio CHECKSUMS.md no se lista.
