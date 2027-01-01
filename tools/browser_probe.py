@@ -2,15 +2,16 @@
 """Prueba PRE-05 en navegador real (Chromium y Firefox via Playwright).
 
 Sirve el export web ya construido (build/), abre la pagina en un contexto
-persistente, espera la sonda PRE-02 (document.title = PRE02_COUNT=n),
-verifica con teclado real que el jugador se mueve (window.__nacarPlayerX),
-cierra el navegador y lo reabre con el MISMO perfil: el contador solo
-puede incrementarse si user:// (IndexedDB) persistio entre sesiones.
+persistente, espera la sonda PRE-02 (document.title = PRE02_COUNT=n o
+window.__nacarProbeCount), verifica con teclado real que el jugador se
+mueve (window.__nacarPlayerX), cierra el navegador y lo reabre con el
+MISMO perfil: el contador solo puede incrementarse si user:// (IndexedDB)
+persistio entre sesiones. Escribe report.txt y capturas en el workdir
+(artefacto de CI) para diagnostico aunque falle.
 
 Uso: python3 tools/browser_probe.py [base_url] [workdir]
 Requiere: pip install playwright && python -m playwright install chromium firefox
-Sale 1 si alguna comprobacion falla. Un export que carga NO basta: se
-exige sonda, movimiento y persistencia entre reinicios del navegador.
+Sale 1 si alguna comprobacion falla.
 """
 from __future__ import annotations
 
@@ -21,67 +22,98 @@ from pathlib import Path
 
 BASE_URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8765/"
 WORKDIR = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/nacar-browser-probe")
-
 TITLE_RE = re.compile(r"PRE02_COUNT=(\d+)")
+REPORT_LINES: list[str] = []
 
 
-def wait_count(page, timeout_s: float = 90.0) -> int:
+def log(message: str) -> None:
+    print(message, flush=True)
+    REPORT_LINES.append(message)
+    try:
+        WORKDIR.mkdir(parents=True, exist_ok=True)
+        (WORKDIR / "report.txt").write_text("\n".join(REPORT_LINES) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+
+
+def wait_count(page, kind: str, timeout_s: float = 60.0) -> int:
     deadline = time.time() + timeout_s
     last_title = ""
     while time.time() < deadline:
-        last_title = page.title()
-        m = TITLE_RE.search(last_title)
+        try:
+            last_title = page.title()
+        except Exception:  # noqa: BLE001 - la pagina aun bootando
+            last_title = ""
+        m = TITLE_RE.search(last_title or "")
         if m:
             return int(m.group(1))
+        try:
+            probe_var = page.evaluate("window.__nacarProbeCount")
+            if probe_var is not None:
+                return int(probe_var)
+        except Exception:  # noqa: BLE001
+            pass
         page.wait_for_timeout(500)
-    raise AssertionError(f"sonda PRE02 no aparecio; title final: {last_title!r}")
+    try:
+        page.screenshot(path=str(WORKDIR / f"timeout-{kind}.png"), timeout=10_000)
+    except Exception:  # noqa: BLE001
+        pass
+    raise AssertionError(
+        f"[{kind}] sonda PRE02 no aparecio en {timeout_s:.0f}s; title={last_title!r}"
+    )
 
 
-def player_x(page):
-    value = page.evaluate("window.__nacarPlayerX")
-    if value is None:
-        raise AssertionError("__nacarPlayerX no publicado por la sonda")
-    return float(value)
+def player_x(page, kind: str) -> float:
+    page.wait_for_function("window.__nacarPlayerX !== undefined", timeout=30_000)
+    return float(page.evaluate("window.__nacarPlayerX"))
 
 
 def run_browser(pw, kind: str) -> None:
     profile = WORKDIR / f"profile-{kind}"
     profile.mkdir(parents=True, exist_ok=True)
     launcher = pw.chromium if kind == "chromium" else pw.firefox
-
     counts: list[int] = []
+
     for attempt in (1, 2):
         context = launcher.launch_persistent_context(
-            str(profile), headless=True,
+            str(profile),
+            headless=True,
             args=["--enable-unsafe-swiftshader"] if kind == "chromium" else [],
         )
-        page = context.pages[0] if context.pages else context.new_page()
-        console_errors: list[str] = []
-        page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
-        page.on("pageerror", lambda exc: console_errors.append(str(exc)))
-        page.goto(BASE_URL, wait_until="load", timeout=60_000)
-        count = wait_count(page)
-        counts.append(count)
-        x0 = player_x(page)
-        page.keyboard.down("d")
-        page.wait_for_timeout(1500)
-        page.keyboard.up("d")
-        x1 = player_x(page)
-        page.screenshot(path=str(WORKDIR / f"shot-{kind}-{attempt}.png"))
-        context.close()
-        print(f"[{kind}] sesion {attempt}: PRE02_COUNT={count} jugadorX {x0:.1f} -> {x1:.1f}")
-        if x1 - x0 < 40.0:
-            raise AssertionError(f"[{kind}] el jugador no se movio con 'd': {x0} -> {x1}")
-        real_errors = [e for e in console_errors if "PRE02" not in e]
-        if real_errors:
-            print(f"[{kind}] errores de consola (informativo): {real_errors[:5]}")
+        try:
+            page = context.pages[0] if context.pages else context.new_page()
+
+            def on_console(msg, kind=kind):
+                log(f"[{kind}] consola {msg.type}: {msg.text[:300]}")
+
+            page.on("console", on_console)
+            page.on("pageerror", lambda exc: log(f"[{kind}] pageerror: {str(exc)[:300]}"))
+            page.goto(BASE_URL, wait_until="load", timeout=60_000)
+            count = wait_count(page, kind)
+            counts.append(count)
+            x0 = player_x(page, kind)
+            try:
+                page.click("canvas", timeout=5_000)
+            except Exception:  # noqa: BLE001 - el canvas puede tardar; el teclado va a la pagina igual
+                pass
+            page.keyboard.down("d")
+            page.wait_for_timeout(1500)
+            page.keyboard.up("d")
+            x1 = player_x(page, kind)
+            page.screenshot(path=str(WORKDIR / f"shot-{kind}-{attempt}.png"))
+            log(f"[{kind}] sesion {attempt}: PRE02_COUNT={count} jugadorX {x0:.1f} -> {x1:.1f}")
+            if x1 - x0 < 40.0:
+                fe = page.evaluate("typeof window.__nacarPlayerX")
+                raise AssertionError(f"[{kind}] sin movimiento con 'd': {x0} -> {x1} (typeof X={fe})")
+        finally:
+            context.close()
 
     if counts[1] != counts[0] + 1:
         raise AssertionError(
             f"[{kind}] persistencia user:// NO verificada: conteos {counts} "
             "(se esperaba incremento exacto entre cierres del navegador)"
         )
-    print(f"PASO [{kind}] movimiento + persistencia entre sesiones: {counts[0]} -> {counts[1]}")
+    log(f"PASO [{kind}] movimiento + persistencia entre sesiones: {counts[0]} -> {counts[1]}")
 
 
 def main() -> int:
@@ -91,6 +123,7 @@ def main() -> int:
         print("FALLO: falta playwright. pip install playwright && playwright install chromium firefox")
         return 1
     WORKDIR.mkdir(parents=True, exist_ok=True)
+    log(f"browser_probe base={BASE_URL} workdir={WORKDIR}")
     failures = 0
     with sync_playwright() as pw:
         for kind in ("chromium", "firefox"):
@@ -98,11 +131,11 @@ def main() -> int:
                 run_browser(pw, kind)
             except Exception as exc:  # noqa: BLE001 - reportar y seguir con el otro navegador
                 failures += 1
-                print(f"FALLO [{kind}]: {exc}")
+                log(f"FALLO [{kind}]: {exc}")
     if failures:
-        print(f"BROWSER_PROBE failures={failures}")
+        log(f"BROWSER_PROBE failures={failures}")
         return 1
-    print("BROWSER_PROBE PASO (chromium + firefox)")
+    log("BROWSER_PROBE PASO (chromium + firefox)")
     return 0
 
 

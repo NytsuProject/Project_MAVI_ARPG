@@ -87,9 +87,9 @@ func _report(verified_count: int, expected_count: int, ok: bool) -> void:
 		% [status, verified_count, expected_count, str(persistent)]
 	)
 	if OS.has_feature("web"):
-		JavaScriptBridge.eval(
+		var js := (
 			"document.title = 'PRE02_COUNT=%d';"
 			+ " window.__nacarProbeCount = %d;"
 			+ " console.log('PRE02_PERSIST_STATUS=%s COUNT=%d');"
-			% [verified_count, verified_count, status, verified_count]
-		)
+		) % [verified_count, verified_count, status, verified_count]
+		JavaScriptBridge.eval(js)

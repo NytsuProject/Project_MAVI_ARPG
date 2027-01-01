@@ -154,12 +154,20 @@ jobs:
             sleep 1
           done
           curl -sf http://127.0.0.1:8765/index.html >/dev/null
+          set +e
           python tools/browser_probe.py http://127.0.0.1:8765/ /tmp/nacar-browser-probe
+          probe_exit=$?
+          set -e
+          echo "--- browser_probe report.txt ---"
+          cat /tmp/nacar-browser-probe/report.txt 2>/dev/null || true
+          exit $probe_exit
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: browser-screenshots
-          path: /tmp/nacar-browser-probe/*.png
+          path: |
+            /tmp/nacar-browser-probe/*.png
+            /tmp/nacar-browser-probe/report.txt
           if-no-files-found: ignore
           retention-days: 14
