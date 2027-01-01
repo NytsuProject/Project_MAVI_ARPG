@@ -583,3 +583,1279 @@
           "rotation": "none"
         },
         {
+          "index": 17,
+          "column": 2,
+          "row": 5,
+          "material_id": "blue_violet_cracked",
+          "visual_label": "Piedra azul-violeta agrietada",
+          "tags": [
+            "floor",
+            "stone",
+            "blue_violet",
+            "cracked"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        }
+      ],
+      "tsx": {
+        "tilewidth": 128,
+        "tileheight": 64,
+        "tilecount": 18,
+        "columns": 3,
+        "trans": "ff00ff"
+      },
+      "warning": "Wide color/material diversity; treat as semantic surfaces, not interchangeable noise."
+    },
+    {
+      "id": "floor_pattern_01",
+      "path": "assets/iso/sheets/floor_pattern_01.png",
+      "source": "Recursos Graficos - Assets/SBS - Isometric Floor Tiles - Small 128x64/Small 128x64/Interior/Pattern/Floor_Pattern_01-128x64.png",
+      "style_family": "sbs_phototextured_small",
+      "projection": "isometric_2_1",
+      "logical_cell_px": [
+        128,
+        64
+      ],
+      "source_region_px": [
+        128,
+        64
+      ],
+      "columns": 3,
+      "rows": 6,
+      "index_formula": "row * columns + column",
+      "role": "ornamental_floor_accent",
+      "tiles": [
+        {
+          "index": 0,
+          "column": 0,
+          "row": 0,
+          "material_id": "gold_engraved_ornament",
+          "visual_label": "Ornamento dorado grabado",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 1,
+          "column": 1,
+          "row": 0,
+          "material_id": "violet_blue_motif",
+          "visual_label": "Motivo violeta-azul",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 2,
+          "column": 2,
+          "row": 0,
+          "material_id": "teal_ornamental",
+          "visual_label": "Motivo turquesa",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 3,
+          "column": 0,
+          "row": 1,
+          "material_id": "gray_star_relief",
+          "visual_label": "Relieve/estrella gris",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 4,
+          "column": 1,
+          "row": 1,
+          "material_id": "pale_crack_geometry",
+          "visual_label": "Geometria de grietas clara",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 5,
+          "column": 2,
+          "row": 1,
+          "material_id": "violet_gold_band",
+          "visual_label": "Banda lineal violeta/dorada",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 6,
+          "column": 0,
+          "row": 2,
+          "material_id": "gray_diamond_mosaic",
+          "visual_label": "Mosaico romboidal gris",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 7,
+          "column": 1,
+          "row": 2,
+          "material_id": "teal_square_mosaic",
+          "visual_label": "Mosaico turquesa cuadriculado",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 8,
+          "column": 2,
+          "row": 2,
+          "material_id": "ivory_black_filagree",
+          "visual_label": "Filigrana marfil/negro",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 9,
+          "column": 0,
+          "row": 3,
+          "material_id": "brown_brick_pattern",
+          "visual_label": "Patron de ladrillo marron",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 10,
+          "column": 1,
+          "row": 3,
+          "material_id": "cream_parallel_lines",
+          "visual_label": "Lineas paralelas sobre crema",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 11,
+          "column": 2,
+          "row": 3,
+          "material_id": "sand_teal_inlay",
+          "visual_label": "Inserto arena/turquesa",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 12,
+          "column": 0,
+          "row": 4,
+          "material_id": "pink_geometric",
+          "visual_label": "Geometria pastel rosada",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 13,
+          "column": 1,
+          "row": 4,
+          "material_id": "pale_micro_pattern",
+          "visual_label": "Micro-patron claro",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 14,
+          "column": 2,
+          "row": 4,
+          "material_id": "green_rose_mosaic",
+          "visual_label": "Mosaico verde/rosado",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 15,
+          "column": 0,
+          "row": 5,
+          "material_id": "gold_crest",
+          "visual_label": "Emblema/filigrana dorada",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 16,
+          "column": 1,
+          "row": 5,
+          "material_id": "copper_rose_ornament",
+          "visual_label": "Ornamento rosa/cobre",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        },
+        {
+          "index": 17,
+          "column": 2,
+          "row": 5,
+          "material_id": "red_purple_ornament",
+          "visual_label": "Ornamento rojo/purpura",
+          "tags": [
+            "floor_accent",
+            "ornamental",
+            "pattern"
+          ],
+          "recommended_frequency": "focal_only",
+          "rotation": "none"
+        }
+      ],
+      "tsx": {
+        "tilewidth": 128,
+        "tileheight": 64,
+        "tilecount": 18,
+        "columns": 3,
+        "trans": "ff00ff"
+      },
+      "warning": "Use as focal inlays/bands/altar motifs, never as randomized base floor."
+    },
+    {
+      "id": "floor_stones_01",
+      "path": "assets/iso/sheets/floor_stones_01.png",
+      "source": "Recursos Graficos - Assets/SBS - Isometric Floor Tiles - Small 128x64/Small 128x64/Exterior/Stones/Floor_Stones_01-128x64.png",
+      "style_family": "sbs_phototextured_small",
+      "projection": "isometric_2_1",
+      "logical_cell_px": [
+        128,
+        64
+      ],
+      "source_region_px": [
+        128,
+        64
+      ],
+      "columns": 3,
+      "rows": 6,
+      "index_formula": "row * columns + column",
+      "role": "exterior_stone_terrain",
+      "tiles": [
+        {
+          "index": 0,
+          "column": 0,
+          "row": 0,
+          "material_id": "green_moss_rounded_cobble",
+          "visual_label": "Adoquin redondeado verde/musgo",
+          "tags": [
+            "exterior",
+            "cobble",
+            "moss"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 1,
+          "column": 1,
+          "row": 0,
+          "material_id": "green_stone_path",
+          "visual_label": "Piedra verdosa de camino",
+          "tags": [
+            "exterior",
+            "stone_path",
+            "green"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 2,
+          "column": 2,
+          "row": 0,
+          "material_id": "gray_taupe_cobble",
+          "visual_label": "Adoquin gris/taupe",
+          "tags": [
+            "exterior",
+            "cobble",
+            "gray"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 3,
+          "column": 0,
+          "row": 1,
+          "material_id": "pale_dry_earth",
+          "visual_label": "Tierra/arena clara",
+          "tags": [
+            "exterior",
+            "earth",
+            "dry"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 4,
+          "column": 1,
+          "row": 1,
+          "material_id": "white_rubble",
+          "visual_label": "Escombro muy claro",
+          "tags": [
+            "exterior",
+            "rubble",
+            "light"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 5,
+          "column": 2,
+          "row": 1,
+          "material_id": "blue_gray_cobble",
+          "visual_label": "Adoquin azul-gris",
+          "tags": [
+            "exterior",
+            "cobble",
+            "cold"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 6,
+          "column": 0,
+          "row": 2,
+          "material_id": "green_joint_paving",
+          "visual_label": "Pavimento verde con juntas",
+          "tags": [
+            "exterior",
+            "paving",
+            "vegetation"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 7,
+          "column": 1,
+          "row": 2,
+          "material_id": "pale_cracked_stone",
+          "visual_label": "Piedra clara quebrada",
+          "tags": [
+            "exterior",
+            "cracked",
+            "light"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 8,
+          "column": 2,
+          "row": 2,
+          "material_id": "multicolor_gravel",
+          "visual_label": "Grava/adoquin multicolor",
+          "tags": [
+            "exterior",
+            "gravel",
+            "mixed"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 9,
+          "column": 0,
+          "row": 3,
+          "material_id": "rust_gray_cracked",
+          "visual_label": "Grava rojiza/gris agrietada",
+          "tags": [
+            "exterior",
+            "gravel",
+            "rust"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 10,
+          "column": 1,
+          "row": 3,
+          "material_id": "dark_rubble",
+          "visual_label": "Escombro gris oscuro",
+          "tags": [
+            "exterior",
+            "rubble",
+            "dark"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 11,
+          "column": 2,
+          "row": 3,
+          "material_id": "moss_yellow_ground",
+          "visual_label": "Terreno verde-amarillo musgo",
+          "tags": [
+            "exterior",
+            "moss",
+            "yellow_green"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 12,
+          "column": 0,
+          "row": 4,
+          "material_id": "red_cracked_earth",
+          "visual_label": "Tierra roja agrietada",
+          "tags": [
+            "exterior",
+            "earth",
+            "red"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 13,
+          "column": 1,
+          "row": 4,
+          "material_id": "gray_cracked_stone",
+          "visual_label": "Piedra gris agrietada",
+          "tags": [
+            "exterior",
+            "stone",
+            "cracked"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 14,
+          "column": 2,
+          "row": 4,
+          "material_id": "orange_cracked_earth",
+          "visual_label": "Tierra naranja agrietada",
+          "tags": [
+            "exterior",
+            "earth",
+            "orange"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 15,
+          "column": 0,
+          "row": 5,
+          "material_id": "light_gray_stone_path",
+          "visual_label": "Piedra gris clara",
+          "tags": [
+            "exterior",
+            "stone_path",
+            "light_gray"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 16,
+          "column": 1,
+          "row": 5,
+          "material_id": "green_moss_terrain",
+          "visual_label": "Terreno verde musgo",
+          "tags": [
+            "exterior",
+            "moss",
+            "green"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 17,
+          "column": 2,
+          "row": 5,
+          "material_id": "brown_rocky_ground",
+          "visual_label": "Tierra parda pedregosa",
+          "tags": [
+            "exterior",
+            "rocky",
+            "brown"
+          ],
+          "recommended_frequency": "terrain_cluster_or_transition",
+          "rotation": "none"
+        }
+      ],
+      "tsx": {
+        "tilewidth": 128,
+        "tileheight": 64,
+        "tilecount": 18,
+        "columns": 3,
+        "trans": "ff00ff"
+      },
+      "warning": "Outdoor cobble/earth/rubble materials; do not blend arbitrarily with interior Stone floors."
+    },
+    {
+      "id": "wall_thick_stone_se",
+      "path": "assets/iso/sheets/wall_thick_stone_se.png",
+      "source": "Recursos Graficos - Assets/SBS - Isometric Wall Pack - Small/Small Wall Tiles/Thick 72x100/Thick_Stone_01-SE-72x100.png",
+      "style_family": "sbs_phototextured_small",
+      "projection": "isometric_2_1",
+      "logical_cell_px": [
+        128,
+        64
+      ],
+      "source_region_px": [
+        144,
+        100
+      ],
+      "columns": 3,
+      "rows": 4,
+      "index_formula": "row * columns + column",
+      "role": "wall_high_concave_corner_or_segment_source",
+      "tiles": [
+        {
+          "index": 0,
+          "column": 0,
+          "row": 0,
+          "material_id": "stone_cold_grey_a",
+          "visual_label": "Piedra gris fria, textura fina",
+          "tags": [
+            "wall",
+            "stone",
+            "cool_gray",
+            "main_candidate"
+          ],
+          "pairing_rule": "Use same index/material_id across corner, NE and NW side modules where derived from the same source sheet."
+        },
+        {
+          "index": 1,
+          "column": 1,
+          "row": 0,
+          "material_id": "stone_mist_green",
+          "visual_label": "Piedra gris verdosa clara",
+          "tags": [
+            "wall",
+            "stone",
+            "green_gray"
+          ],
+          "pairing_rule": "Use same index/material_id across corner, NE and NW side modules where derived from the same source sheet."
+        },
+        {
+          "index": 2,
+          "column": 2,
+          "row": 0,
+          "material_id": "stone_cracked_warm",
+          "visual_label": "Piedra pardo-gris agrietada",
+          "tags": [
+            "wall",
+            "stone",
+            "warm_gray",
+            "cracked"
+          ],
+          "pairing_rule": "Use same index/material_id across corner, NE and NW side modules where derived from the same source sheet."
+        },
+        {
+          "index": 3,
+          "column": 0,
+          "row": 1,
+          "material_id": "stone_mid_grey",
+          "visual_label": "Piedra gris medio/taupe",
+          "tags": [
+            "wall",
+            "stone",
+            "neutral_gray"
+          ],
+          "pairing_rule": "Use same index/material_id across corner, NE and NW side modules where derived from the same source sheet."
+        },
+        {
+          "index": 4,
+          "column": 1,
+          "row": 1,
+          "material_id": "stone_moss_ochre",
+          "visual_label": "Piedra verdosa/ocre",
+          "tags": [
+            "wall",
+            "stone",
+            "moss",
+            "ochre"
+          ],
+          "pairing_rule": "Use same index/material_id across corner, NE and NW side modules where derived from the same source sheet."
+        },
+        {
+          "index": 5,
+          "column": 2,
+          "row": 1,
+          "material_id": "stone_abyss_dark",
+          "visual_label": "Piedra muy oscura",
+          "tags": [
+            "wall",
+            "stone",
+            "near_black"
+          ],
+          "pairing_rule": "Use same index/material_id across corner, NE and NW side modules where derived from the same source sheet."
+        },
+        {
+          "index": 6,
+          "column": 0,
+          "row": 2,
+          "material_id": "stone_gravel_grey",
+          "visual_label": "Piedra gris granulada con motas",
+          "tags": [
+            "wall",
+            "stone",
+            "gravel"
+          ],
+          "pairing_rule": "Use same index/material_id across corner, NE and NW side modules where derived from the same source sheet."
+        },
+        {
+          "index": 7,
+          "column": 1,
+          "row": 2,
+          "material_id": "stone_sediment_brown",
+          "visual_label": "Piedra parda/ocre moteada",
+          "tags": [
+            "wall",
+            "stone",
+            "brown"
+          ],
+          "pairing_rule": "Use same index/material_id across corner, NE and NW side modules where derived from the same source sheet."
+        },
+        {
+          "index": 8,
+          "column": 2,
+          "row": 2,
+          "material_id": "stone_muted_violet",
+          "visual_label": "Piedra malva/morada",
+          "tags": [
+            "wall",
+            "stone",
+            "violet"
+          ],
+          "pairing_rule": "Use same index/material_id across corner, NE and NW side modules where derived from the same source sheet."
+        },
+        {
+          "index": 9,
+          "column": 0,
+          "row": 3,
+          "material_id": "stone_sand_light",
+          "visual_label": "Arenisca clara",
+          "tags": [
+            "wall",
+            "stone",
+            "sandstone"
+          ],
+          "pairing_rule": "Use same index/material_id across corner, NE and NW side modules where derived from the same source sheet."
+        },
+        {
+          "index": 10,
+          "column": 1,
+          "row": 3,
+          "material_id": "stone_gold_warm",
+          "visual_label": "Piedra dorada/amarillenta",
+          "tags": [
+            "wall",
+            "stone",
+            "gold"
+          ],
+          "pairing_rule": "Use same index/material_id across corner, NE and NW side modules where derived from the same source sheet."
+        },
+        {
+          "index": 11,
+          "column": 2,
+          "row": 3,
+          "material_id": "stone_ivory",
+          "visual_label": "Piedra marfil/beige clara",
+          "tags": [
+            "wall",
+            "stone",
+            "ivory"
+          ],
+          "pairing_rule": "Use same index/material_id across corner, NE and NW side modules where derived from the same source sheet."
+        }
+      ],
+      "catalog_kind": "wall_corner",
+      "catalog_orientation": "concave_back",
+      "source_name_size": "72x100",
+      "warning": "Image region (144x100) differs from logical cell. Verify texture origin/offset in Godot; don't infer anchor from sprite center."
+    },
+    {
+      "id": "wall_thick_side_ne",
+      "path": "assets/iso/sheets/wall_thick_side_ne.png",
+      "source": "Derived from wall_thick_stone_se: one face extracted and masked; not an original standalone source sheet.",
+      "style_family": "sbs_phototextured_small",
+      "projection": "isometric_2_1",
+      "logical_cell_px": [
+        128,
+        64
+      ],
+      "source_region_px": [
+        144,
+        100
+      ],
+      "columns": 3,
+      "rows": 4,
+      "index_formula": "row * columns + column",
+      "role": "wall_straight_derived",
+      "tiles": [
+        {
+          "index": 0,
+          "column": 0,
+          "row": 0,
+          "material_id": "stone_cold_grey_a",
+          "visual_label": "Piedra gris fria, textura fina",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NE"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 1,
+          "column": 1,
+          "row": 0,
+          "material_id": "stone_mist_green",
+          "visual_label": "Piedra gris verdosa clara",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NE"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 2,
+          "column": 2,
+          "row": 0,
+          "material_id": "stone_cracked_warm",
+          "visual_label": "Piedra pardo-gris agrietada",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NE"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 3,
+          "column": 0,
+          "row": 1,
+          "material_id": "stone_mid_grey",
+          "visual_label": "Piedra gris medio/taupe",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NE"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 4,
+          "column": 1,
+          "row": 1,
+          "material_id": "stone_moss_ochre",
+          "visual_label": "Piedra verdosa/ocre",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NE"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 5,
+          "column": 2,
+          "row": 1,
+          "material_id": "stone_abyss_dark",
+          "visual_label": "Piedra muy oscura",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NE"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 6,
+          "column": 0,
+          "row": 2,
+          "material_id": "stone_gravel_grey",
+          "visual_label": "Piedra gris granulada con motas",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NE"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 7,
+          "column": 1,
+          "row": 2,
+          "material_id": "stone_sediment_brown",
+          "visual_label": "Piedra parda/ocre moteada",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NE"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 8,
+          "column": 2,
+          "row": 2,
+          "material_id": "stone_muted_violet",
+          "visual_label": "Piedra malva/morada",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NE"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 9,
+          "column": 0,
+          "row": 3,
+          "material_id": "stone_sand_light",
+          "visual_label": "Arenisca clara",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NE"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 10,
+          "column": 1,
+          "row": 3,
+          "material_id": "stone_gold_warm",
+          "visual_label": "Piedra dorada/amarillenta",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NE"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 11,
+          "column": 2,
+          "row": 3,
+          "material_id": "stone_ivory",
+          "visual_label": "Piedra marfil/beige clara",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NE"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        }
+      ],
+      "derived_from": "wall_thick_stone_se",
+      "orientation": "NE",
+      "warning": "These are generated crops from one side of a concave source module; validate seam continuity and orientation before procedural use."
+    },
+    {
+      "id": "wall_thick_side_nw",
+      "path": "assets/iso/sheets/wall_thick_side_nw.png",
+      "source": "Derived from wall_thick_stone_se: one face extracted and masked; not an original standalone source sheet.",
+      "style_family": "sbs_phototextured_small",
+      "projection": "isometric_2_1",
+      "logical_cell_px": [
+        128,
+        64
+      ],
+      "source_region_px": [
+        144,
+        100
+      ],
+      "columns": 3,
+      "rows": 4,
+      "index_formula": "row * columns + column",
+      "role": "wall_straight_derived",
+      "tiles": [
+        {
+          "index": 0,
+          "column": 0,
+          "row": 0,
+          "material_id": "stone_cold_grey_a",
+          "visual_label": "Piedra gris fria, textura fina",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NW"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 1,
+          "column": 1,
+          "row": 0,
+          "material_id": "stone_mist_green",
+          "visual_label": "Piedra gris verdosa clara",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NW"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 2,
+          "column": 2,
+          "row": 0,
+          "material_id": "stone_cracked_warm",
+          "visual_label": "Piedra pardo-gris agrietada",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NW"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 3,
+          "column": 0,
+          "row": 1,
+          "material_id": "stone_mid_grey",
+          "visual_label": "Piedra gris medio/taupe",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NW"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 4,
+          "column": 1,
+          "row": 1,
+          "material_id": "stone_moss_ochre",
+          "visual_label": "Piedra verdosa/ocre",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NW"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 5,
+          "column": 2,
+          "row": 1,
+          "material_id": "stone_abyss_dark",
+          "visual_label": "Piedra muy oscura",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NW"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 6,
+          "column": 0,
+          "row": 2,
+          "material_id": "stone_gravel_grey",
+          "visual_label": "Piedra gris granulada con motas",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NW"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 7,
+          "column": 1,
+          "row": 2,
+          "material_id": "stone_sediment_brown",
+          "visual_label": "Piedra parda/ocre moteada",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NW"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 8,
+          "column": 2,
+          "row": 2,
+          "material_id": "stone_muted_violet",
+          "visual_label": "Piedra malva/morada",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NW"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 9,
+          "column": 0,
+          "row": 3,
+          "material_id": "stone_sand_light",
+          "visual_label": "Arenisca clara",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NW"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 10,
+          "column": 1,
+          "row": 3,
+          "material_id": "stone_gold_warm",
+          "visual_label": "Piedra dorada/amarillenta",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NW"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        },
+        {
+          "index": 11,
+          "column": 2,
+          "row": 3,
+          "material_id": "stone_ivory",
+          "visual_label": "Piedra marfil/beige clara",
+          "tags": [
+            "wall",
+            "straight_segment",
+            "NW"
+          ],
+          "pairing_rule": "Must use same atlas index/material_id as the connected wall corner and opposite side."
+        }
+      ],
+      "derived_from": "wall_thick_stone_se",
+      "orientation": "NW",
+      "warning": "These are generated crops from one side of a concave source module; validate seam continuity and orientation before procedural use."
+    }
+  ],
+  "source_families": [
+    {
+      "id": "floor_small_exterior",
+      "path": "Recursos Graficos - Assets/SBS - Isometric Floor Tiles - Small 128x64/Small 128x64/Exterior/",
+      "themes": [
+        "Dry",
+        "Elements",
+        "Flora",
+        "Grass",
+        "Ice",
+        "Rocky",
+        "Stones"
+      ],
+      "role": "outdoor_ground",
+      "ts_metadata": "TSX: 128x64, 18 tiles, 3 cols per atlas",
+      "do_not_mix": "Choose one biome theme per room; grass/flora/ice/rocky are materials/biomes, not random accents."
+    },
+    {
+      "id": "floor_small_interior",
+      "path": "Recursos Graficos - Assets/SBS - Isometric Floor Tiles - Small 128x64/Small 128x64/Interior/",
+      "themes": [
+        "Brick",
+        "Grill",
+        "Metal",
+        "Pattern",
+        "Stone",
+        "Tile",
+        "Wood"
+      ],
+      "role": "interior_floor",
+      "ts_metadata": "TSX: 128x64, 18 tiles, 3 cols per atlas",
+      "do_not_mix": "Keep material theme coherent; Pattern is an ornament/inlay family."
+    },
+    {
+      "id": "wall_small_flat",
+      "path": "Recursos Graficos - Assets/SBS - Isometric Wall Pack - Small/Small Wall Tiles/Flat 64x96/",
+      "themes": [
+        "Stone",
+        "Brick",
+        "Wood",
+        "WindowA",
+        "WindowB",
+        "SE",
+        "SW"
+      ],
+      "role": "low_wall_or_wall_face",
+      "logical_note": "Shorter/flat wall module family; 64x96 appears in source name, processed atlas uses 128x96 image regions. Resolve source tile footprint vs image region."
+    },
+    {
+      "id": "wall_small_thick",
+      "path": "Recursos Graficos - Assets/SBS - Isometric Wall Pack - Small/Small Wall Tiles/Thick 72x100/",
+      "themes": [
+        "Stone",
+        "Brick",
+        "Wood",
+        "WindowA",
+        "WindowB",
+        "SE",
+        "SW"
+      ],
+      "role": "high_wall_or_thick_wall",
+      "logical_note": "Source file naming says 72x100; processed regions are 144x100. Track logical footprint separately from texture region and validate anchors in engine."
+    },
+    {
+      "id": "object_stairs",
+      "path": "Recursos Graficos - Assets/SBS - Isometric Object Pack/Stairs/",
+      "themes": [
+        "Stone",
+        "Brick",
+        "Wood",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "role": "height_transition",
+      "ts_metadata": "Example Stone A: 12 tiles, 6 cols, 128x128, black transparent key"
+    },
+    {
+      "id": "object_copings",
+      "path": "Recursos Graficos - Assets/SBS - Isometric Object Pack/Copings/",
+      "role": "wall_cap_trim",
+      "ts_metadata": "Copings Stone 1 128x128: 36 tiles, 6 cols, black transparent key"
+    },
+    {
+      "id": "object_temple_kit",
+      "path": "Recursos Graficos - Assets/SBS - Isometric Object Pack/Temple Kit/",
+      "role": "low_wall_pillar_and_platform_kit",
+      "usage": "Use the supplied Temple Kit Demo as an assembly reference. Its warm ochre palette is a distinct set; use as a coherent mini-kit or color-grade as a group."
+    },
+    {
+      "id": "overworld_small_flat",
+      "path": "Recursos Graficos - Assets/SBS - Isometric Overworld Pack - Small/Overworld - Small/Flat/",
+      "themes": [
+        "Forest",
+        "Terrain 1",
+        "Terrain 2",
+        "Terrain 3",
+        "Water"
+      ],
+      "role": "outdoor_surface_or_top"
+    },
+    {
+      "id": "overworld_small_thick",
+      "path": "Recursos Graficos - Assets/SBS - Isometric Overworld Pack - Small/Overworld - Small/Thick/",
+      "themes": [
+        "Forest",
+        "Terrain 1",
+        "Terrain 2",
+        "Terrain 3",
+        "Water"
+      ],
+      "role": "raised_terrain_edge",
+      "ts_metadata": "Example Terrain 1 Thick: 18 tiles, 3 cols, 128x72, black transparent key",
+      "pairing": "Pair with matching Flat theme and matching tile index."
+    },
+    {
+      "id": "stone_soup_pixel",
+      "path": "Recursos Graficos - Assets/SBS - Isometric Stone Soup/",
+      "role": "alternate_pixel_art_biome",
+      "logical_note": "Floor 64x32, walls 64x64 and torches 32x48. Keep separate from SBS phototextured family."
+    },
+    {
+      "id": "town_facades_roofs",
+      "path": "Recursos Graficos - Assets/SBS - Isometric Town Pack/",
+      "role": "town_building_facades_and_roofs",
+      "logical_note": "Use separate left/right facade layers and roof layer; not dungeon wall segments."
+    }
+  ],
+  "current_map01_findings": {
+    "floor_selection": "Current builder cycles [0,1,13,6,11,14] with a periodic modulo pattern. These are visually different materials, causing a checkerboard. Replace with room-level material palette and organic clustered distribution.",
+    "wall_selection": "Builder repeatedly selects atlas region (0,0) for wall and side sprites. It does not pair wall material variants across connected modules.",
+    "pillars": "Only first cell of pillar sheet is used; the sheet is a family of pillar variants, not corner pieces.",
+    "unused_assets": "Stairs, copings, Temple Kit and Overworld edge families are not integrated into iso_demo_room.",
+    "scene_architecture": "iso_demo_room is manually assembled via Sprite2D/AtlasTexture; generated TileSets are not yet the active construction system.",
+    "environment": "Black void around a floating platform needs a designed surrounding terrain/background treatment."
+  },
+  "review_confidence": {
+    "visual_review": "Processed main floor, wall, side-wall, flat-wall, window-wall, pillar, terrain, crate, Temple Kit, Temple Kit Demo, Stone stair, and coping previews inspected visually.",
+    "metadata_review": "Floor Stone 02, Floor Pattern 01, Stone A stairs, Copings Stone 1, Overworld Terrain 1 Thick TSX and Town Walls and Offsets TMX inspected.",
+    "remaining": "Other source PNG families are tagged by their package/folder/file names and MAP-00 inventory; tile-level visual labels should be added before those atlases enter automatic generation."
+  }
+}
