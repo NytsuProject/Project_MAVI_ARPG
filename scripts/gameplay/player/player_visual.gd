@@ -8,13 +8,11 @@ extends Node2D
 ## estado (idle/run/attack/lunge/dodge) con bob procedural; la pose
 ## de impacto se suma al destello de sector (misma geometría que el
 ## impacto, conservado de VS-01) y la esquiva deja estelas.
-##
-## Estado interino honesto: la primera pose de reposo generada se
-## descartó (fondo de escena no recortable) y se regenerará en la
-## siguiente ronda; hasta entonces `idle` usa la pose de carrera con
-## balanceo suave. Impacto/muerte propios también se generan ahí.
 
-# Reposo interino: se usa la pose de carrera hasta regenerar `idle`.
+
+const TEX_IDLE: Texture2D = preload(
+	"res://assets/art/characters/custodian/custodian_idle.png"
+)
 const TEX_RUN: Texture2D = preload(
 	"res://assets/art/characters/custodian/custodian_run.png"
 )
@@ -26,6 +24,12 @@ const TEX_LUNGE: Texture2D = preload(
 )
 const TEX_DODGE: Texture2D = preload(
 	"res://assets/art/characters/custodian/custodian_dodge.png"
+)
+const TEX_HURT: Texture2D = preload(
+	"res://assets/art/characters/custodian/custodian_hurt.png"
+)
+const TEX_DEAD: Texture2D = preload(
+	"res://assets/art/characters/custodian/custodian_dead.png"
 )
 
 const CANVAS_SIZE := Vector2(640, 512)
@@ -47,11 +51,13 @@ func _ready() -> void:
 	_sprite.scale = Vector2(SPRITE_SCALE, SPRITE_SCALE)
 	add_child(_sprite)
 	var frames := SpriteFrames.new()
-	_add_anim(frames, "idle", TEX_RUN, true, 6.0)
+	_add_anim(frames, "idle", TEX_IDLE, true, 6.0)
 	_add_anim(frames, "run", TEX_RUN, true, 8.0)
 	_add_anim(frames, "attack", TEX_ATTACK, false, 10.0)
 	_add_anim(frames, "lunge", TEX_LUNGE, false, 10.0)
 	_add_anim(frames, "dodge", TEX_DODGE, false, 10.0)
+	_add_anim(frames, "hurt", TEX_HURT, false, 10.0)
+	_add_anim(frames, "dead", TEX_DEAD, false, 10.0)
 	_sprite.sprite_frames = frames
 	_sprite.play("idle")
 
@@ -82,17 +88,15 @@ func _process(delta: float) -> void:
 	var alive := _player.health.is_alive()
 	var anim := "idle"
 	if not alive:
-		anim = "idle"
-		# Caída interina: vuelca el sprite sobre sus pies (la pose de
-		# muerte propia llega en la siguiente ronda de generación).
-		var fall_sign := 1.0 if _player.facing_dir.x >= 0.0 else -1.0
-		_sprite.rotation += 1.45 * fall_sign
-		_sprite.modulate = Color(0.45, 0.46, 0.52)
+		anim = "dead"
+		_sprite.modulate = Color(0.8, 0.8, 0.85)
 	elif speed > 420.0:
 		anim = "dodge"
 		_spawn_afterimage(delta)
 	elif _player.attack_flash > 0.0:
 		anim = "lunge" if _player.last_cast_range > 80.0 else "attack"
+	elif _player.hurt_flash > 0.05:
+		anim = "hurt"
 	elif moving:
 		anim = "run"
 	if alive:
