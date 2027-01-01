@@ -1,6 +1,6 @@
 # CHECKSUMS SHA-256
 
-c6d8f2a39465cb7b1dd57da3ee0c5a617c6749f70ea2ac9161bbf1d36beb127e  .github/workflows/pre05.yml
+2b2c6a58930401605619c8366990db2221105770fbe1c7cc09b0b5e1be5ad31e  .github/workflows/pre05.yml
 143d1160a5ad64b79ec31022254b7486d0e2828318cf5ad4edb3d2a13835030b  .gitignore
 b4eb3d8585d7b18fe46e5b73fee51f121d6618c0e160d62346329e69ae7e6cd8  AGENTS.md
 149f00aedaca409b916606462691997195d8f6181dc4ddea3f57e316f7563f19  AUDITORIA_FASE_10.md
@@ -130,4 +130,4 @@ fcae82673cb8c84aa28a6a9165858ec5ba1c0bc8417e4d2694bf9b5c845e1ea6  tests/test_hea
 425c84b6c2e831444d9633a54fc51fa51be212518bcf55f3d838be43cef5bd63  tools/browser_probe.py
 199e231f62921434e2150ee867105daf15018d151806f82364c2b59298009f9e  tools/validate_data.py
 
-Total: 129 archivos (VS-01). El propio CHECKSUMS.md no se lista.
+Total: 129 archivos (VS-01 playtest). El propio CHECKSUMS.md no se lista.

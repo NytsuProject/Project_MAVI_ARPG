@@ -38,6 +38,7 @@ jobs:
     name: "2-3) Godot 4.8: tests + export web"
     permissions:
       pull-requests: write
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     needs: validate-data
@@ -183,6 +184,19 @@ jobs:
           done
           du -sh build
           echo "Artefactos del export OK"
+
+      - name: Publicar zip de playtest como Release (prerelease)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd build && zip -q -r ../nacar-vs01-playtest.zip . && cd ..
+          TAG="vs01-playtest-${{ github.run_id }}"
+          gh release create "$TAG" nacar-vs01-playtest.zip \
+            --title "NÁCAR VS-01 - playtest (run ${{ github.run_id }})" \
+            --notes "Build web single-thread de la vertical slice VS-01 (commit ${{ github.sha }}). Descarga el zip, descomprimelo y sirve la carpeta por HTTP (nunca file://): python3 -m http.server 8000 y abre http://localhost:8000. Controles: WASD mover, ratón apuntar, clic izquierdo básico, Q Estocada, Shift esquiva." \
+            --prerelease
+          echo "Release de playtest publicada: $TAG"
 
       - uses: actions/upload-artifact@v4
         with:
