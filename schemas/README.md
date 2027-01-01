@@ -50,3 +50,10 @@ Motivo: CR-03, CR-04, CR-11 de `AUDITORIA_FASE_10.md`. No hay instancias v1 en p
 ## Pendiente (fuera de v2)
 
 Esquemas de estado alterado, enemigo, clase/maestría, nodo pasivo y guardado (con `schema_version` y migración) se definirán cuando existan esos sistemas; este README se amplía entonces. Las reglas cruzadas de `tools/validate_data.py` se extienden con cada contrato nuevo.
+
+## Actualizacion PRE-05 (2027-01-01)
+
+- **Determinacion transformaciones/especializaciones:** las transformaciones mayores son entradas independientes del arbol (no nodos de ruta). El validador exige ids unicos y sin colision con nodos, y que la `transformation_id` de una build exista en la habilidad; `requires_route_points` se comprueba en runtime al distribuir puntos por ruta.
+- **Corpus negativo:** `examples-negative/` con `manifest.json` (15 casos: tag fuera de registro, tipo duplicado, fracciones > 1, ciclo de conversion, suma de conversion > 1, nodo duplicado, `requires_node_id` inexistente, 6 habilidades, slot duplicado, transformacion inexistente, conducto incompatible, 3 prefijos, definicion desconocida, roll fuera de tier, tiers desordenados). `tools/validate_data.py` exige que cada negativo sea rechazado por su regla.
+- **Endurecimientos PRE-05 del validador:** ids duplicados por categoria, unicidad de tipo de dano, validacion de conversiones (pares unicos, suma por origen <= 1, origen presente en `damage_types`, sin ciclos), `requires_node_id` resoluble, rangos de tier crecientes sin solape, afijo admisible en la base destino e integridad de referencias item<->definicion<->afijo.
+- **Semantica de conversion para el resolver:** `fraction` es la parte de la cantidad **original** del tipo origen que pasa al destino, una sola vez; el escalado especifico se aplica por tipo final (ver `docs/08_COMBATE_BALANCE.md` §2.bis y `scripts/gameplay/combat/damage_resolver.gd`).

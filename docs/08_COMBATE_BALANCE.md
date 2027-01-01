@@ -24,6 +24,9 @@ Modelo inicial por impacto:
 - `Multiplicador_crítico`: 1 si no hay crítico; si hay crítico, usa multiplicador crítico final.
 - `Multiplicador_defensa`: armadura/resistencia/mitigación del objetivo.
 
+
+**Contrato multitipo (PRE-05, §2.bis de implementación):** una habilidad puede tener varios tipos (`damage_types[]` del esquema v2). El resolver trabaja con **porciones por tipo original**, aplica las conversiones una sola vez desde esas cantidades originales (sin ciclos, pares únicos y suma por origen ≤ 1), y después escala cada pool por su **tipo final** — mods genéricos e `increased`/`more` por tipo final, un crítico por pool y la defensa de ese tipo (armadura si es físico; resistencia/penetración del tipo si es elemental). Así, daño físico+elemental combinado y conversiones parciales son representables sin doble dipping ni llamadas duplicadas. Contrato exacto de entrada/salida: cabecera de `scripts/gameplay/combat/damage_resolver.gd`.
+
 No mezclar «daño aumentado» con «más daño». No permitir que una estadística se aplique dos veces por pertenecer a dos tags sin una regla explícita.
 
 ## 3. Conversión de daño

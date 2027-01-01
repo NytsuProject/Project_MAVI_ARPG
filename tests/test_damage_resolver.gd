@@ -33,6 +33,22 @@ func _expect_true(name: String, condition: bool) -> void:
 		print("FALLO " + name)
 
 
+
+func _expect_invalid(name: String, request: Dictionary) -> void:
+	var result: Dictionary = Resolver.resolve_hit(request)
+	var ok := not bool(result.get("valid", true))
+	ok = ok and float(result.get("final_damage", -1.0)) == 0.0
+	ok = ok and (result.get("errors", []) as Array).size() > 0
+	_expect_true(name + " (invalido con errores)", ok)
+
+
+func _expect_error_contains(name: String, request: Dictionary, needle: String) -> void:
+	var result: Dictionary = Resolver.resolve_hit(request)
+	var joined := ""
+	for e in (result.get("errors", []) as Array):
+		joined += str(e) + ";"
+	_expect_true(name, not bool(result.get("valid", true)) and joined.contains(needle))
+
 func _final(request: Dictionary) -> float:
 	return float(Resolver.resolve_hit(request).get("final_damage", -1.0))
 
@@ -106,6 +122,170 @@ func _run() -> void:
 	_expect_true("NaN invalido", not bool(nan_case.get("valid", true)))
 	var over_neg: Dictionary = Resolver.resolve_hit({"base_damage": 100.0, "increased": [-0.6, -0.6]})
 	_expect_true("increased <= -100% invalido", not bool(over_neg.get("valid", true)))
+
+
+	# 11) PRE-05: porciones multitipo (contrato v2, sin ruta legacy).
+	var multi: Dictionary = Resolver.resolve_hit({
+		"portions": [
+			{"type": "physical", "amount": 100.0},
+			{"type": "fire", "amount": 100.0},
+		],
+		"armor": 100.0, "armor_k": 100.0,
+		"resistance_by_type": {"fire": 0.25},
+	})
+	_expect("multitipo fisico+fuego", float(multi.get("final_damage", -1.0)), 125.0)
+	_expect("multitipo raw_total", float(multi.get("raw_total", -1.0)), 200.0)
+
+	# 12) Elemental puro por porciones con resistencia generica.
+	_expect("tormenta pura", _final({
+		"portions": [{"type": "storm", "amount": 80.0}], "resistance": 0.2,
+	}), 64.0)
+
+	# 13) Conversion parcial de UN tipo: el fisico no se toca.
+	var partial: Dictionary = Resolver.resolve_hit({
+		"portions": [
+			{"type": "physical", "amount": 100.0},
+			{"type": "fire", "amount": 100.0},
+		],
+		"conversions": [{"from_type": "fire", "to_type": "frost", "fraction": 0.5}],
+	})
+	_expect("conversion parcial total", float(partial.get("final_damage", -1.0)), 200.0)
+	var partial_pools: Dictionary = partial.get("portions_by_type", {})
+	_expect("pool fuego tras conversion", float(partial_pools.get("fire", -1.0)), 50.0)
+	_expect("pool frio tras conversion", float(partial_pools.get("frost", -1.0)), 50.0)
+
+	# 14) Conversion dividida en dos destinos (suma 0.5 <= 1).
+	var split_conv: Dictionary = Resolver.resolve_hit({
+		"portions": [{"type": "physical", "amount": 100.0}],
+		"conversions": [
+			{"from_type": "physical", "to_type": "fire", "fraction": 0.3},
+			{"from_type": "physical", "to_type": "frost", "fraction": 0.2},
+		],
+	})
+	_expect("conversion dividida total", float(split_conv.get("final_damage", -1.0)), 100.0)
+	var split_pools: Dictionary = split_conv.get("portions_by_type", {})
+	_expect("conversion dividida fisico restante", float(split_pools.get("physical", -1.0)), 50.0)
+
+	# 15) El escalado especifico es por tipo FINAL: convertido a fuego
+	#     recibe el increased de fuego, no el de fisico.
+	_expect("escalado por tipo final", _final({
+		"portions": [{"type": "physical", "amount": 100.0}],
+		"conversions": [{"from_type": "physical", "to_type": "fire", "fraction": 1.0}],
+		"increased_by_type": {"fire": [0.5], "physical": [0.9]},
+	}), 150.0)
+
+	# 16) Sin reconversion: lo convertido a fuego NO cuenta como fuego
+	#     original para convertir a frio; solo el fuego original convierte.
+	var no_chain: Dictionary = Resolver.resolve_hit({
+		"portions": [
+			{"type": "physical", "amount": 100.0},
+			{"type": "fire", "amount": 100.0},
+		],
+		"conversions": [
+			{"from_type": "physical", "to_type": "fire", "fraction": 0.5},
+			{"from_type": "fire", "to_type": "frost", "fraction": 0.5},
+		],
+	})
+	var nc_pools: Dictionary = no_chain.get("portions_by_type", {})
+	_expect("sin reconversion pool fuego", float(nc_pools.get("fire", -1.0)), 100.0)
+	_expect("sin reconversion pool frio", float(nc_pools.get("frost", -1.0)), 50.0)
+	_expect("sin reconversion total", float(no_chain.get("final_damage", -1.0)), 200.0)
+
+	# 17) Critico una vez por pool final, no compuesto por conversion.
+	_expect("critico por pool final", _final({
+		"portions": [{"type": "physical", "amount": 100.0}],
+		"conversions": [{"from_type": "physical", "to_type": "fire", "fraction": 0.5}],
+		"critical": true, "critical_multiplier": 2.0,
+	}), 200.0)
+
+	# 18) Entradas repetidas del mismo tipo se suman; cero es valido.
+	_expect("entradas mismo tipo suman", _final({
+		"portions": [
+			{"type": "physical", "amount": 30.0},
+			{"type": "physical", "amount": 70.0},
+		],
+	}), 100.0)
+	_expect("porciones vacias valido cero", _final({"portions": []}), 0.0)
+
+	# 19) Valores extremos validos se acotan (resistencias).
+	_expect("resistencia extrema alta acotada", _final({
+		"portions": [{"type": "fire", "amount": 100.0}],
+		"resistance_by_type": {"fire": 999.0},
+	}), 25.0)
+	_expect("resistencia extrema baja acotada", _final({
+		"portions": [{"type": "fire", "amount": 100.0}],
+		"resistance_by_type": {"fire": -999.0},
+	}), 150.0)
+
+	# 20) Robustez: todo invalido debe ser valid=false con errores.
+	_expect_invalid("ciclo de conversiones", {
+		"portions": [
+			{"type": "physical", "amount": 100.0},
+			{"type": "fire", "amount": 100.0},
+		],
+		"conversions": [
+			{"from_type": "physical", "to_type": "fire", "fraction": 0.5},
+			{"from_type": "fire", "to_type": "physical", "fraction": 0.5},
+		],
+	})
+	_expect_invalid("fracciones de conversion suman >1", {
+		"portions": [{"type": "physical", "amount": 100.0}],
+		"conversions": [
+			{"from_type": "physical", "to_type": "fire", "fraction": 0.7},
+			{"from_type": "physical", "to_type": "frost", "fraction": 0.5},
+		],
+	})
+	_expect_invalid("conversion duplicada", {
+		"portions": [{"type": "physical", "amount": 100.0}],
+		"conversions": [
+			{"from_type": "physical", "to_type": "fire", "fraction": 0.3},
+			{"from_type": "physical", "to_type": "fire", "fraction": 0.3},
+		],
+	})
+	_expect_invalid("conversion fraccion cero", {
+		"portions": [{"type": "physical", "amount": 100.0}],
+		"conversions": [{"from_type": "physical", "to_type": "fire", "fraction": 0.0}],
+	})
+	_expect_invalid("conversion fraccion >1", {
+		"portions": [{"type": "physical", "amount": 100.0}],
+		"conversions": [{"from_type": "physical", "to_type": "fire", "fraction": 1.5}],
+	})
+	_expect_invalid("conversion desde tipo ausente", {
+		"portions": [{"type": "physical", "amount": 100.0}],
+		"conversions": [{"from_type": "frost", "to_type": "fire", "fraction": 0.5}],
+	})
+	_expect_invalid("tipo de porcion desconocido", {
+		"portions": [{"type": "poison", "amount": 10.0}],
+	})
+	_expect_invalid("amount NaN", {
+		"portions": [{"type": "physical", "amount": NAN}],
+	})
+	_expect_invalid("amount infinito", {
+		"portions": [{"type": "physical", "amount": INF}],
+	})
+	_expect_invalid("amount string", {
+		"portions": [{"type": "physical", "amount": "100"}],
+	})
+	_expect_invalid("amount bool", {
+		"portions": [{"type": "physical", "amount": true}],
+	})
+	_expect_invalid("portions no es array", {"portions": "100"})
+	_expect_invalid("increased NaN", {"base_damage": 100.0, "increased": [NAN]})
+	_expect_invalid("more -100%", {"base_damage": 100.0, "more": [-1.0]})
+	_expect_invalid("increased_by_type desconocido", {
+		"base_damage": 10.0, "increased_by_type": {"poison": [0.2]},
+	})
+	_expect_invalid("resistance_by_type con physical", {
+		"base_damage": 10.0, "resistance_by_type": {"physical": 0.5},
+	})
+	_expect_invalid("penetration negativa", {"base_damage": 10.0, "penetration": -0.1})
+	_expect_invalid("armor_k negativa", {"base_damage": 10.0, "armor": 10.0, "armor_k": -1.0})
+	_expect_invalid("critico multiplicador <1", {
+		"base_damage": 10.0, "critical": true, "critical_multiplier": 0.5,
+	})
+	_expect_error_contains("desbordamiento detectado", {
+		"base_damage": 1.0e308, "more": [9.0],
+	}, "desbordamiento")
 
 	# 11) Sin Ward en v1: la salida no expone termino ward y la defensa es la documentada.
 	var plain_result: Dictionary = Resolver.resolve_hit({"base_damage": 10.0})

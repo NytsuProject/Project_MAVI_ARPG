@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "id": "estocada_de_ancla",
+  "name": "Estocada de Ancla",
+  "class_id": "custodian",
+  "resource_id": "guard",
+  "tags": [
+    "use:attack",
+    "delivery:melee",
+    "damage:physical",
+    "function:single_target",
+    "behavior:pierce"
+  ],
+  "delivery": "melee",
+  "role": [
+    "single_target"
+  ],
+  "targeting": "cursor_direction",
+  "resource_cost": 0,
+  "resource_gain": 7,
+  "resource_gain_icd_sec": 1,
+  "cooldown_sec": 0,
+  "empowered_cost": null,
+  "damage_profile": {
+    "scaling": "weapon",
+    "weapon_coefficient": 1.35,
+    "damage_types": [
+      {
+        "type": "physical",
+        "fraction": 1.0
+      }
+    ],
+    "conversions": []
+  },
+  "specialization": {
+    "point_cap": 15,
+    "routes": [
+      {
+        "id": "muro",
+        "nodes": [
+          {
+            "id": "muro_1",
+            "name": "Avance de muro",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "muro_2",
+            "name": "Reduccion al avanzar",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "muro_1",
+            "name": "Avance de muro",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "punta",
+        "nodes": [
+          {
+            "id": "punta_1",
+            "name": "Perforacion menor",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "punta_2",
+            "name": "Ruptura",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "juramento",
+        "nodes": [
+          {
+            "id": "juramento_1",
+            "name": "Mas Guardia",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "juramento_2",
+            "name": "Guardia vs atacante",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      }
+    ],
+    "major_transformations": [
+      {
+        "id": "arpon_de_retorno",
+        "name": "Arpón de Retorno",
+        "trade_off": "Atraviesa y vuelve; menos dano en el primer impacto",
+        "requires_route_points": 10
+      },
+      {
+        "id": "ancla_profunda",
+        "name": "Ancla Profunda",
+        "trade_off": "Golpe lento que consume Guardia y aplica sangrado",
+        "requires_route_points": 10
+      }
+    ]
+  },
+  "notes": "Ejemplo de esquema (valores del catalogo, no balance final)."
+}
