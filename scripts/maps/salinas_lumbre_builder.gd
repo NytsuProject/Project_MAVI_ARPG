@@ -24,6 +24,7 @@ const WALL_WINDOW: Texture2D = preload("res://assets/iso/sheets/wall_thick_winb_
 const PILLARS: Texture2D = preload("res://assets/iso/sheets/corner_stone_se.png")
 const STAIRS: Texture2D = preload("res://assets/iso/sheets/stairs_stone_a.png")
 const COPINGS: Texture2D = preload("res://assets/iso/sheets/copings_stone_1.png")
+const RITUAL_CIRCLE: Texture2D = preload("res://assets/art/vfx/ritual_circle.png")
 
 const WALL_OFFSET := Vector2(-71.0, -67.0)
 const PILLAR_OFFSET := Vector2(-39.0, -83.0)
@@ -154,11 +155,32 @@ func _draw() -> void:
 		var sprite_center := cell_west(cell.x, cell.y)
 		var destination := Rect2(sprite_center - Vector2(64, 32), Vector2(128, 64))
 		draw_texture_rect_region(sheet, destination, region)
-	# Borde oscuro y filo superior nacarado dibujados sobre la arista física.
+	# Anillo ritual pintado sobre el suelo, detrás del altar.
+	var ring_center := cell_center(15, 4) + Vector2(0.0, 28.0)
+	draw_texture_rect(RITUAL_CIRCLE,
+		Rect2(ring_center - Vector2(94.0, 54.0), Vector2(188.0, 108.0)),
+		false, Color(0.55, 0.9, 0.86, 0.48))
+	# Cara lateral del acantilado costero: profundidad visible sobre la
+	# misma arista cuyos segmentos alimentan la colisión.
+	var map_center := Vector2.ZERO
+	for cell in _cells:
+		map_center += cell_center(cell.x, cell.y)
+	if not _cells.is_empty():
+		map_center /= float(_cells.size())
 	for edge in _boundary_edges:
-		draw_line(edge[0], edge[1], Color(0.025, 0.095, 0.115, 0.98), 18.0, true)
-		draw_line(edge[0] + Vector2(0, -5), edge[1] + Vector2(0, -5),
-			Color(0.58, 0.76, 0.71, 0.62), 2.5, true)
+		var a: Vector2 = edge[0]
+		var b: Vector2 = edge[1]
+		var direction := (b - a).normalized()
+		var normal := Vector2(-direction.y, direction.x)
+		if normal.dot(map_center - (a + b) * 0.5) > 0.0:
+			normal = -normal
+		var side_offset := normal * 26.0
+		draw_colored_polygon(PackedVector2Array([
+			a, b, b + side_offset, a + side_offset
+		]), Color(0.025, 0.075, 0.085, 0.98))
+		draw_line(a, b, Color(0.08, 0.22, 0.22, 0.98), 4.0, true)
+		draw_line(a + side_offset, b + side_offset,
+			Color(0.5, 0.74, 0.7, 0.62), 2.0, true)
 
 func _atlas_sprite(sheet: Texture2D, tile_index: int, columns: int,
 		region_size: Vector2i, node_name: String, position: Vector2,
@@ -179,7 +201,7 @@ func _atlas_sprite(sheet: Texture2D, tile_index: int, columns: int,
 	_actors.add_child(sprite)
 	return sprite
 
-func _add_wall_ne(c: int, r: int, sheet: Texture2D = WALL_SIDE_NE) -> void:
+func _add_wall_ne(c: int, r: int, sheet: Texture2D) -> void:
 	_atlas_sprite(sheet, 0, 3, Vector2i(144, 100),
 		"Wall_NE_%d_%d" % [c, r], cell_north(c, r), WALL_OFFSET)
 	_bounds.add_segment(cell_north(c, r), cell_north(c + 1, r), 16.0)
@@ -210,12 +232,12 @@ func _build_architecture() -> void:
 		if c == 15:
 			_add_wall_ne(c, 3, WALL_WINDOW)
 		else:
-			_add_wall_ne(c, 3)
+			_add_wall_ne(c, 3, WALL_SIDE_NE)
 	for r in range(4, 9):
 		_add_wall_nw(10, r)
 	# Patio principal: dos alas separadas por un paso amplio central.
 	for c in range(8, 12):
-		_add_wall_ne(c, 9)
+		_add_wall_ne(c, 9, WALL_SIDE_NE)
 	for c in range(17, 20):
 		_add_wall_ne(c, 9)
 	for r in range(10, 14):
