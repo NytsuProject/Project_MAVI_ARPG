@@ -232,8 +232,7 @@ La carpeta fuente NO se modifica; las salidas viven en
   dentro de `Actors` (suelos a z=-10); los sprites de muro se
   anclan por la costura de la esquina para que la fila de
   profundidad coincida con la celda lógica.
-- La arena anterior sigue siendo la escena principal en
-  `project.godot` hasta verificar esta sala.
+- La arena anterior se conserva como escena alternativa; MAP-02A usa una escena de playtest independiente.
 
 ### 8.4 Verificación
 
@@ -258,3 +257,32 @@ La carpeta fuente NO se modifica; las salidas viven en
 - **Puerta de calidad:** la aprobación de MAP-02 requiere la
   revisión del usuario de estas capturas. MAP-02 no está
   autorizado todavía.
+
+
+## 9. MAP-02A — zona de referencia Las Salinas de Lumbre
+
+Estado: implementación manual de referencia en la rama MAP-02A; no equivale a un generador procedural completo.
+
+- Escena de playtest: scenes/zones/salinas_lumbre_playtest.tscn.
+- Constructor: scripts/maps/salinas_lumbre_builder.gd.
+- Retícula Small 128×64 y cinco regiones conectadas: muelle occidental, acceso costero, patio principal, santuario y terraza oriental.
+- Suelo dominante floor_stone_02 índice 0; losas compatibles índice 3; exterior floor_stones_01; desgaste agrupado y pocos motivos floor_pattern_01 focales. No hay selección modular por coordenadas.
+- Arquitectura: módulos Thick Stone, caras NE/NW, variante WindowB, pilares y Copings; se añade una transición visual con escaleras Stone A.
+- Ambientación: fondo panorámico de ruinas costeras, altar, arco roto, columna caída, monolito, lámpara, cristales de sal, coral, ancla oxidada y fragmento de estatua.
+- El perímetro tiene representación visual y colisión generada a partir de los mismos segmentos. F3 puede dibujar los segmentos además de las huellas.
+- La escena conserva combate, HUD, reaparición y persistencia heredados de VS-01.
+- La transición de escalera es visual y recorrible; el movimiento y las colisiones siguen siendo planares. Todavía no existe elevación física independiente por nivel.
+- El pipeline PRE-05 regenera las hojas derivadas de escaleras/remates antes de importar Godot y comprueba la nueva escena principal en navegador.
+
+MAP-02A es una escena de referencia construida manualmente. MAP-02 debe seguir siendo el hito del generador de grafo/retícula/validador; MAP-03 cubrirá la arquitectura modular reutilizable. No marcar el sistema procedural como terminado por la existencia de esta zona.
+
+### Estado documental actualizado
+
+- MAP-00: auditoría e inventario.
+- MAP-01: kit Small, atlas procesados y sala demo alternativa.
+- MAP-02A: zona manual Las Salinas de Lumbre para validar materiales, arquitectura, profundidad, combate y publicación web.
+- MAP-02: grafo y retícula procedural, pendiente.
+- MAP-03: arquitectura modular/autotiling, pendiente.
+- MAP-04: ambientación procedural, pendiente.
+- MAP-05: encuentros por datos, pendiente.
+- MAP-06: QA masiva con semillas, pendiente.
