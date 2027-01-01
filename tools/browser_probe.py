@@ -15,6 +15,7 @@ Sale 1 si alguna comprobacion falla.
 """
 from __future__ import annotations
 
+import os
 import re
 import sys
 import time
@@ -87,7 +88,12 @@ def run_browser(pw, kind: str) -> None:
                 "layers.acceleration.force-enabled": False,
             }
             extra["env"] = {"LIBGL_ALWAYS_SOFTWARE": "1"}
-        context = launcher.launch_persistent_context(str(profile), headless=True, **extra)
+        # Firefox headless (juggler) no crea contexto WebGL2 ("FEATURE_FAILURE_
+        # WEBGL_EXHAUSTED_DRIVERS"); bajo Xvfb se lanza headed sobre el display
+        # virtual, donde llvmpipe/EGL si crea el contexto. Chromium headless
+        # con SwiftShader ya funciona.
+        use_headless = not (kind == "firefox" and os.environ.get("DISPLAY"))
+        context = launcher.launch_persistent_context(str(profile), headless=use_headless, **extra)
         try:
             page = context.pages[0] if context.pages else context.new_page()
 
