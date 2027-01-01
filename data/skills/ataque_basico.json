@@ -1,0 +1,36 @@
+{
+  "id": "ataque_basico",
+  "name": "Ataque basico",
+  "class_id": "custodian",
+  "resource_id": "guard",
+  "tags": [
+    "use:attack",
+    "delivery:melee",
+    "damage:physical",
+    "function:single_target"
+  ],
+  "delivery": "melee",
+  "role": [
+    "single_target"
+  ],
+  "targeting": "cursor_direction",
+  "resource_cost": 0,
+  "resource_gain": 2,
+  "resource_gain_icd_sec": 1,
+  "cooldown_sec": 0.38,
+  "range": 70,
+  "arc_degrees": 80,
+  "stagger_amount": 3,
+  "damage_profile": {
+    "scaling": "weapon",
+    "weapon_coefficient": 1.0,
+    "damage_types": [
+      {
+        "type": "physical",
+        "fraction": 1.0
+      }
+    ],
+    "conversions": []
+  },
+  "notes": "Definicion runtime VS-01 (docs/19 §5.0). No es una habilidad del esquema ability v2: el ataque basico no se especializa (docs/05 §1). Cadencia 0,38 s."
+}

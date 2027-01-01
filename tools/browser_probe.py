@@ -127,6 +127,32 @@ def run_browser(pw, kind: str) -> None:
                     moved_with = key
                     break
             log(f"[{kind}] movimiento con tecla={moved_with or 'NINGUNA'}")
+            if attempt == 1:
+                # VS-01: combate real en navegador (apuntado + basico +
+                # Guardia). Se apunta al lado derecho del canvas (el
+                # enemigo se acerca de frente) y se golpea hasta que la
+                # zona publique Guardia > 0 en window.__nacarGuard.
+                guard_value = 0.0
+                try:
+                    cbox = page.locator("canvas").bounding_box(timeout=5_000)
+                    aim_x = cbox["x"] + cbox["width"] - 60
+                    aim_y = cbox["y"] + cbox["height"] / 2
+                    page.mouse.move(aim_x, aim_y)
+                    for _i in range(12):
+                        page.mouse.click(aim_x, aim_y)
+                        page.wait_for_timeout(450)
+                        gv = page.evaluate("window.__nacarGuard")
+                        if isinstance(gv, (int, float)) and gv > 0:
+                            guard_value = float(gv)
+                            break
+                except Exception as exc:  # noqa: BLE001 - se reporta abajo
+                    log(f"[{kind}] combate VS-01: error en la sonda: {exc}")
+                log(f"[{kind}] combate VS-01: __nacarGuard={guard_value}")
+                if guard_value <= 0:
+                    raise AssertionError(
+                        f"[{kind}] VS-01 sin Guardia en navegador "
+                        "(apuntado/basico/datos no verificados)"
+                    )
             page.screenshot(path=str(WORKDIR / f"shot-{kind}-{attempt}.png"))
             log(f"[{kind}] sesion {attempt}: PRE02_COUNT={count} jugadorX {x0:.1f} -> {x1:.1f}")
             if x1 - x0 < 40.0:

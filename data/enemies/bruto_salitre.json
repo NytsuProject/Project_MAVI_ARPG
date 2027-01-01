@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "bruto_salitre",
+  "name": "Bruto de Salitre",
+  "role": "brute",
+  "max_hp": 135,
+  "move_speed": 58,
+  "radius": 20,
+  "armor": 8,
+  "armor_k": 60,
+  "attacks": [
+    {
+      "id": "aplasta",
+      "shape": "melee_sector",
+      "portions": [
+        {
+          "type": "physical",
+          "amount": 20
+        }
+      ],
+      "range": 66,
+      "telegraph_sec": 0.85,
+      "strike_sec": 0.18,
+      "recovery_sec": 1.1,
+      "cooldown_sec": 2.2,
+      "stagger_amount": 25,
+      "arc_degrees": 100
+    }
+  ],
+  "ai": {
+    "aggro_range": 380,
+    "attack_range": 62,
+    "leash_range": 560
+  },
+  "stagger_threshold": 80,
+  "xp_reward": 45,
+  "drops": [
+    {
+      "item_definition_id": "mandoble_base",
+      "chance": 0.18,
+      "min_item_level": 2,
+      "max_item_level": 6
+    },
+    {
+      "item_definition_id": "anillo_base",
+      "chance": 0.08,
+      "min_item_level": 3,
+      "max_item_level": 7
+    }
+  ]
+}

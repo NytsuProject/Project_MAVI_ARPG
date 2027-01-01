@@ -37,14 +37,15 @@ Sin maestría todavía (fuera de alcance; no es una decisión de diseño nueva, 
 |---|---:|---|
 | Vida máxima | 130 | +14 por nivel |
 | Armadura base | 4 | +1 por nivel; el escudo equipado suma |
-| Daño de arma (sin equipar) | 6 | «mandoble» inicial provisional; el arma equipada lo sustituye |
+| Daño de arma (sin equipar) | 7 | «mandoble» inicial provisional; el arma equipada lo sustituye |
 | Prob. crítico | 5 % | ×1,5 de daño (un roll por objetivo e impacto, en `SkillController`) |
 | Velocidad de movimiento | 220 px/s | Techo de velocidad del stat; la esquiva es desplazamiento, no velocidad sostenida |
 | Guardia máx. | 100 | Recurso de clase; empieza a 0 |
 
 **Economía de Guardia (reglas anti-bucle):** Estocada genera 7 al impactar (ICD 1,0 s **por objetivo**); Barrido genera 3 por objetivo impactado (ICD 1,0 s por objetivo); una defensa frontal correcta con Muro genera 10 (una vez por activación); recibir daño **no** genera Guardia salvo la ventana de Muro Andante activada. Gastar: Muro potenciado 20 (onda final), Ancla Profunda 20. Ninguna fuente se auto-dispara: lo que nace de un impacto secundario no genera Guardia salvo Estocada/Barrido directos ya enumerados.
 
-**Fórmula de armadura de la slice** (doc/08 deja K abierto; se fija provisional solo para la slice y se recalibra con playtests): `reducción = armadura / (armadura + K)`, `K = 60 + 15 × nivel_del_atacante`, cap 70 % (ya encapsulado en `DamageResolver` vía `armor_k`/`max_armor_reduction`).
+**Fórmula de armadura de la slice** (doc/08 deja K abierto; se fija provisional solo para la slice y se recalibra con playtests): `reducción = armadura / (armadura + K)`, cap 70 % (ya encapsulado en `DamageResolver` vía `armor_k`/`max_armor_reduction`).
+**Quién aporta K (aclarado en VS-01):** `armor_k` es un campo de la **defensa del objetivo**, inyectado por impacto desde los `CombatStats` del objetivo concreto. El jugador usa `K = 60 + 15 × su nivel` (nivel 1 → 75); cada enemigo lleva su `armor_k` en su definición (`data/enemies/*.json`: Hostigador 60 con armadura 0 —sin efecto—, Bruto 60). Ningún cast guarda la defensa de un objetivo: `DamageContext.to_request(stats_del_objetivo, …)` la aporta en cada impacto.
 
 ## 5. Habilidades de la slice
 
@@ -238,9 +239,13 @@ VS-01 combate ──> VS-02 especialización/conductos ──> VS-03 botín/prog
    (VS-03 usa el daño de VS-01; VS-04 compone todo VS-01..03 — ningún sistema se reescribe por fase)
 ```
 
-### VS-01 — Primer combate funcional
-Crear: `scripts/gameplay/combat/{health_component,hurtbox,combat_stats,damage_context,cooldown_controller,status_controller,skill_controller,skill_runtime}.gd`, `scripts/gameplay/combat/patterns.gd` (geometría pura + ejecutores melee/dash), `scripts/gameplay/enemies/enemy_controller.gd`, escenas `scenes/actors/enemies/{enemy,hostigador,bruto}.tscn`, `data/enemies/*.json` (los 2 ejemplos validados), `data/skills/*.json` (3 habilidades + básico como definición), `scripts/autoload/save_service.gd` **solo esqueleto de lectura de definiciones** no — el `ContentRegistry` carga JSON de datos al arrancar (error legible si falta/inválido; es el único Autoload previo junto a SaveService en VS-04). Modificar: `player_controller.gd` (apuntado con ratón continuo, esquiva, estados que bloquean habilidades), `project.godot` (acciones nuevas), escena principal pasa a `scenes/zones/slice_zone.tscn` **conservando la sonda PRE-02** (el bootstrap actual de PRE pasa a ser el cableado de la zona: título `PRE02_COUNT`, posición del jugador por JS y panel de sonda se retiran; la nueva zona publica `__nacarPlayerX/Y` y el contador de guardado para el probe de VS-04).
-Tests: unitarios GDScript de `CooldownController`, `HealthComponent`, geometría de patrones (sector/círculo bordes), `DamageContext` con la Estocada (daño esperado a mano), FSM enemiga con reloj simulado. **Puerta:** un Hostigador y un Bruto matables, telegráficos que coinciden con el golpe, jugador que muere y reaparece en el spawn de la zona de pruebas, CI verde.
+### VS-01 — Primer combate funcional (implementado)
+
+**Aclaración de alcance (decisión de implementación VS-01, 2027-01-01):** la secuencia original mezclaba las tres habilidades entre VS-01 y VS-02. Se adopta esta separación: **VS-01** = ataque básico + Estocada de Ancla + núcleo de ejecución reutilizable (geometría, FSM, Guardia con ICD, esquiva); **VS-02** = Barrido de Marea, Muro Andante completo, especialización de Estocada (Arpón/Ancla), conductos. Las interfaces del cono y del dash ya existen en VS-01 (`MeleePatternExecutor` con arco configurable y `DashPatternExecutor` usado por la esquiva); ningún sistema se reescribe en VS-02.
+
+Implementado (PR de VS-01): `scripts/gameplay/combat/{health_component,combat_stats,damage_context,cooldown_controller,guard_resource,status_controller,hurtbox,skill_runtime,skill_controller,melee_pattern_executor,dash_pattern_executor,combat_geometry}.gd`, `scripts/gameplay/enemies/enemy_controller.gd`, `scripts/autoload/content_registry.gd` (único autoload), datos `data/enemies/{hostigador_sal,bruto_salitre}.json` y `data/skills/{ataque_basico,estocada_de_ancla}.json`, escenas `scenes/actors/enemies/*.tscn` y `scenes/zones/combat_test.tscn` (zona de pruebas con refugio; el bootstrap PRE pasa a ser clase base de la zona conservando intacta la sonda PRE-02). El esquema `ability` ganó dos campos opcionales aditivos: `arc_degrees` y `stagger_amount` (la geometría/stagger viven en datos, no en código por habilidad).
+
+Tests VS-01: unitarios de salud/cooldowns/geometría/contexto/Guardia, integración del controlador contra objetivos falsos (básico mata al Hostigador en 6 golpes, multi-objetivo, ICD sin duplicar, defensa y crítico individuales, muerte a mitad de cast) y escena FSM con la zona real (telegráfico→daño, i-frames, stagger, bloqueo de orientación del Bruto, muerte y reaparición). **Puerta:** cumplida en CI (ver el PR de VS-01).
 
 ### VS-02 — Habilidades restantes, especialización y conductos
 Crear/modificar: datos de Barrido y Muro (patrones existentes), árbol de Estocada (§7.2) en `data/skills/estocada_de_ancla.json` sustituyendo el ejemplo placeholder, `ProjectilePatternExecutor` mínimo para Arpón, `data/conduits/{filo_convertido,pulso_amplio}.json`, panel de especialización, extensión del esquema de nodos (`effects[]`/`behavior_flags[]`, §7.4) con casos negativos en el validador. **Puerta:** cambiar de transformación cambia el patrón de uso (test de comportamiento: Arpón golpea a la vuelta; Ancla exige Guardia y aplica sangrado; Filo convierte sin doble escalado), respec gratuito restaura, conducto incompatible rechazado con motivo.
@@ -288,6 +293,7 @@ Crear: composición de la zona (§3) con barreras/checkpoints, élite y jefe (§
 | VS-C05 | Barrido/Muro del catálogo con costes «para ampliar» ambiguos frente al coste base | Semántica *empowered* del esquema v2: la habilidad base nunca se bloquea por falta de Guardia (§5.2/5.3) |
 | VS-C06 | Muro Andante «interrumpe proyectiles menores» sin proyectiles enemigos en la slice | Se implementa la guardia frontal ya (§5.3); el contrato de destrucción de proyectil queda en el executor para cuando existan |
 | VS-C07 | El bootstrap actual mezcla sonda PRE-02 con la escena principal | VS-01 lo sustituye por la zona de la slice conservando la instrumentación JS que usa el probe de CI |
+| VS-C09 | Con arma base 6, el básico (coef. 1,0) tardaba 7 golpes en matar al Hostigador (42 PV), contra el criterio §13.1 (≤ 6) | Resuelto en VS-01: daño de arma base del Custodio = 7 (valor provisional de slice en §4); el básico mata en exactamente 6. Verificado por test. |
 | VS-C08 | Sin maestría, pasivos ni reliquias en la slice pese a ser capas de build en `docs/04` | Recorte de alcance declarado (§2), no cambio de diseño; el `SkillController` ya admite fuentes de modificadores futuras |
 
 ## 17. Fuera de esta especificación (siguiente paso tras VS-00)

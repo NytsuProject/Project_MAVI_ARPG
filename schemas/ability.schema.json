@@ -5,109 +5,359 @@
   "description": "Definicion estatica de habilidad. El estado runtime (cooldowns, recursos gastados, cargas) nunca vive aqui. Ver schemas/README.md para el registro de tags y los cambios v1->v2.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "id", "name", "class_id", "resource_id", "tags", "delivery", "role", "targeting", "resource_cost", "cooldown_sec", "damage_profile", "specialization"],
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "class_id",
+    "resource_id",
+    "tags",
+    "delivery",
+    "role",
+    "targeting",
+    "resource_cost",
+    "cooldown_sec",
+    "damage_profile",
+    "specialization"
+  ],
   "properties": {
-    "schema_version": {"const": 2},
-    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-    "name": {"type": "string", "minLength": 1},
-    "class_id": {"enum": ["custodian", "stalker", "weaver", "binder"]},
-    "resource_id": {"enum": ["none", "guard", "momentum", "flow", "bond"]},
+    "schema_version": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "class_id": {
+      "enum": [
+        "custodian",
+        "stalker",
+        "weaver",
+        "binder"
+      ]
+    },
+    "resource_id": {
+      "enum": [
+        "none",
+        "guard",
+        "momentum",
+        "flow",
+        "bond"
+      ]
+    },
     "tags": {
-      "type": "array", "uniqueItems": true, "minItems": 1,
-      "items": {"$ref": "#/$defs/tag"}
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/tag"
+      }
     },
-    "delivery": {"enum": ["melee", "projectile", "area", "cone", "line", "chain", "ground", "self", "targeted", "summon", "dash", "teleport"]},
+    "delivery": {
+      "enum": [
+        "melee",
+        "projectile",
+        "area",
+        "cone",
+        "line",
+        "chain",
+        "ground",
+        "self",
+        "targeted",
+        "summon",
+        "dash",
+        "teleport"
+      ]
+    },
     "role": {
-      "type": "array", "minItems": 1, "uniqueItems": true,
-      "items": {"enum": ["clear", "single_target", "control", "defense", "mobility", "resource", "summon", "support", "mark", "interrupt", "counter"]}
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "clear",
+          "single_target",
+          "control",
+          "defense",
+          "mobility",
+          "resource",
+          "summon",
+          "support",
+          "mark",
+          "interrupt",
+          "counter"
+        ]
+      }
     },
-    "targeting": {"enum": ["cursor_direction", "cursor_area", "nearest_to_cursor", "self", "ground_point", "automatic"]},
-    "resource_cost": {"type": "number", "minimum": 0},
+    "targeting": {
+      "enum": [
+        "cursor_direction",
+        "cursor_area",
+        "nearest_to_cursor",
+        "self",
+        "ground_point",
+        "automatic"
+      ]
+    },
+    "resource_cost": {
+      "type": "number",
+      "minimum": 0
+    },
     "empowered_cost": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "description": "Coste condicional del catalogo (p. ej. gastar Guardia para ampliar). Null si la habilidad no tiene variante potenciada con coste.",
       "properties": {
-        "resource_id": {"enum": ["guard", "momentum", "flow", "bond"]},
-        "amount": {"type": "number", "exclusiveMinimum": 0},
-        "condition": {"type": "string", "minLength": 1}
+        "resource_id": {
+          "enum": [
+            "guard",
+            "momentum",
+            "flow",
+            "bond"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        }
       },
-      "required": ["resource_id", "amount", "condition"],
+      "required": [
+        "resource_id",
+        "amount",
+        "condition"
+      ],
       "additionalProperties": false
     },
-    "resource_gain": {"type": "number", "minimum": 0},
-    "resource_gain_icd_sec": {"type": "number", "minimum": 0},
-    "cooldown_sec": {"type": "number", "minimum": 0},
-    "range": {"type": "number", "minimum": 0},
-    "area_radius": {"type": "number", "minimum": 0},
-    "duration_sec": {"type": "number", "minimum": 0},
-    "max_repeats": {"type": ["integer", "null"], "minimum": 1},
+    "resource_gain": {
+      "type": "number",
+      "minimum": 0
+    },
+    "resource_gain_icd_sec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cooldown_sec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "range": {
+      "type": "number",
+      "minimum": 0
+    },
+    "area_radius": {
+      "type": "number",
+      "minimum": 0
+    },
+    "duration_sec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "max_repeats": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
     "damage_profile": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["scaling", "damage_types"],
+      "required": [
+        "scaling",
+        "damage_types"
+      ],
       "properties": {
-        "scaling": {"enum": ["weapon", "spell_flat", "mixed", "none"]},
-        "base_damage": {"type": "number", "minimum": 0},
-        "weapon_coefficient": {"type": "number", "minimum": 0},
+        "scaling": {
+          "enum": [
+            "weapon",
+            "spell_flat",
+            "mixed",
+            "none"
+          ]
+        },
+        "base_damage": {
+          "type": "number",
+          "minimum": 0
+        },
+        "weapon_coefficient": {
+          "type": "number",
+          "minimum": 0
+        },
         "damage_types": {
-          "type": "array", "minItems": 1,
+          "type": "array",
+          "minItems": 1,
           "items": {
-            "type": "object", "additionalProperties": false,
-            "required": ["type", "fraction"],
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "fraction"
+            ],
             "properties": {
-              "type": {"enum": ["physical", "fire", "frost", "storm", "decay"]},
-              "fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+              "type": {
+                "enum": [
+                  "physical",
+                  "fire",
+                  "frost",
+                  "storm",
+                  "decay"
+                ]
+              },
+              "fraction": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
             }
           }
         },
         "conversions": {
           "type": "array",
           "items": {
-            "type": "object", "additionalProperties": false,
-            "required": ["from_type", "to_type", "fraction"],
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from_type",
+              "to_type",
+              "fraction"
+            ],
             "properties": {
-              "from_type": {"enum": ["physical", "fire", "frost", "storm", "decay"]},
-              "to_type": {"enum": ["physical", "fire", "frost", "storm", "decay"]},
-              "fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+              "from_type": {
+                "enum": [
+                  "physical",
+                  "fire",
+                  "frost",
+                  "storm",
+                  "decay"
+                ]
+              },
+              "to_type": {
+                "enum": [
+                  "physical",
+                  "fire",
+                  "frost",
+                  "storm",
+                  "decay"
+                ]
+              },
+              "fraction": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
             }
           }
         }
       }
     },
-    "status_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/tag"}},
+    "status_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/tag"
+      }
+    },
     "support_compatibility": {
-      "type": "object", "additionalProperties": false,
+      "type": "object",
+      "additionalProperties": false,
       "description": "Compatibilidad de conductos por tags (nunca por nombre). required_all + required_any son positivos; forbidden excluye aunque lo positivo se cumpla.",
       "properties": {
-        "required_all_tags": {"type": "array", "items": {"$ref": "#/$defs/tag"}},
-        "required_any_tags": {"type": "array", "items": {"$ref": "#/$defs/tag"}},
-        "forbidden_tags": {"type": "array", "items": {"$ref": "#/$defs/tag"}}
+        "required_all_tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tag"
+          }
+        },
+        "required_any_tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tag"
+          }
+        },
+        "forbidden_tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tag"
+          }
+        }
       }
     },
     "specialization": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["point_cap", "routes", "major_transformations"],
+      "required": [
+        "point_cap",
+        "routes",
+        "major_transformations"
+      ],
       "properties": {
-        "point_cap": {"const": 15},
+        "point_cap": {
+          "const": 15
+        },
         "routes": {
-          "type": "array", "minItems": 3, "maxItems": 3,
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
           "items": {
-            "type": "object", "additionalProperties": false,
-            "required": ["id", "nodes"],
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "nodes"
+            ],
             "properties": {
-              "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
               "nodes": {
-                "type": "array", "minItems": 1,
+                "type": "array",
+                "minItems": 1,
                 "items": {
-                  "type": "object", "additionalProperties": false,
-                  "required": ["id", "kind", "cost"],
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "kind",
+                    "cost"
+                  ],
                   "properties": {
-                    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-                    "name": {"type": "string"},
-                    "kind": {"enum": ["power", "behavior", "economy", "defense_utility", "transformation"]},
-                    "cost": {"type": "integer", "minimum": 1},
-                    "requires_node_id": {"type": ["string", "null"]}
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9_]+$"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "power",
+                        "behavior",
+                        "economy",
+                        "defense_utility",
+                        "transformation"
+                      ]
+                    },
+                    "cost": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "requires_node_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
                   }
                 }
               }
@@ -115,33 +365,73 @@
           }
         },
         "major_transformations": {
-          "type": "array", "minItems": 2, "maxItems": 2,
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
           "items": {
-            "type": "object", "additionalProperties": false,
-            "required": ["id"],
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ],
             "properties": {
-              "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-              "name": {"type": "string"},
-              "trade_off": {"type": "string"},
-              "requires_route_points": {"type": "integer", "minimum": 0}
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "trade_off": {
+                "type": "string"
+              },
+              "requires_route_points": {
+                "type": "integer",
+                "minimum": 0
+              }
             }
           }
         }
       }
     },
-    "notes": {"type": "string"}
+    "notes": {
+      "type": "string"
+    },
+    "arc_degrees": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 360,
+      "description": "Apertura del sector melee/cono en grados (VS-01). El telegráfico y el impacto usan este mismo valor."
+    },
+    "stagger_amount": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Stagger aplicado por impacto si el objetivo lo admite (VS-01). 0/ausente = sin stagger."
+    }
   },
   "$defs": {
     "tag": {
       "description": "Tag namespaced del registro cerrado (schemas/README.md). Formato namespace:valor.",
       "type": "string",
       "anyOf": [
-        {"pattern": "^use:(attack|spell|minion|trap|totem|mobility|guard|curse|channel|ultimate|empower)$"},
-        {"pattern": "^delivery:(melee|projectile|area|cone|line|chain|ground|self|targeted|summon|dash|teleport)$"},
-        {"pattern": "^damage:(physical|fire|frost|storm|decay)$"},
-        {"pattern": "^function:(single_target|clear|control|defense|resource|mark|support|interrupt|counter|summon)$"},
-        {"pattern": "^status:(bleed|burn|chill|freeze|shock|ruin|stagger)$"},
-        {"pattern": "^behavior:(pierce|fork|bounce|return|charge|repeat|risk)$"}
+        {
+          "pattern": "^use:(attack|spell|minion|trap|totem|mobility|guard|curse|channel|ultimate|empower)$"
+        },
+        {
+          "pattern": "^delivery:(melee|projectile|area|cone|line|chain|ground|self|targeted|summon|dash|teleport)$"
+        },
+        {
+          "pattern": "^damage:(physical|fire|frost|storm|decay)$"
+        },
+        {
+          "pattern": "^function:(single_target|clear|control|defense|resource|mark|support|interrupt|counter|summon)$"
+        },
+        {
+          "pattern": "^status:(bleed|burn|chill|freeze|shock|ruin|stagger)$"
+        },
+        {
+          "pattern": "^behavior:(pierce|fork|bounce|return|charge|repeat|risk)$"
+        }
       ]
     }
   }
