@@ -19,6 +19,10 @@ Familias: ofensivos (enemigos atacan más rápido), defensivos (más vida/resist
 
 No combinar automáticamente modificadores que hacen una ruta injusta para una build sin posibilidad de respuesta. Mostrar sinergias y advertencias de incompatibilidad.
 
+## 2.bis. Muerte en expediciones
+
+Cada expedición otorga provisionalmente **3 oportunidades de vida** (D-07): al morir, se reaparece en el último punto seguro de la ruta ya construida conservando el botín recogido en mochila y perdiendo el no recogido; al agotarlas, la expedición termina y se vuelve al refugio conservando lo recogido. Estados, transiciones y casos de jefe de ruta: `15_MUERTE_REAPARICION.md` §3–§4. Estos valores son provisionales y se revisan en playtests de dificultad y progresión.
+
 ## 3. Progresión de endgame
 
 - Diez rangos de amenaza como objetivo inicial.

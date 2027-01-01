@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "id": "aguja_gemela",
+  "name": "Aguja Gemela",
+  "compatibility": {
+    "required_any_tags": [
+      "delivery:projectile"
+    ]
+  },
+  "effects": [
+    {
+      "stat": "projectile_count",
+      "operation": "add",
+      "value": 1
+    },
+    {
+      "stat": "damage_multiplier",
+      "operation": "multiply",
+      "value": 0.85
+    }
+  ],
+  "trade_off": "Dano por proyectil reducido.",
+  "max_repeats": null
+}

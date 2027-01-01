@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "id": "item_anillo_reliquia_001",
+  "definition_id": "anillo_base",
+  "slot": "ring_b",
+  "rarity": "relic",
+  "item_level": 30,
+  "affixes": [
+    {
+      "affix_id": "resistencia_fuego",
+      "kind": "suffix",
+      "group_id": "fire_resistance",
+      "tier": 3,
+      "roll": 0.12
+    }
+  ],
+  "relic_power_id": "anillo_sal_invertida",
+  "required_class": "binder"
+}

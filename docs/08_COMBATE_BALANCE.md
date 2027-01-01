@@ -36,7 +36,7 @@ Orden inicial: daño base y plano elegible → conversión declarada → escalad
 - **Resistencias:** una por tipo elemental/ruina; cap inicial 75%, suelo de -50%. La penetración reduce resistencia antes de aplicar el multiplicador.
 - **Bloqueo:** posibilidad de reducir un golpe; requiere límites de frecuencia y no bloquea todo daño ambiental por defecto.
 - **Vida:** margen de error principal.
-- **Ward:** defensa temporal que decae o se recupera bajo reglas explícitas; no debe superar vida sin coste.
+- **Ward:** *capa diferida* (D-10, `16_ECO_Y_WARD.md` §2). No forma parte del modelo de daño v1 ni del `DamageResolver`; las barreras concretas de habilidades/reliquias se modelan como mitigación propia de cada efecto hasta que un prototipo justifique una capa independiente con reglas de absorción, decaimiento y cap.
 - **Recuperación:** vida por golpe, regeneración y curación tienen presupuestos separados para evitar sustain infinito.
 
 Los valores K, caps y coeficientes deben calibrarse con una hoja de simulación o pruebas automáticas.

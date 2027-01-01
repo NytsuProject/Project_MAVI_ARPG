@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nacar.example/schemas/v2/affix-definition.schema.json",
+  "title": "Nacar Affix Definition v2",
+  "description": "Familia de afijo (definicion). La instancia rodada vive en item.schema.json. kind distingue prefijo/sufijo y group_id impide duplicados de la misma familia en un objeto.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "kind", "group_id", "slots", "tier_ranges"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["prefix", "suffix"]},
+    "group_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "slots": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"enum": ["weapon", "offhand", "head", "chest", "gloves", "boots", "belt", "amulet", "ring"]}
+    },
+    "eligible_tags": {"type": "array", "items": {"$ref": "ability.schema.json#/$defs/tag"}},
+    "roll_stat": {"enum": ["flat_damage", "max_life", "armor", "resistance", "crit_chance", "attack_speed", "cast_speed", "status_potency", "minion_damage", "resource_max", "movement_speed", "block_chance"]},
+    "tier_ranges": {
+      "type": "array", "minItems": 5, "maxItems": 5,
+      "description": "Exactamente T1..T5 en orden; lo verifica tools/validate_data.py (el JSON Schema no puede expresar la secuencia). min_roll<=max_roll tambien lo verifica el script.",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["tier", "min_roll", "max_roll"],
+        "properties": {
+          "tier": {"type": "integer", "minimum": 1, "maximum": 5},
+          "min_roll": {"type": "number"},
+          "max_roll": {"type": "number"}
+        }
+      }
+    },
+    "weight_by_slot": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}}
+  }
+}

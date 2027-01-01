@@ -20,3 +20,8 @@
 | `schemas/*.schema.json` | Esquemas de datos iniciales |
 | `skills/*/SKILL.md` | Skills portables para agentes |
 | `templates/*` | Plantillas de cambio y playtest |
+| `docs/14_DECISIONES.md` | Registro de decisiones D-01...D-11 |
+| `docs/15_MUERTE_REAPARICION.md` | Reglas de muerte/reaparición campaña y expediciones (CR-12) |
+| `docs/16_ECO_Y_WARD.md` | Propuesta Eco (CR-06) y análisis Ward (CR-05) |
+| `docs/18_ETAPA_PREPARATORIA.md` | Estado/evidencia PRE-01...PRE-04 y checklist de cierre |
+| `tools/validate_data.py` | Validador de esquemas v2 y ejemplos |

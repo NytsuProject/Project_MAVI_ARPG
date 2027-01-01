@@ -1,0 +1,110 @@
+{
+  "schema_version": 2,
+  "id": "arco_tempestuoso",
+  "name": "Arco Tempestuoso",
+  "class_id": "weaver",
+  "resource_id": "flow",
+  "tags": [
+    "use:spell",
+    "delivery:chain",
+    "damage:storm",
+    "function:clear",
+    "status:shock"
+  ],
+  "delivery": "chain",
+  "role": [
+    "clear"
+  ],
+  "targeting": "nearest_to_cursor",
+  "resource_cost": 15,
+  "cooldown_sec": 4,
+  "empowered_cost": null,
+  "damage_profile": {
+    "scaling": "spell_flat",
+    "base_damage": 14,
+    "damage_types": [
+      {
+        "type": "storm",
+        "fraction": 1.0
+      }
+    ]
+  },
+  "max_repeats": 4,
+  "specialization": {
+    "point_cap": 15,
+    "routes": [
+      {
+        "id": "cadena",
+        "nodes": [
+          {
+            "id": "cadena_1",
+            "name": "Mas rebotes",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "cadena_2",
+            "name": "Salto extra",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "conductor",
+        "nodes": [
+          {
+            "id": "conductor_1",
+            "name": "Shock",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "conductor_2",
+            "name": "Shock mayor",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "bifurcacion",
+        "nodes": [
+          {
+            "id": "bifurcacion_1",
+            "name": "Dos ramas",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "bifurcacion_2",
+            "name": "Ramas estables",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      }
+    ],
+    "major_transformations": [
+      {
+        "id": "pararrayos",
+        "name": "Pararrayos",
+        "trade_off": "Zona marcada y rayo posterior; menos dano inmediato",
+        "requires_route_points": 10
+      },
+      {
+        "id": "latigo_de_tormenta",
+        "name": "Latigo de Tormenta",
+        "trade_off": "Canalizacion en linea con apuntado sostenido",
+        "requires_route_points": 10
+      }
+    ]
+  },
+  "notes": "Limite inicial de 4 saltos: max_repeats."
+}

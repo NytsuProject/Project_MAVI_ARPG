@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "id": "trampa_de_hilo",
+  "name": "Trampa de Hilo",
+  "class_id": "stalker",
+  "resource_id": "momentum",
+  "tags": [
+    "use:trap",
+    "delivery:ground",
+    "damage:physical",
+    "function:control",
+    "behavior:risk"
+  ],
+  "delivery": "ground",
+  "role": [
+    "control"
+  ],
+  "targeting": "ground_point",
+  "resource_cost": 0,
+  "cooldown_sec": 0,
+  "empowered_cost": {
+    "resource_id": "momentum",
+    "amount": 20,
+    "condition": "trampa reforzada"
+  },
+  "damage_profile": {
+    "scaling": "weapon",
+    "weapon_coefficient": 1.0,
+    "damage_types": [
+      {
+        "type": "physical",
+        "fraction": 1.0
+      }
+    ]
+  },
+  "specialization": {
+    "point_cap": 15,
+    "routes": [
+      {
+        "id": "nudo",
+        "nodes": [
+          {
+            "id": "nudo_1",
+            "name": "Ralentiza",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "nudo_2",
+            "name": "Agrupa",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "desgarro",
+        "nodes": [
+          {
+            "id": "desgarro_1",
+            "name": "Sangrado",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "desgarro_2",
+            "name": "Desgarro mayor",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "eco",
+        "nodes": [
+          {
+            "id": "eco_1",
+            "name": "Segunda detonacion debil",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "eco_2",
+            "name": "Eco tardio",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      }
+    ],
+    "major_transformations": [
+      {
+        "id": "red_de_sal",
+        "name": "Red de Sal",
+        "trade_off": "Control amplio de bajo dano",
+        "requires_route_points": 10
+      },
+      {
+        "id": "lazo_roto",
+        "name": "Lazo Roto",
+        "trade_off": "Alto dano en zona pequena",
+        "requires_route_points": 10
+      }
+    ]
+  },
+  "notes": "Maximo inicial de trampas (3) es regla de runtime, no de este esquema."
+}

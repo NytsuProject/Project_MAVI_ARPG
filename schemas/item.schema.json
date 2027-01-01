@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nacar.example/schemas/v2/item-instance.schema.json",
+  "title": "Nacar Item Instance v2",
+  "description": "Instancia rodada de un objeto (lo que va al inventario/guardado). slot es la ranura equipada (ring_a/ring_b para anillos). Restricciones cruzadas (max 2 prefijos, max 2 sufijos, unicidad de grupo, compatibilidad slot/definicion) las verifica tools/validate_data.py; el esquema fija la forma y los rangos.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "definition_id", "slot", "rarity", "item_level", "affixes"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "name": {"type": "string"},
+    "definition_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "slot": {"enum": ["weapon", "offhand", "head", "chest", "gloves", "boots", "belt", "amulet", "ring_a", "ring_b"]},
+    "rarity": {"enum": ["base", "tempered", "rare", "relic"]},
+    "item_level": {"type": "integer", "minimum": 1, "maximum": 70},
+    "affixes": {
+      "type": "array", "maxItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["affix_id", "kind", "group_id", "tier", "roll"],
+        "properties": {
+          "affix_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "kind": {"enum": ["prefix", "suffix"]},
+          "group_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "tier": {"type": "integer", "minimum": 1, "maximum": 5},
+          "roll": {"type": "number"}
+        }
+      }
+    },
+    "relic_power_id": {"type": ["string", "null"], "pattern": "^[a-z0-9_]*$"},
+    "implicit_roll": {"type": ["number", "null"]},
+    "required_class": {"type": ["string", "null"], "enum": ["custodian", "stalker", "weaver", "binder", null]},
+    "tags": {"type": "array", "items": {"$ref": "ability.schema.json#/$defs/tag"}}
+  }
+}

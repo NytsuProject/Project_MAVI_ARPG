@@ -4,6 +4,8 @@
 
 Construir una vertical slice que demuestre el ciclo completo antes de multiplicar contenido. Cada fase termina con una compilación reproducible y pruebas registradas.
 
+**Estado 2027-01-01 (etapa preparatoria):** decisiones D-01...D-11 cerradas (`14_DECISIONES.md`), estructura en raíz (CR-01), esquemas v2 validados y scaffold técnico PRE-01/PRE-03/PRE-04 creado. PRE-02 (export y persistencia en navegador) está BLOQUEADA en el entorno de IA por descarga del binario de Godot 4.8; evidencia y checklist de cierre en `18_ETAPA_PREPARATORIA.md`. No se avanza a Fase 1 hasta cerrar PRE-02 con un navegador real.
+
 ## Fase 0 — Preproducción validada
 
 **Objetivo:** reducir contradicciones de diseño y riesgo técnico.

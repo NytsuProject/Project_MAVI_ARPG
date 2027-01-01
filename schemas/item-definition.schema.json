@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nacar.example/schemas/v2/item-definition.schema.json",
+  "title": "Nacar Item Base Definition v2",
+  "description": "Base de objeto (definicion estatica). La instancia con afijos rodados vive en item.schema.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "slot", "item_level_min", "item_level_max"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "slot": {"enum": ["weapon", "offhand", "head", "chest", "gloves", "boots", "belt", "amulet", "ring"]},
+    "weapon_family": {"type": ["string", "null"], "enum": ["sword", "greatsword", "mace", "bow", "crossbow", "throwing_blades", "focus", "catalyst", "codex", "ritual_relic", "bone_wand", null]},
+    "item_level_min": {"type": "integer", "minimum": 1, "maximum": 70},
+    "item_level_max": {"type": "integer", "minimum": 1, "maximum": 70},
+    "implicit_modifiers": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["stat", "value"],
+        "properties": {
+          "stat": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "value": {"type": "number"}
+        }
+      }
+    },
+    "allowed_affix_group_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}},
+    "required_class": {"type": ["string", "null"], "enum": ["custodian", "stalker", "weaver", "binder", null]},
+    "tags": {"type": "array", "items": {"$ref": "ability.schema.json#/$defs/tag"}}
+  }
+}

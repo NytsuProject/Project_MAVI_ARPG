@@ -2,7 +2,7 @@
 
 ## 1. Recomendación de plataforma
 
-Usar **Godot 4.x estable**, GDScript tipado, renderer **Compatibility** y exportación web de un solo hilo. Fijar una versión concreta al crear el proyecto. Probar WebGL 2.0 y los navegadores objetivo desde el primer prototipo.
+Usar **Godot 4.8 Stable (estándar)** —versión fijada en D-01 (`14_DECISIONES.md`)—, GDScript tipado, renderer **Compatibility** y exportación web de un solo hilo. Probar WebGL 2.0 y los navegadores objetivo desde el primer prototipo.
 
 La documentación oficial indica que Godot 4 usa Compatibility para WebGL 2.0 y que el export web de un solo hilo evita la complejidad de `SharedArrayBuffer`/aislamiento de origen cruzado del multihilo. El modo de un solo hilo es el predeterminado recomendado para publicación web amplia; debe aceptarse su límite de no usar hilos nativos en ese export.
 

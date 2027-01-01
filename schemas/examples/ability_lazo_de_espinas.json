@@ -1,0 +1,108 @@
+{
+  "schema_version": 2,
+  "id": "lazo_de_espinas",
+  "name": "Lazo de Espinas",
+  "class_id": "binder",
+  "resource_id": "bond",
+  "tags": [
+    "use:curse",
+    "delivery:targeted",
+    "damage:decay",
+    "function:control",
+    "status:ruin"
+  ],
+  "delivery": "targeted",
+  "role": [
+    "control"
+  ],
+  "targeting": "nearest_to_cursor",
+  "resource_cost": 15,
+  "cooldown_sec": 8,
+  "damage_profile": {
+    "scaling": "spell_flat",
+    "base_damage": 6,
+    "damage_types": [
+      {
+        "type": "decay",
+        "fraction": 1.0
+      }
+    ]
+  },
+  "specialization": {
+    "point_cap": 15,
+    "routes": [
+      {
+        "id": "atadura",
+        "nodes": [
+          {
+            "id": "atadura_1",
+            "name": "Control",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "atadura_2",
+            "name": "Duracion",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "drenaje",
+        "nodes": [
+          {
+            "id": "drenaje_1",
+            "name": "DoT",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "drenaje_2",
+            "name": "Drenaje mayor",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      },
+      {
+        "id": "propagacion",
+        "nodes": [
+          {
+            "id": "propagacion_1",
+            "name": "Salta al morir",
+            "kind": "power",
+            "cost": 1,
+            "requires_node_id": null
+          },
+          {
+            "id": "propagacion_2",
+            "name": "Cadena debil",
+            "kind": "behavior",
+            "cost": 1,
+            "requires_node_id": null
+          }
+        ]
+      }
+    ],
+    "major_transformations": [
+      {
+        "id": "nudo_mortal",
+        "name": "Nudo Mortal",
+        "trade_off": "Una maldicion poderosa en un unico blanco",
+        "requires_route_points": 10
+      },
+      {
+        "id": "red_marchita",
+        "name": "Red Marchita",
+        "trade_off": "Varios blancos con potencia reducida",
+        "requires_route_points": 10
+      }
+    ]
+  },
+  "notes": "Una maldicion principal por objetivo en base (regla de runtime)."
+}

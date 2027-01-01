@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nacar.example/schemas/v2/conduit.schema.json",
+  "title": "Nacar Conduit (support) Definition v2",
+  "description": "Conducto de Eco. La compatibilidad se decide SOLO por tags namespaced, nunca por nombre de habilidad (AGENTS.md §6).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "compatibility", "effects", "trade_off"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "compatibility": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "required_all_tags": {"type": "array", "items": {"$ref": "ability.schema.json#/$defs/tag"}},
+        "required_any_tags": {"type": "array", "items": {"$ref": "ability.schema.json#/$defs/tag"}},
+        "forbidden_tags": {"type": "array", "items": {"$ref": "ability.schema.json#/$defs/tag"}}
+      }
+    },
+    "effects": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["stat", "operation", "value"],
+        "properties": {
+          "stat": {"enum": ["projectile_count", "pierce_count", "radius", "duration_sec", "cooldown_multiplier", "resource_cost_multiplier", "repeats", "chain_count", "damage_multiplier", "status_duration_multiplier"]},
+          "operation": {"enum": ["add", "multiply"]},
+          "value": {"type": "number"},
+          "applies_to_tags": {"type": "array", "items": {"$ref": "ability.schema.json#/$defs/tag"}}
+        }
+      }
+    },
+    "trade_off": {"type": "string", "minLength": 1},
+    "max_repeats": {"type": ["integer", "null"], "minimum": 1},
+    "trigger_budget": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "max_depth": {"type": "integer", "minimum": 0},
+        "max_events_per_cast": {"type": "integer", "minimum": 1}
+      }
+    },
+    "notes": {"type": "string"}
+  }
+}
