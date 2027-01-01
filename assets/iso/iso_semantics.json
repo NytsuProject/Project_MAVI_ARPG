@@ -1,5 +1,5 @@
 {
-  "catalog_version": "1.0.0",
+  "catalog_version": "1.1.0",
   "project": "NACAR",
   "source_folder": "Recursos Graficos - Assets",
   "primary_style_family": "sbs_phototextured_small",
@@ -19,7 +19,8 @@
     "Corner_Stone source sheets are pillars, not architectural corners.",
     "WindowB wall variants are walls with openings, not standalone window props.",
     "Overworld Thick is elevated terrain with a side skirt, not a flat interior floor.",
-    "Use support anchors and physical footprints, not the center/full rectangle of the texture, for y-sort and collision."
+    "Use support anchors and physical footprints, not the center/full rectangle of the texture, for y-sort and collision.",
+    "Stairs Stone A are height-transition modules; Copings Stone 1 are wall-cap modules. Neither is a floor variation."
   ],
   "atlases": [
     {
@@ -1712,6 +1713,868 @@
       "derived_from": "wall_thick_stone_se",
       "orientation": "NW",
       "warning": "These are generated crops from one side of a concave source module; validate seam continuity and orientation before procedural use."
+    },
+    {
+      "id": "stairs_stone_a",
+      "path": "assets/iso/sheets/stairs_stone_a.png",
+      "source": "Recursos Graficos - Assets/SBS - Isometric Object Pack/Stairs/Stone/Stone A - Stairs 128x128.png",
+      "style_family": "sbs_phototextured_small",
+      "projection": "isometric_2_1",
+      "logical_cell_px": [
+        128,
+        128
+      ],
+      "source_region_px": [
+        128,
+        128
+      ],
+      "columns": 6,
+      "rows": 2,
+      "index_formula": "row * columns + column",
+      "role": "height_transition",
+      "tiles": [
+        {
+          "index": 0,
+          "column": 0,
+          "row": 0,
+          "material_id": "stairs_stone_a_00",
+          "visual_label": "Módulo de escalera Stone A 0",
+          "tags": [
+            "stairs",
+            "stone",
+            "height_transition",
+            "object_pack"
+          ],
+          "recommended_frequency": "only_at_level_transition",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 1,
+          "column": 1,
+          "row": 0,
+          "material_id": "stairs_stone_a_01",
+          "visual_label": "Módulo de escalera Stone A 1",
+          "tags": [
+            "stairs",
+            "stone",
+            "height_transition",
+            "object_pack"
+          ],
+          "recommended_frequency": "only_at_level_transition",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 2,
+          "column": 2,
+          "row": 0,
+          "material_id": "stairs_stone_a_02",
+          "visual_label": "Módulo de escalera Stone A 2",
+          "tags": [
+            "stairs",
+            "stone",
+            "height_transition",
+            "object_pack"
+          ],
+          "recommended_frequency": "only_at_level_transition",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 3,
+          "column": 3,
+          "row": 0,
+          "material_id": "stairs_stone_a_03",
+          "visual_label": "Módulo de escalera Stone A 3",
+          "tags": [
+            "stairs",
+            "stone",
+            "height_transition",
+            "object_pack"
+          ],
+          "recommended_frequency": "only_at_level_transition",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 4,
+          "column": 4,
+          "row": 0,
+          "material_id": "stairs_stone_a_04",
+          "visual_label": "Módulo de escalera Stone A 4",
+          "tags": [
+            "stairs",
+            "stone",
+            "height_transition",
+            "object_pack"
+          ],
+          "recommended_frequency": "only_at_level_transition",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 5,
+          "column": 5,
+          "row": 0,
+          "material_id": "stairs_stone_a_05",
+          "visual_label": "Módulo de escalera Stone A 5",
+          "tags": [
+            "stairs",
+            "stone",
+            "height_transition",
+            "object_pack"
+          ],
+          "recommended_frequency": "only_at_level_transition",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 6,
+          "column": 0,
+          "row": 1,
+          "material_id": "stairs_stone_a_06",
+          "visual_label": "Módulo de escalera Stone A 6",
+          "tags": [
+            "stairs",
+            "stone",
+            "height_transition",
+            "object_pack"
+          ],
+          "recommended_frequency": "only_at_level_transition",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 7,
+          "column": 1,
+          "row": 1,
+          "material_id": "stairs_stone_a_07",
+          "visual_label": "Módulo de escalera Stone A 7",
+          "tags": [
+            "stairs",
+            "stone",
+            "height_transition",
+            "object_pack"
+          ],
+          "recommended_frequency": "only_at_level_transition",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 8,
+          "column": 2,
+          "row": 1,
+          "material_id": "stairs_stone_a_08",
+          "visual_label": "Módulo de escalera Stone A 8",
+          "tags": [
+            "stairs",
+            "stone",
+            "height_transition",
+            "object_pack"
+          ],
+          "recommended_frequency": "only_at_level_transition",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 9,
+          "column": 3,
+          "row": 1,
+          "material_id": "stairs_stone_a_09",
+          "visual_label": "Módulo de escalera Stone A 9",
+          "tags": [
+            "stairs",
+            "stone",
+            "height_transition",
+            "object_pack"
+          ],
+          "recommended_frequency": "only_at_level_transition",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 10,
+          "column": 4,
+          "row": 1,
+          "material_id": "stairs_stone_a_10",
+          "visual_label": "Módulo de escalera Stone A 10",
+          "tags": [
+            "stairs",
+            "stone",
+            "height_transition",
+            "object_pack"
+          ],
+          "recommended_frequency": "only_at_level_transition",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 11,
+          "column": 5,
+          "row": 1,
+          "material_id": "stairs_stone_a_11",
+          "visual_label": "Módulo de escalera Stone A 11",
+          "tags": [
+            "stairs",
+            "stone",
+            "height_transition",
+            "object_pack"
+          ],
+          "recommended_frequency": "only_at_level_transition",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        }
+      ],
+      "tsx": {
+        "tilewidth": 128,
+        "tileheight": 128,
+        "tilecount": 12,
+        "columns": 6,
+        "trans": "000000"
+      },
+      "warning": "Usar solo para transición espacial. El movimiento de NÁCAR sigue siendo planar; no implica elevación física por niveles."
+    },
+    {
+      "id": "copings_stone_1",
+      "path": "assets/iso/sheets/copings_stone_1.png",
+      "source": "Recursos Graficos - Assets/SBS - Isometric Object Pack/Copings/Copings - Stone 1 128x128.png",
+      "style_family": "sbs_phototextured_small",
+      "projection": "isometric_2_1",
+      "logical_cell_px": [
+        128,
+        128
+      ],
+      "source_region_px": [
+        128,
+        128
+      ],
+      "columns": 6,
+      "rows": 6,
+      "index_formula": "row * columns + column",
+      "role": "wall_cap_trim",
+      "tiles": [
+        {
+          "index": 0,
+          "column": 0,
+          "row": 0,
+          "material_id": "copings_stone_1_00",
+          "visual_label": "Módulo de remate Copings Stone 1 0",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 1,
+          "column": 1,
+          "row": 0,
+          "material_id": "copings_stone_1_01",
+          "visual_label": "Módulo de remate Copings Stone 1 1",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 2,
+          "column": 2,
+          "row": 0,
+          "material_id": "copings_stone_1_02",
+          "visual_label": "Módulo de remate Copings Stone 1 2",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 3,
+          "column": 3,
+          "row": 0,
+          "material_id": "copings_stone_1_03",
+          "visual_label": "Módulo de remate Copings Stone 1 3",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 4,
+          "column": 4,
+          "row": 0,
+          "material_id": "copings_stone_1_04",
+          "visual_label": "Módulo de remate Copings Stone 1 4",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 5,
+          "column": 5,
+          "row": 0,
+          "material_id": "copings_stone_1_05",
+          "visual_label": "Módulo de remate Copings Stone 1 5",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 6,
+          "column": 0,
+          "row": 1,
+          "material_id": "copings_stone_1_06",
+          "visual_label": "Módulo de remate Copings Stone 1 6",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 7,
+          "column": 1,
+          "row": 1,
+          "material_id": "copings_stone_1_07",
+          "visual_label": "Módulo de remate Copings Stone 1 7",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 8,
+          "column": 2,
+          "row": 1,
+          "material_id": "copings_stone_1_08",
+          "visual_label": "Módulo de remate Copings Stone 1 8",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 9,
+          "column": 3,
+          "row": 1,
+          "material_id": "copings_stone_1_09",
+          "visual_label": "Módulo de remate Copings Stone 1 9",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 10,
+          "column": 4,
+          "row": 1,
+          "material_id": "copings_stone_1_10",
+          "visual_label": "Módulo de remate Copings Stone 1 10",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 11,
+          "column": 5,
+          "row": 1,
+          "material_id": "copings_stone_1_11",
+          "visual_label": "Módulo de remate Copings Stone 1 11",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 12,
+          "column": 0,
+          "row": 2,
+          "material_id": "copings_stone_1_12",
+          "visual_label": "Módulo de remate Copings Stone 1 12",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 13,
+          "column": 1,
+          "row": 2,
+          "material_id": "copings_stone_1_13",
+          "visual_label": "Módulo de remate Copings Stone 1 13",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 14,
+          "column": 2,
+          "row": 2,
+          "material_id": "copings_stone_1_14",
+          "visual_label": "Módulo de remate Copings Stone 1 14",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 15,
+          "column": 3,
+          "row": 2,
+          "material_id": "copings_stone_1_15",
+          "visual_label": "Módulo de remate Copings Stone 1 15",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 16,
+          "column": 4,
+          "row": 2,
+          "material_id": "copings_stone_1_16",
+          "visual_label": "Módulo de remate Copings Stone 1 16",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 17,
+          "column": 5,
+          "row": 2,
+          "material_id": "copings_stone_1_17",
+          "visual_label": "Módulo de remate Copings Stone 1 17",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 18,
+          "column": 0,
+          "row": 3,
+          "material_id": "copings_stone_1_18",
+          "visual_label": "Módulo de remate Copings Stone 1 18",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 19,
+          "column": 1,
+          "row": 3,
+          "material_id": "copings_stone_1_19",
+          "visual_label": "Módulo de remate Copings Stone 1 19",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 20,
+          "column": 2,
+          "row": 3,
+          "material_id": "copings_stone_1_20",
+          "visual_label": "Módulo de remate Copings Stone 1 20",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 21,
+          "column": 3,
+          "row": 3,
+          "material_id": "copings_stone_1_21",
+          "visual_label": "Módulo de remate Copings Stone 1 21",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 22,
+          "column": 4,
+          "row": 3,
+          "material_id": "copings_stone_1_22",
+          "visual_label": "Módulo de remate Copings Stone 1 22",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 23,
+          "column": 5,
+          "row": 3,
+          "material_id": "copings_stone_1_23",
+          "visual_label": "Módulo de remate Copings Stone 1 23",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 24,
+          "column": 0,
+          "row": 4,
+          "material_id": "copings_stone_1_24",
+          "visual_label": "Módulo de remate Copings Stone 1 24",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 25,
+          "column": 1,
+          "row": 4,
+          "material_id": "copings_stone_1_25",
+          "visual_label": "Módulo de remate Copings Stone 1 25",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 26,
+          "column": 2,
+          "row": 4,
+          "material_id": "copings_stone_1_26",
+          "visual_label": "Módulo de remate Copings Stone 1 26",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 27,
+          "column": 3,
+          "row": 4,
+          "material_id": "copings_stone_1_27",
+          "visual_label": "Módulo de remate Copings Stone 1 27",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 28,
+          "column": 4,
+          "row": 4,
+          "material_id": "copings_stone_1_28",
+          "visual_label": "Módulo de remate Copings Stone 1 28",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 29,
+          "column": 5,
+          "row": 4,
+          "material_id": "copings_stone_1_29",
+          "visual_label": "Módulo de remate Copings Stone 1 29",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 30,
+          "column": 0,
+          "row": 5,
+          "material_id": "copings_stone_1_30",
+          "visual_label": "Módulo de remate Copings Stone 1 30",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 31,
+          "column": 1,
+          "row": 5,
+          "material_id": "copings_stone_1_31",
+          "visual_label": "Módulo de remate Copings Stone 1 31",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 32,
+          "column": 2,
+          "row": 5,
+          "material_id": "copings_stone_1_32",
+          "visual_label": "Módulo de remate Copings Stone 1 32",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 33,
+          "column": 3,
+          "row": 5,
+          "material_id": "copings_stone_1_33",
+          "visual_label": "Módulo de remate Copings Stone 1 33",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 34,
+          "column": 4,
+          "row": 5,
+          "material_id": "copings_stone_1_34",
+          "visual_label": "Módulo de remate Copings Stone 1 34",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        },
+        {
+          "index": 35,
+          "column": 5,
+          "row": 5,
+          "material_id": "copings_stone_1_35",
+          "visual_label": "Módulo de remate Copings Stone 1 35",
+          "tags": [
+            "wall_cap",
+            "stone",
+            "coping",
+            "architecture",
+            "object_pack"
+          ],
+          "recommended_frequency": "wall_top_only",
+          "rotation": "none",
+          "review_note": "La hoja completa fue inspeccionada; validar orientación/unión exacta en motor antes de generación automática."
+        }
+      ],
+      "tsx": {
+        "tilewidth": 128,
+        "tileheight": 128,
+        "tilecount": 36,
+        "columns": 6,
+        "trans": "000000"
+      },
+      "warning": "Remates superiores; nunca utilizarlos como pavimento o como tramo de muro."
     }
   ],
   "source_families": [
@@ -1854,7 +2717,7 @@
     "environment": "Black void around a floating platform needs a designed surrounding terrain/background treatment."
   },
   "review_confidence": {
-    "visual_review": "Processed main floor, wall, side-wall, flat-wall, window-wall, pillar, terrain, crate, Temple Kit, Temple Kit Demo, Stone stair, and coping previews inspected visually.",
+    "visual_review": "Processed main floor, wall, side-wall, flat-wall, window-wall, pillar, terrain, crate, Temple Kit, Temple Kit Demo, Stone stair, and coping previews inspected visually. Inspección de las hojas completas Stone A Stairs (6x2) y Copings Stone 1 (6x6); la unión y orientación específica de cada pieza aún requieren QA en motor.",
     "metadata_review": "Floor Stone 02, Floor Pattern 01, Stone A stairs, Copings Stone 1, Overworld Terrain 1 Thick TSX and Town Walls and Offsets TMX inspected.",
     "remaining": "Other source PNG families are tagged by their package/folder/file names and MAP-00 inventory; tile-level visual labels should be added before those atlases enter automatic generation."
   }
