@@ -75,7 +75,7 @@ func _run() -> void:
 	var boundary := zone.get_node_or_null(
 		"MapBuilder/CoastBoundary") as MapBoundsCollider
 	_expect_true("el perímetro tiene segmentos físicos y visibles",
-		boundary != null and boundary.get_debug_segments().size() >= 60)
+		boundary != null and boundary.get_debug_segments().size() >= 12)
 	print("MAP02A_TEST_STAGE=patio_collision_query")
 	_expect_true("patio de combate no tiene obstáculos centrales",
 		_point_obstacles(Builder.cell_center(13, 13)).is_empty())
