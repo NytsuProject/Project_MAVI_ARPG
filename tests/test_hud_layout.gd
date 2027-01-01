@@ -158,6 +158,8 @@ func _check_resolution(res: Vector2i) -> void:
 	var bottom := _bottom_panel.get_global_rect()
 	var top := _top_panel.get_global_rect()
 	var msg := _message.get_global_rect()
+	print("RECTS ", tag, " vp=", vp.size, " top=", top, " msg=", msg,
+		" bottom=", bottom)
 	_expect(tag + ": barra inferior dentro del viewport",
 		_inside(bottom, vp))
 	_expect(tag + ": barra inferior centrada",

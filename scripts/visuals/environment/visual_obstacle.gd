@@ -277,7 +277,7 @@ func _draw_texture_visual() -> void:
 				_visual_texture,
 				Rect2(u, hw - visual_height, dest_w + 1.5, visual_height),
 				Rect2(0, 0, src_w, tex_size.y),
-				false
+				Color.WHITE
 			)
 			u += tile_w
 	else:

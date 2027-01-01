@@ -57,8 +57,9 @@ func _run() -> void:
 	await get_tree().physics_frame
 
 	var obstacles: Array = get_tree().get_nodes_in_group("obstacles")
-	_expect_true("hay 6 obstaculos visibles (2 bloques + 4 muros)",
-		obstacles.size() == 6)
+	# docs/23: 2 bloques + 4 muros + 4 esquinas + 3 ruinas exteriores.
+	_expect_true("hay 13 obstaculos visibles (bloques, muros, esquinas, ruinas)",
+		obstacles.size() == 13)
 
 	var all_visual := obstacles.size() > 0
 	var all_match := true
@@ -77,7 +78,7 @@ func _run() -> void:
 		var rect := shape_node.shape as RectangleShape2D
 		if not rect.size.is_equal_approx(body.footprint.size):
 			all_match = false
-	_expect_true("todo obstaculo es VisualObstacle (visual procedural)", all_visual)
+	_expect_true("todo obstaculo es VisualObstacle con textura", all_visual)
 	_expect_true("la colision coincide con la huella (fuente unica)", all_match)
 
 	# Bloqueo donde se ve: rayo horizontal contra el bloque norte.

@@ -7,7 +7,7 @@ extends CanvasLayer
 ##   [ ORBE GUARDIA ]
 ##
 ## Arriba-izquierda: objetivo (con wrap), enemigos restantes y ayuda
-## corta. Arriba-centro: mensaje temporal (y>=140, bajo la franja
+## corta. Arriba-centro: mensaje temporal (y>=190, bajo la franja
 ## superior) y barra de jefe RESERVADA (show_boss; aun no hay jefe).
 ## TODO con MarginContainer/PanelContainer/HBox/VBox/CenterContainer,
 ## anchors y size flags: ninguna posicion absoluta por etiqueta, asi
@@ -124,10 +124,10 @@ func _panel_style() -> StyleBoxTexture:
 	## queda libre para el texto nativo. Nine-slice 50/48.
 	var style := StyleBoxTexture.new()
 	style.texture = PANEL_TEX
-	style.nine_slice_left = 50
-	style.nine_slice_right = 50
-	style.nine_slice_top = 48
-	style.nine_slice_bottom = 48
+	style.patch_margin_left = 50
+	style.patch_margin_right = 50
+	style.patch_margin_top = 48
+	style.patch_margin_bottom = 48
 	style.texture_margin_left = 34.0
 	style.texture_margin_right = 34.0
 	style.texture_margin_top = 32.0
@@ -343,10 +343,10 @@ func _build_message() -> void:
 	_message_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_message_label.offset_left = -320.0
 	_message_label.offset_right = 320.0
-	# Bajo la franja superior (panel slim ~125 px): ya no comparte fila
+	# Bajo la franja superior (panel slim): ya no comparte fila
 	# con el objetivo ni con la barra de jefe reservada.
-	_message_label.offset_top = 140.0
-	_message_label.offset_bottom = 170.0
+	_message_label.offset_top = 190.0
+	_message_label.offset_bottom = 220.0
 	_message_label.modulate.a = 0.0
 	add_child(_message_label)
 

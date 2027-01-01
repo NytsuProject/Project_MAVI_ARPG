@@ -1,10 +1,10 @@
 shader_type canvas_item;
-## Contraste de actor (docs/23 VIS-01): contorno oscuro fino generado
-## por los texeles vecinos, rim de luz superior suave y subida leve de
-## contraste/saturacion. COLOR inicial = textura * modulate, por lo
-## que el resultado se aplica como factor multiplicativo y el fade de
-## muerte / destellos por modulate se conservan. Sin gameplay: solo
-## cambia como se ve el sprite.
+// Contraste de actor (docs/23 VIS-01): contorno oscuro fino generado
+// por los texeles vecinos, rim de luz superior suave y subida leve de
+// contraste/saturacion. COLOR inicial = textura * modulate, por lo
+// que el resultado se aplica como factor multiplicativo y el fade de
+// muerte / destellos por modulate se conservan. Sin gameplay: solo
+// cambia como se ve el sprite.
 
 uniform vec4 outline_color : source_color = vec4(0.02, 0.04, 0.05, 1.0);
 uniform float outline_px = 6.0;

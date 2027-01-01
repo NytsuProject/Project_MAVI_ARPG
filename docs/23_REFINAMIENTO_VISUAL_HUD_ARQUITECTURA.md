@@ -116,7 +116,7 @@ QA-01…03, ART-01…02. Estado por criterio al cierre (§8).
 - **HUD (UI-01…06):** `combat_hud.gd` reescrito: barra inferior
   única `[orbe vida][5 slots][orbe Guardia]` en un `HBox` (sin
   solape estructural), panel superior slim (grafito/bronce) con
-  objetivo con wrap, ayuda corta y mensaje a y=140; orbes
+  objetivo con wrap, ayuda corta y mensaje a y=190; orbes
   `HudOrb` con marco generado, relleno dinámico, fantasma de
   daño, pulso a vida baja y valor numérico nativo. Slots
   Barrido/Muro Andante con iconos 3/10 **bloqueados** (candado
