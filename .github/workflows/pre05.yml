@@ -83,6 +83,11 @@ jobs:
           grep -qE '^4\.8\.stable' /tmp/godot-version.txt
           echo "GODOT_BIN=$GODOT" >> "$GITHUB_ENV"
 
+      - name: Configurar Python para procesar assets
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Preparar kit isométrico procesado para MAP-02A
         run: |
           set -euo pipefail
