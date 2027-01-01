@@ -84,6 +84,7 @@ def run_browser(pw, kind: str) -> None:
     profile.mkdir(parents=True, exist_ok=True)
     launcher = pw.chromium if kind == "chromium" else pw.firefox
     counts: list[int] = []
+    runtime_errors: list[str] = []
 
     for attempt in (1, 2):
         extra = {}
@@ -111,11 +112,27 @@ def run_browser(pw, kind: str) -> None:
 
             def on_console(msg, kind=kind):
                 log(f"[{kind}] consola {msg.type}: {msg.text[:300]}")
+                text = msg.text
+                if (msg.type == "error" or "SHADER ERROR" in text
+                        or "Shader compilation failed" in text
+                        or "SCRIPT ERROR:" in text):
+                    runtime_errors.append(f"console.{msg.type}: {text[:500]}")
+
+            def on_page_error(exc, kind=kind):
+                message = str(exc)[:500]
+                log(f"[{kind}] pageerror: {message}")
+                runtime_errors.append(f"pageerror: {message}")
 
             page.on("console", on_console)
-            page.on("pageerror", lambda exc: log(f"[{kind}] pageerror: {str(exc)[:300]}"))
+            page.on("pageerror", on_page_error)
             page.goto(BASE_URL, wait_until="load", timeout=60_000)
             count = wait_count(page, kind)
+            page.wait_for_function(
+                "window.__nacarZoneId === 'salinas_lumbre_playtest'",
+                timeout=30_000
+            )
+            zone_id = page.evaluate("window.__nacarZoneId")
+            log(f"[{kind}] zona cargada: {zone_id}")
             counts.append(count)
             x0 = player_x(page, kind)
             page.bring_to_front()
@@ -245,6 +262,7 @@ def run_browser(pw, kind: str) -> None:
             # la ventana se redimensiona y el HUD debe reacomodarse solo.
             if attempt == 1:
                 for vw, vh, tag in ((1280, 720, "hud-1280x720"),
+                                    (1920, 1080, "hud-1920x1080"),
                                     (2560, 1080, "hud-ultrawide")):
                     try:
                         page.set_viewport_size({"width": vw, "height": vh})
@@ -252,6 +270,11 @@ def run_browser(pw, kind: str) -> None:
                     except Exception as exc:  # noqa: BLE001
                         log(f"[{kind}] resize {tag}: {exc}")
                     take_shot(page, tag, kind)
+            if runtime_errors:
+                raise AssertionError(
+                    f"[{kind}] errores de runtime/shader detectados: "
+                    + " | ".join(runtime_errors[:5])
+                )
             page.screenshot(path=str(WORKDIR / f"shot-{kind}-{attempt}.png"))
             log(f"[{kind}] sesion {attempt}: PRE02_COUNT={count} jugadorX {x0:.1f} -> {x1:.1f}")
             if x1 - x0 < 40.0:
