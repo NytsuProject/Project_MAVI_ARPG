@@ -149,6 +149,9 @@ jobs:
             timeout 120 "$GODOT_BIN" --headless --path . -s tests/$t.gd >> "$OUT" 2>&1
             echo "exit=$?" >> "$OUT"
           done
+          echo "===== test_enemy_fsm (escena) =====" >> "$OUT"
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_enemy_fsm.tscn >> "$OUT" 2>&1
+          echo "exit=$?" >> "$OUT"
           python3 - << 'PYEOF'
           import json, os, subprocess, pathlib
           texto = pathlib.Path("/tmp/test-diagnostico.txt").read_text(errors="replace")

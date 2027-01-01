@@ -24,7 +24,7 @@ func _load_directory(path: String, into: Dictionary) -> void:
 	var file_name := dir.get_next()
 	while file_name != "":
 		if file_name.ends_with(".json"):
-			var parsed := _read_json(path + "/" + file_name)
+			var parsed: Variant = _read_json(path + "/" + file_name)
 			if parsed is Dictionary and (parsed as Dictionary).has("id"):
 				into[str((parsed as Dictionary)["id"])] = parsed
 		file_name = dir.get_next()
