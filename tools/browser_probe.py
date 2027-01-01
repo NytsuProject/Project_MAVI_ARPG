@@ -115,7 +115,7 @@ def run_browser(pw, kind: str) -> None:
                 text = msg.text
                 if (msg.type == "error" or "SHADER ERROR" in text
                         or "Shader compilation failed" in text
-                        or "SCRIPT ERROR:" in text):
+                        or "SCRIPT ERROR:" in text or "ERROR:" in text):
                     runtime_errors.append(f"console.{msg.type}: {text[:500]}")
 
             def on_page_error(exc, kind=kind):
