@@ -36,6 +36,9 @@ const TEX_SALT_BURST: Texture2D = preload(
 const BRUTE_DEAD: Texture2D = preload(
 	"res://assets/art/characters/enemies/salt_brute/salt_brute_dead.png"
 )
+const CONTRAST_SHADER: Shader = preload(
+	"res://scripts/visuals/characters/actor_contrast.gdshader"
+)
 
 var _enemy: EnemyController = null
 var _sprite: AnimatedSprite2D = null
@@ -47,6 +50,8 @@ var _font: Font = null
 var _bar_top: float = -58.0
 var _last_hp: float = -1.0
 var _death_burst_done: bool = false
+var _ghost_frac: float = 1.0
+var _ghost_delay: float = 0.0
 
 
 func _ready() -> void:
@@ -59,7 +64,8 @@ func _ready() -> void:
 func _on_health_changed(current: float, _maximum: float) -> void:
 	_flash = 0.12
 	if _last_hp >= 0.0 and current < _last_hp:
-		_spawn_burst(TEX_HIT_SPARK, 14, 0.35, 1.0, 0.12, 0.22)
+		# docs/23 VFX-01: particulas de 26-46 px, no 60-110 px.
+		_spawn_burst(TEX_HIT_SPARK, 12, 0.3, 1.0, 0.05, 0.09)
 	_last_hp = current
 	queue_redraw()
 
@@ -102,11 +108,30 @@ func _process(delta: float) -> void:
 		return
 	if _flash > 0.0:
 		_flash = maxf(_flash - delta, 0.0)
+	_update_ghost(delta)
 	_elapsed += delta
 	_walk_phase += _enemy.velocity.length() * delta * 0.06
 	_ensure_sprite()
 	_update_sprite()
 	queue_redraw()
+
+
+## Fantasma de dano reciente para la barra (docs/23 UI-07): retiene
+## el valor previo 0,5 s y luego se drena hacia el actual.
+func _update_ghost(delta: float) -> void:
+	if _enemy.health == null:
+		return
+	var frac := clampf(
+		_enemy.health.current_hp / maxf(_enemy.health.max_hp, 1.0), 0.0, 1.0
+	)
+	if frac < _ghost_frac - 0.002:
+		_ghost_frac = frac
+		_ghost_delay = 0.5
+	elif _ghost_frac > frac:
+		if _ghost_delay > 0.0:
+			_ghost_delay = maxf(_ghost_delay - delta, 0.0)
+		else:
+			_ghost_frac = maxf(frac, _ghost_frac - delta * 0.45)
 
 
 ## Construye el sprite cuando el rol ya es conocido (la definición la
@@ -119,23 +144,49 @@ func _ensure_sprite() -> void:
 	_sprite = AnimatedSprite2D.new()
 	_sprite.centered = false
 	var frames := SpriteFrames.new()
+	# Escalas +10 % Hostigador / +7 % Bruto (docs/23 VIS-01): solo
+	# representacion; radios, velocidades y FSM no cambian.
 	if role == "brute":
 		_sprite.offset = Vector2(-256, -407)
-		_sprite.scale = Vector2(0.187, 0.187)
-		_bar_top = -92.0
+		_sprite.scale = Vector2(0.2, 0.2)
+		_bar_top = -100.0
 		_add_anim(frames, "idle", BRUTE_IDLE, true)
 		_add_anim(frames, "attack", BRUTE_ATTACK, false)
 		_add_anim(frames, "dead", BRUTE_DEAD, false)
+		_sprite.material = _contrast_material(
+			Color(1.0, 0.85, 0.6, 1.0), 0.22, 1.1, 1.08, 6.0
+		)
 	else:
 		_sprite.offset = Vector2(-224, -337)
-		_sprite.scale = Vector2(0.15, 0.15)
-		_bar_top = -58.0
+		_sprite.scale = Vector2(0.165, 0.165)
+		_bar_top = -66.0
 		_add_anim(frames, "idle", STALKER_IDLE, true)
 		_add_anim(frames, "attack", STALKER_ATTACK, false)
 		_add_anim(frames, "dead", STALKER_DEAD, false)
+		_sprite.material = _contrast_material(
+			Color(0.75, 0.95, 0.9, 1.0), 0.3, 1.12, 1.18, 7.0
+		)
 	_sprite.sprite_frames = frames
 	add_child(_sprite)
 	_sprite.play("idle")
+
+
+## Material de contraste por rol: rim frio y agresivo en Hostigador,
+## calido y contenido en el Bruto (docs/23 VIS-01/02).
+func _contrast_material(rim: Color, rim_strength: float, contrast: float,
+		saturation: float, outline_px: float) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = CONTRAST_SHADER
+	mat.set_shader_parameter("rim_color", rim)
+	mat.set_shader_parameter("rim_strength", rim_strength)
+	mat.set_shader_parameter("contrast", contrast)
+	mat.set_shader_parameter("saturation", saturation)
+	mat.set_shader_parameter("brightness", 1.05)
+	mat.set_shader_parameter("outline_px", outline_px)
+	mat.set_shader_parameter(
+		"outline_color", Color(0.02, 0.035, 0.045, 1.0)
+	)
+	return mat
 
 
 func _add_anim(frames: SpriteFrames, anim: String, tex: Texture2D,
@@ -160,7 +211,8 @@ func _update_sprite() -> void:
 			anim = "dead"
 			if not _death_burst_done:
 				_death_burst_done = true
-				_spawn_burst(TEX_SALT_BURST, 22, 0.7, 1.5, 0.18, 0.3)
+				# docs/23 VFX-01: 41-72 px por particula, vida mas corta.
+				_spawn_burst(TEX_SALT_BURST, 20, 0.55, 1.3, 0.08, 0.14)
 		EnemyController.State.ATTACK:
 			anim = "attack"
 		_:
@@ -185,8 +237,24 @@ func _update_sprite() -> void:
 func _draw() -> void:
 	if _enemy == null or _enemy.stats == null or _enemy.health == null:
 		return
+	_draw_contact_shadow()
 	_draw_telegraph()
 	_draw_bars()
+
+
+## Sombra de contacto en los pies (docs/23 VIS-01): elipse por rol,
+## ancha en el Bruto (peso) y estrecha en el Hostigador.
+func _draw_contact_shadow() -> void:
+	var radii := Vector2(18, 6)
+	if _built_role == "brute":
+		radii = Vector2(27, 9)
+	var points := PackedVector2Array()
+	for i in range(20):
+		var a := TAU * float(i) / 20.0
+		points.append(
+			Vector2(cos(a) * radii.x, 3.0 + sin(a) * radii.y)
+		)
+	draw_colored_polygon(points, Color(0.02, 0.03, 0.03, 0.3))
 
 
 func _draw_telegraph() -> void:
@@ -217,35 +285,53 @@ func _draw_telegraph() -> void:
 func _draw_bars() -> void:
 	var health := _enemy.health
 	var radius := float(_enemy.def.get("radius", 14.0))
-	# Barras diferenciadas por rol (docs/21 §6.5): Bruto/jefe con marco
-	# de bronce, barra mas ancha y nombre; Hostigador minima. La altura
-	# sigue al tamano del sprite del rol (`_bar_top`).
+	# Barras por jerarquia (docs/23 UI-07): Hostigador compacta sin
+	# marco; Bruto con marco de bronce, ticks de cuarto, chevron y
+	# nombre; jefe reservado mas ancho. Relleno rojo apagado con
+	# fantasma de dano reciente; solo visibles si hay dano (sin ruido).
 	var role := str(_enemy.def.get("role", _built_role))
 	var tier := 1.0
-	var frame := false
+	var bar_h := 5.0
+	var framed := false
+	var ticks := false
+	var fill := Color(0.66, 0.18, 0.14)
 	if role == "brute":
-		tier = 1.3
-		frame = true
+		tier = 1.35
+		bar_h = 7.0
+		framed = true
+		ticks = true
+		fill = Color(0.72, 0.22, 0.16)
 	elif role == "boss":
-		tier = 1.7
-		frame = true
-	var bar_w := radius * 2.0 * tier
+		tier = 1.8
+		bar_h = 9.0
+		framed = true
+		ticks = true
+		fill = Color(0.8, 0.16, 0.2)
+	var bar_w := maxf(radius * 2.0 * tier, 34.0)
 	if _enemy.state != EnemyController.State.DEAD \
 			and health.current_hp < health.max_hp:
 		var bar_pos := Vector2(-bar_w * 0.5, _bar_top)
-		if frame:
+		var frac := clampf(
+			health.current_hp / maxf(health.max_hp, 1.0), 0.0, 1.0
+		)
+		if framed:
 			draw_rect(Rect2(bar_pos - Vector2(2, 2),
-				Vector2(bar_w + 4.0, 9.0)), Color(0.72, 0.55, 0.3, 0.9), false, 1.5)
+				Vector2(bar_w + 4.0, bar_h + 4.0)),
+				Color(0.72, 0.55, 0.3, 0.95), false, 1.5)
+			if role == "brute":
+				var chevron := PackedVector2Array([
+					Vector2(0, _bar_top - 1.0),
+					Vector2(-5, _bar_top - 7.0),
+					Vector2(5, _bar_top - 7.0),
+				])
+				draw_colored_polygon(chevron, Color(0.72, 0.55, 0.3, 0.95))
 			if _font != null:
 				var label_text := str(_enemy.def.get("name", role.to_upper()))
 				if label_text != "":
-					draw_string(_font, bar_pos + Vector2(0, -5), label_text,
-						HORIZONTAL_ALIGNMENT_LEFT, -1, 10,
+					draw_string(_font, bar_pos + Vector2(0, -4),
+						label_text, HORIZONTAL_ALIGNMENT_CENTER, bar_w, 10,
 						Color(0.9, 0.8, 0.6))
-		_draw_bar(
-			bar_pos, bar_w, 5.0,
-			health.current_hp / maxf(health.max_hp, 1.0), Color(0.35, 0.8, 0.4)
-		)
+		_draw_bar(bar_pos, bar_w, bar_h, frac, _ghost_frac, fill, ticks)
 	var threshold := float(_enemy.def.get("stagger_threshold", 0.0))
 	if threshold > 0.0 \
 			and (_enemy.stagger_meter > 0.0
@@ -253,14 +339,23 @@ func _draw_bars() -> void:
 		var frac := 1.0 if _enemy.state == EnemyController.State.STAGGER \
 			else _enemy.stagger_meter / threshold
 		_draw_bar(
-			Vector2(-bar_w * 0.5, _bar_top + 8.0), bar_w, 4.0, frac,
-			Color(0.95, 0.8, 0.3)
+			Vector2(-bar_w * 0.5, _bar_top + 9.0), bar_w, 4.0, frac, frac,
+			Color(0.95, 0.8, 0.3), false
 		)
 
 
 func _draw_bar(pos: Vector2, width: float, height: float, frac: float,
-		color: Color) -> void:
-	draw_rect(Rect2(pos, Vector2(width, height)), Color(0.08, 0.08, 0.08, 0.8))
+		ghost_frac: float, color: Color, ticks: bool) -> void:
+	draw_rect(Rect2(pos, Vector2(width, height)), Color(0.05, 0.05, 0.06, 0.85))
+	var ghost_w := width * clampf(maxf(ghost_frac, frac), 0.0, 1.0)
+	if ghost_w > width * clampf(frac, 0.0, 1.0) + 0.5:
+		draw_rect(Rect2(pos, Vector2(ghost_w, height)),
+			Color(0.88, 0.55, 0.38, 0.7))
 	draw_rect(
 		Rect2(pos, Vector2(width * clampf(frac, 0.0, 1.0), height)), color
 	)
+	if ticks:
+		for i in range(1, 4):
+			var tx := pos.x + width * float(i) / 4.0
+			draw_line(Vector2(tx, pos.y), Vector2(tx, pos.y + height),
+				Color(0.06, 0.05, 0.05, 0.85), 1.0)
