@@ -3,7 +3,7 @@ extends SceneTree
 ## ninguna generacion por dano recibido (ese camino no existe aqui).
 ## Ejecutar: godot --headless --path . -s tests/test_guard_resource.gd
 
-const GuardScript: GDScript = preload(
+const GuardScript = preload(
 	"res://scripts/gameplay/combat/guard_resource.gd"
 )
 

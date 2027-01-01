@@ -3,7 +3,7 @@ extends SceneTree
 ## Bordes exactos: dentro, fuera, sobre el borde, detras y extremos.
 ## Ejecutar: godot --headless --path . -s tests/test_combat_geometry.gd
 
-const GeometryScript: GDScript = preload(
+const GeometryScript = preload(
 	"res://scripts/gameplay/combat/combat_geometry.gd"
 )
 

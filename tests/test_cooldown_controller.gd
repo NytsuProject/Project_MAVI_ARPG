@@ -2,7 +2,7 @@ extends SceneTree
 ## Tests VS-01 del CooldownController (sin escena ni timers de nodo).
 ## Ejecutar: godot --headless --path . -s tests/test_cooldown_controller.gd
 
-const CooldownScript: GDScript = preload(
+const CooldownScript = preload(
 	"res://scripts/gameplay/combat/cooldown_controller.gd"
 )
 

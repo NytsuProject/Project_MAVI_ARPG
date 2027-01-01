@@ -5,13 +5,13 @@ extends SceneTree
 ## critico determinista y conversion sin doble escalado.
 ## Ejecutar: godot --headless --path . -s tests/test_damage_context.gd
 
-const StatsScript: GDScript = preload(
+const StatsScript = preload(
 	"res://scripts/gameplay/combat/combat_stats.gd"
 )
-const ContextScript: GDScript = preload(
+const ContextScript = preload(
 	"res://scripts/gameplay/combat/damage_context.gd"
 )
-const ResolverScript: GDScript = preload(
+const ResolverScript = preload(
 	"res://scripts/gameplay/combat/damage_resolver.gd"
 )
 

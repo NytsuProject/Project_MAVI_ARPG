@@ -6,22 +6,22 @@ extends SceneTree
 ## golpeados (nunca dos veces el mismo objetivo en un cast).
 ## Ejecutar: godot --headless --path . -s tests/test_skill_combat.gd
 
-const StatsScript: GDScript = preload(
+const StatsScript = preload(
 	"res://scripts/gameplay/combat/combat_stats.gd"
 )
-const HealthScript: GDScript = preload(
+const HealthScript = preload(
 	"res://scripts/gameplay/combat/health_component.gd"
 )
-const GuardScript: GDScript = preload(
+const GuardScript = preload(
 	"res://scripts/gameplay/combat/guard_resource.gd"
 )
-const ControllerScript: GDScript = preload(
+const ControllerScript = preload(
 	"res://scripts/gameplay/combat/skill_controller.gd"
 )
-const RuntimeScript: GDScript = preload(
+const RuntimeScript = preload(
 	"res://scripts/gameplay/combat/skill_runtime.gd"
 )
-const ExecutorScript: GDScript = preload(
+const ExecutorScript = preload(
 	"res://scripts/gameplay/combat/melee_pattern_executor.gd"
 )
 

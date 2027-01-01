@@ -3,7 +3,7 @@ extends SceneTree
 ## Ejecutar: godot --headless --path . -s tests/test_health_component.gd
 ## Sale con codigo 1 si algun caso falla.
 
-const HealthScript: GDScript = preload(
+const HealthScript = preload(
 	"res://scripts/gameplay/combat/health_component.gd"
 )
 
