@@ -24,5 +24,6 @@
 | `docs/15_MUERTE_REAPARICION.md` | Reglas de muerte/reaparición campaña y expediciones (CR-12) |
 | `docs/16_ECO_Y_WARD.md` | Propuesta Eco (CR-06) y análisis Ward (CR-05) |
 | `docs/18_ETAPA_PREPARATORIA.md` | Estado/evidencia PRE-01...PRE-04 y checklist de cierre |
+| `docs/20_PUBLICACION_WEB.md` | Publicación automática en GitHub Pages (pipeline, reglas y operación) |
 | `docs/19_VERTICAL_SLICE.md` | Especificación de la Vertical Slice (VS-00): alcance, contratos runtime, enemigos, especialización, guardado y plan VS-01..VS-04 |
 | `tools/validate_data.py` | Validador de esquemas v2 y ejemplos |

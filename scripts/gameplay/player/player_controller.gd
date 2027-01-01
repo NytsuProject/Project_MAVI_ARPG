@@ -11,6 +11,7 @@ extends CharacterBody2D
 
 signal player_died
 signal attack_performed(results: Array)
+signal dodge_performed
 
 const DODGE_COOLDOWN_ID := "dodge"
 const DODGE_DISTANCE := 120.0
@@ -140,6 +141,7 @@ func try_dodge(input_dir: Vector2) -> bool:
 	_dodge_dash.begin(self, dir, DODGE_DISTANCE, DODGE_DURATION)
 	health.set_invulnerable(DODGE_IFRAMES)
 	skill_controller.cooldowns.start(DODGE_COOLDOWN_ID, DODGE_COOLDOWN_SEC)
+	dodge_performed.emit()
 	return true
 
 

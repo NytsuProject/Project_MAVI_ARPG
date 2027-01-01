@@ -153,6 +153,57 @@ def run_browser(pw, kind: str) -> None:
                         f"[{kind}] VS-01 sin Guardia en navegador "
                         "(apuntado/basico/datos no verificados)"
                     )
+                # Esquiva real en navegador: Shift debe ejecutar el dash
+                # (la zona publica window.__nacarDodges por la senal
+                # dodge_performed del PlayerController).
+                dodges = 0
+                try:
+                    page.keyboard.press("Shift")
+                    for _i in range(5):
+                        page.wait_for_timeout(200)
+                        dv = page.evaluate("window.__nacarDodges")
+                        if isinstance(dv, (int, float)) and dv >= 1:
+                            dodges = int(dv)
+                            break
+                except Exception as exc:  # noqa: BLE001 - se reporta abajo
+                    log(f"[{kind}] esquiva VS-01: error en la sonda: {exc}")
+                log(f"[{kind}] esquiva VS-01: __nacarDodges={dodges}")
+                if dodges < 1:
+                    raise AssertionError(
+                        f"[{kind}] VS-01 sin esquiva en navegador (Shift)"
+                    )
+                # Estocada (Q) real en navegador: debe sumar Guardia como
+                # fuente distinta del basico (ICD por fuente/objetivo).
+                guard_before_estocada = guard_value
+                estocada_guard = guard_value
+                try:
+                    for _i in range(3):
+                        page.mouse.move(aim_x, aim_y)
+                        page.keyboard.press("q")
+                        page.wait_for_timeout(550)
+                        gv = page.evaluate("window.__nacarGuard")
+                        if isinstance(gv, (int, float)):
+                            estocada_guard = float(gv)
+                        if estocada_guard > guard_before_estocada:
+                            break
+                except Exception as exc:  # noqa: BLE001 - se reporta abajo
+                    log(f"[{kind}] estocada VS-01: error en la sonda: {exc}")
+                log(
+                    f"[{kind}] estocada VS-01: Guardia "
+                    f"{guard_before_estocada} -> {estocada_guard}"
+                )
+                if estocada_guard <= guard_before_estocada:
+                    raise AssertionError(
+                        f"[{kind}] VS-01 Estocada (Q) sin Guardia en navegador"
+                    )
+                # HP publicado por la zona: si hubo dano, debe ser > 0
+                # (undefined = nunca recibio dano = vida llena).
+                hp_value = page.evaluate("window.__nacarPlayerHp")
+                log(f"[{kind}] VS-01: __nacarPlayerHp={hp_value}")
+                if isinstance(hp_value, (int, float)) and hp_value <= 0:
+                    raise AssertionError(
+                        f"[{kind}] VS-01: HP<=0 publicado sin reaparicion"
+                    )
             page.screenshot(path=str(WORKDIR / f"shot-{kind}-{attempt}.png"))
             log(f"[{kind}] sesion {attempt}: PRE02_COUNT={count} jugadorX {x0:.1f} -> {x1:.1f}")
             if x1 - x0 < 40.0:
