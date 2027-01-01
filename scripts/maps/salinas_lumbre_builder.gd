@@ -314,7 +314,7 @@ func _build_architecture() -> void:
 	for c in range(8, 12):
 		_add_wall_ne(c, 9, WALL_SIDE_NE)
 	for c in range(17, 20):
-		_add_wall_ne(c, 9)
+		_add_wall_ne(c, 9, WALL_SIDE_NE)
 	for r in range(10, 14):
 		_add_wall_nw(7, r)
 	_add_pillar(20, 3, "Sanctum_East")
