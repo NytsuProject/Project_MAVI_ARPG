@@ -11,6 +11,9 @@ var icon_kind: String = "basic"
 var key_text: String = ""
 var display_name: String = ""
 var cost_text: String = ""
+## Habilidad futura sin implementar (VS-02): slot atenuado con
+## candado; jamas se presenta como usable (docs/23 UI-05).
+var locked_state: bool = false
 
 var _remaining: float = 0.0
 var _total: float = 0.0
@@ -46,8 +49,17 @@ func set_state(remaining: float, total: float, enabled: bool) -> void:
 	queue_redraw()
 
 
+func set_locked(locked: bool) -> void:
+	locked_state = locked
+	queue_redraw()
+
+
+func is_locked() -> bool:
+	return locked_state
+
+
 func _ready_state() -> bool:
-	return _enabled_state and _remaining <= 0.0
+	return _enabled_state and not locked_state and _remaining <= 0.0
 
 
 func _draw() -> void:
@@ -56,7 +68,7 @@ func _draw() -> void:
 	# Fondo y borde por estado.
 	_bg_style.border_color = _border_color()
 	draw_style_box(_bg_style, Rect2(Vector2.ZERO, size))
-	var dim := 1.0 if _enabled_state else 0.45
+	var dim := 1.0 if (_enabled_state and not locked_state) else 0.45
 	var icon_color := Color(0.85, 0.82, 0.72, dim)
 	if _ready_state():
 		icon_color = Color(0.6, 0.95, 0.88)
@@ -74,6 +86,9 @@ func _draw() -> void:
 		var cd_text := "%.1f" % _remaining
 		draw_string(_font, icon_rect.get_center() + Vector2(-14, 6), cd_text,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(0.95, 0.93, 0.85))
+	# Candado procedural sobre el icono si esta bloqueado (VS-02).
+	if locked_state:
+		_draw_lock(icon_rect.get_center())
 	# Nombre centrado bajo el icono.
 	draw_string(_font, Vector2(4, 56), display_name,
 		HORIZONTAL_ALIGNMENT_CENTER, size.x - 8, 12, Color(0.88, 0.85, 0.76, dim))
@@ -86,7 +101,19 @@ func _draw() -> void:
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.6, 0.9, 0.85, dim))
 
 
+## Candado simple (cuerpo + grillete + ojo) en bronce apagado.
+func _draw_lock(c: Vector2) -> void:
+	var body := Rect2(c + Vector2(-11, -1), Vector2(22, 17))
+	draw_arc(c + Vector2(0, -1), 8.0, PI, TAU, 20,
+		Color(0.85, 0.72, 0.45, 0.95), 3.0)
+	draw_rect(body, Color(0.45, 0.36, 0.22, 0.95))
+	draw_rect(body, Color(0.85, 0.72, 0.45, 0.95), false, 1.5)
+	draw_circle(c + Vector2(0, 6), 3.0, Color(0.1, 0.09, 0.07, 0.95))
+
+
 func _border_color() -> Color:
+	if locked_state:
+		return Color(0.42, 0.34, 0.24)
 	if not _enabled_state:
 		return Color(0.5, 0.3, 0.28)
 	if _ready_state():

@@ -37,7 +37,12 @@ const TEX_GUARD_WAVE: Texture2D = preload(
 
 const CANVAS_SIZE := Vector2(448, 358)
 const FEET_Y := 337.0
-const SPRITE_SCALE := 0.164
+## +13 % sobre 0.164 (docs/23 VIS-01): el Custodio debe leerse primero
+## en combate. Solo cambia la representacion; radios/colisiones intactos.
+const SPRITE_SCALE := 0.185
+const CONTRAST_SHADER: Shader = preload(
+	"res://scripts/visuals/characters/actor_contrast.gdshader"
+)
 
 var _player: PlayerController = null
 var _sprite: AnimatedSprite2D = null
@@ -54,6 +59,21 @@ func _ready() -> void:
 	_sprite.centered = false
 	_sprite.offset = Vector2(-CANVAS_SIZE.x * 0.5, -FEET_Y)
 	_sprite.scale = Vector2(SPRITE_SCALE, SPRITE_SCALE)
+	# Contraste de actor: contorno fino + rim calido de nácar/bronce.
+	var contrast := ShaderMaterial.new()
+	contrast.shader = CONTRAST_SHADER
+	contrast.set_shader_parameter("outline_px", 7.0)
+	contrast.set_shader_parameter("contrast", 1.16)
+	contrast.set_shader_parameter("saturation", 1.14)
+	contrast.set_shader_parameter("brightness", 1.06)
+	contrast.set_shader_parameter("rim_strength", 0.35)
+	contrast.set_shader_parameter(
+		"rim_color", Color(1.0, 0.9, 0.72, 1.0)
+	)
+	contrast.set_shader_parameter(
+		"outline_color", Color(0.02, 0.035, 0.045, 1.0)
+	)
+	_sprite.material = contrast
 	add_child(_sprite)
 	var frames := SpriteFrames.new()
 	_add_anim(frames, "idle", TEX_IDLE, true, 6.0)
@@ -136,14 +156,15 @@ func _spawn_guard_wave() -> void:
 		return
 	var wave := Sprite2D.new()
 	wave.texture = TEX_GUARD_WAVE
-	wave.modulate = Color(0.8, 1.0, 0.98, 0.85)
-	wave.scale = Vector2(0.14, 0.14)
+	wave.modulate = Color(0.8, 1.0, 0.98, 0.6)
+	# Escala del mundo (docs/23 VFX-01): ~46->87 px, no 140 px.
+	wave.scale = Vector2(0.09, 0.09)
 	host.add_child(wave)
 	wave.global_position = _player.global_position + Vector2(0, -8)
 	var tween := wave.create_tween()
 	tween.set_parallel(true)
-	tween.tween_property(wave, "scale", Vector2(0.27, 0.27), 0.35)
-	tween.tween_property(wave, "modulate:a", 0.0, 0.35)
+	tween.tween_property(wave, "scale", Vector2(0.17, 0.17), 0.4)
+	tween.tween_property(wave, "modulate:a", 0.0, 0.4)
 	tween.chain().tween_callback(wave.queue_free)
 
 
@@ -172,8 +193,16 @@ func _spawn_afterimage(delta: float) -> void:
 
 
 func _draw() -> void:
-	# Sombra de contacto (circular: este nodo rota con el apuntado).
-	draw_circle(Vector2(1, 5), 13.0, Color(0.04, 0.04, 0.04, 0.3))
+	# Sombra de contacto eliptica en espacio de mundo: este nodo rota
+	# con el apuntado, asi que los puntos se contra-rotan para que la
+	# elipse no gire con la direccion (docs/23 VIS-01).
+	var center := Vector2(1, 5)
+	var shadow := PackedVector2Array()
+	for i in range(20):
+		var a := TAU * float(i) / 20.0
+		var p := Vector2(cos(a) * 23.0, sin(a) * 8.0).rotated(-rotation)
+		shadow.append(center + p)
+	draw_colored_polygon(shadow, Color(0.03, 0.04, 0.04, 0.34))
 	if _player == null or _player.health == null:
 		return
 	if not _player.health.is_alive():

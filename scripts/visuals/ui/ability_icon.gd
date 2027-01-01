@@ -5,8 +5,9 @@ extends RefCounted
 ## encajadas por aspecto. El color recibido actúa de modulador:
 ## turquesa al estar listo, marfil en cooldown, apagado si deshabilitado
 ## (lo decide AbilitySlot). Sin texto en las imagenes; las teclas y
-## cifras siguen siendo nativas de Godot. Kinds futuros (VS-02):
-## "barrido" y "muro" se generarán con su entrega.
+## cifras siguen siendo nativas de Godot. Los kinds futuros VS-02
+## "barrido" y "muro" existen como iconos generados (docs/23) pero
+## sus slots salen BLOQUEADOS: VS-02 no esta implementado.
 
 const TEX_BASIC: Texture2D = preload("res://assets/art/ui/icon_basic.png")
 const TEX_ESTOCADA: Texture2D = preload(

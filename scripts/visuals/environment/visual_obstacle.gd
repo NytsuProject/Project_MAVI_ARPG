@@ -27,14 +27,21 @@ extends StaticBody2D
 ## procedural. `tile_visual` repite la textura a lo largo del muro;
 ## si no, se dibuja una pieza con su base sobre el borde cercano.
 @export var visual_texture_path: String = ""
+## Segunda textura para alternar en el tileo (variante A/B: rompe la
+## repeticion visible del muro recto, docs/23 ronda 2).
+@export var visual_texture_alt_path: String = ""
 @export var visual_height: float = 150.0
 @export var visual_width: float = 170.0
 @export var tile_visual: bool = false
 ## En muros verticales, rotar +90° en vez de -90° (la cara del arte mira
 ## hacia el exterior correcto: muro derecho sobresale al este).
 @export var flip_visual_rotation: bool = false
+## Voltea la textura en horizontal (esquinas/terminales este con la
+## misma pieza base, sin archivos espejo: docs/23 ENV-01).
+@export var flip_visual_h: bool = false
 
 var _visual_texture: Texture2D = null
+var _visual_texture_alt: Texture2D = null
 
 var _salt_top: Array = []  # PackedVector2Array en (u,v), banda superior
 var _salt_front: Array = []  # idem, cara frontal
@@ -53,6 +60,9 @@ func _ready() -> void:
 	add_child(shape_node)
 	if visual_texture_path != "" and ResourceLoader.exists(visual_texture_path):
 		_visual_texture = load(visual_texture_path) as Texture2D
+	if visual_texture_alt_path != "" \
+			and ResourceLoader.exists(visual_texture_alt_path):
+		_visual_texture_alt = load(visual_texture_alt_path) as Texture2D
 	if _visual_texture == null:
 		_build_details()
 	queue_redraw()
@@ -233,8 +243,7 @@ func _draw_texture_visual() -> void:
 	var width := _short()
 	var hl := length * 0.5
 	var hw := width * 0.5
-	# Sombra de contacto suave (rectangulo con esquinas redondeadas no;
-	# poligono desplazado, como en la version procedural).
+	# Sombra proyectada suave (como en la version procedural).
 	draw_colored_polygon(
 		_poly([
 			Vector2(-hl + 4.0, -hw + 3.0), Vector2(hl + 4.0, -hw + 3.0),
@@ -242,20 +251,48 @@ func _draw_texture_visual() -> void:
 		]),
 		Color(0.05, 0.05, 0.05, 0.3)
 	)
+	# Zocalo de apoyo (docs/23 ENV-01): banda OSCURA pegada a la base
+	# de la huella para que el muro se asiente sobre el suelo y no
+	# parezca pegado/fotografiado. Solo dibujo; la huella no cambia.
+	draw_colored_polygon(
+		_poly([
+			Vector2(-hl - 2.0, hw - 4.0), Vector2(hl + 2.0, hw - 4.0),
+			Vector2(hl + 6.0, hw + 9.0), Vector2(-hl - 6.0, hw + 9.0),
+		]),
+		Color(0.03, 0.05, 0.05, 0.32)
+	)
 	var rot := 0.0
 	if not _is_horizontal():
 		rot = PI * 0.5 if flip_visual_rotation else -PI * 0.5
-	draw_set_transform(footprint.get_center(), rot, Vector2.ONE)
+	var draw_scale := Vector2(-1, 1) if flip_visual_h else Vector2.ONE
+	draw_set_transform(footprint.get_center(), rot, draw_scale)
 	if tile_visual:
-		var count := maxi(int(ceil(length / maxf(visual_height, 1.0))), 1)
-		var seg_w := length / float(count)
-		for i in range(count):
-			var u0 := -hl + seg_w * float(i)
-			draw_texture_rect(
-				_visual_texture,
-				Rect2(u0, hw - visual_height, seg_w + 2.0, visual_height),
-				false
+		# Modulos al aspecto NATURAL de la textura (ancho = altura x
+		# aspecto): nunca se deforma la pieza; el ultimo modulo se
+		# recorta por region si no cabe entero (docs/23 ENV-01). Si hay
+		# textura alterna, A/B se suceden para romper la repeticion.
+		var u := -hl
+		var tile_index := 0
+		while u < hl - 0.5:
+			var tex := _visual_texture
+			if tile_index % 2 == 1 and _visual_texture_alt != null:
+				tex = _visual_texture_alt
+			var tex_size := tex.get_size()
+			var aspect := tex_size.x / maxf(tex_size.y, 1.0)
+			var tile_w := visual_height * aspect
+			if tile_w < 4.0:
+				tile_w = maxf(visual_height, 4.0)
+			var remain := hl - u
+			var dest_w := minf(tile_w, remain)
+			var src_w := tex_size.x * clampf(dest_w / tile_w, 0.0, 1.0)
+			draw_texture_rect_region(
+				tex,
+				Rect2(u, hw - visual_height, dest_w + 1.5, visual_height),
+				Rect2(0, 0, src_w, tex_size.y),
+				Color.WHITE
 			)
+			u += tile_w
+			tile_index += 1
 	else:
 		draw_texture_rect(
 			_visual_texture,
