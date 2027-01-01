@@ -33,8 +33,7 @@ void fragment() {
 			mod_a = 1.0;
 		}
 		COLOR = vec4(outline_color.rgb, edge * mod_a);
-		return;
-	}
+	} else {
 	vec3 c = tex.rgb;
 	float lum = dot(c, vec3(0.299, 0.587, 0.114));
 	c = mix(vec3(lum), c, saturation);
@@ -44,4 +43,5 @@ void fragment() {
 	c += rim_color.rgb * rim * rim_strength;
 	vec3 factor = c / max(tex.rgb, vec3(0.02));
 	COLOR.rgb *= clamp(factor, vec3(0.0), vec3(3.5));
+	}
 }
