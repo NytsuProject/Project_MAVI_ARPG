@@ -23,7 +23,7 @@ func _physics_process(_delta: float) -> void:
 	# el movimiento real con teclado. En escritorio no hace nada.
 	if not OS.has_feature("web"):
 		return
-	var player := get_node_or_null("Player") as Node2D
+	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if player == null:
 		return
 	if player.position.distance_to(_last_probe_pos) < 2.0:
