@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/zones/iso_demo_zone.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/maps/iso_room_builder.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player/player.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/gameplay/combat/combat_hud.gd" id="4"]
+
+[node name="IsoDemoRoom" type="Node2D"]
+script = ExtResource("1")
+
+[node name="IsoRoom" type="Node2D" parent="."]
+script = ExtResource("2")
+
+[node name="Actors" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="Actors" instance=ExtResource("3")]
+position = Vector2(-192, 20)
+
+[node name="ProbeLayer" type="CanvasLayer" parent="."]
+
+[node name="ProbeLabel" type="Label" parent="ProbeLayer"]
+visible = false
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 900.0
+offset_bottom = 60.0
+text = "PRE-02 persistencia: comprobando..."
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4")

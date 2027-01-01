@@ -97,3 +97,20 @@ Town es plano/colorido «de ciudad».
   CI (285 PNG). MAP-01 recomienda excluirla del export
   (`exclude_filter`) y/o `.gdignore` cuando el kit ya esté copiado
   a `assets/iso/`; la carpeta original no se toca en MAP-00.
+
+
+## Kit procesado MAP-01 (`assets/iso/`)
+
+Salidas reproducibles de `tools/iso_kit_prep.py` (fuente intacta
+en `Recursos Graficos - Assets/`). Procedencia, anclas, huella y
+metodo de transparencia por modulo: `assets/iso/iso_catalog.json`.
+Regenerar: `python3 tools/iso_kit_prep.py` y despues
+`python3 tools/iso_tilesets.py`. Licencia: CC0 1.0 (SBS).
+
+| Ruta | Que es |
+|---|---|
+| `assets/iso/sheets/*.png` (13) | Hojas Small con transparencia real y grado de paleta: 4 suelos, 4 muros/esquinas gruesos, 2 planos, 2 pilares (`corner_*`), 1 terreno |
+| `assets/iso/sheets/wall_thick_side_ne.png`, `wall_thick_side_nw.png` | Derivadas MAP-01: caras rectas de la esquina concava (el pack solo trae esquinas) |
+| `assets/iso/props/*.png` (4) | Cajas recortadas con ancla propia |
+| `assets/iso/iso_catalog.json` | Catalogo estructurado (19 modulos): escala, origen, orientacion, conexiones, altura, huella, fuente, bg_key, TSX |
+| `assets/iso/tilesets/*.tres` (6) | TileSets isometricos 128x64 con fisica desde la huella; anclaje de muros pendiente de QA en motor (docs/24 §8.2) |

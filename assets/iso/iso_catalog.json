@@ -1,0 +1,1210 @@
+{
+ "grid": {
+  "cell_px": [
+   128,
+   64
+  ],
+  "projection": "isometric_2_1"
+ },
+ "license": "CC0 1.0 (Screaming Brain Studios)",
+ "modules": [
+  {
+   "id": "floor_stone_01",
+   "sheet": "assets/iso/sheets/floor_stone_01.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Floor Tiles - Small 128x64/Small 128x64/Interior/Stone/Floor_Stone_01-128x64.png",
+   "region_px": [
+    128,
+    64
+   ],
+   "columns": 3,
+   "rows": 6,
+   "tiles": 18,
+   "bg_key": "magenta",
+   "grade": [
+    0.86,
+    0.92
+   ],
+   "transparent_pct": 49.6,
+   "tsx": {
+    "tsx": "Floor_Stone_01-128x64.tsx",
+    "tilewidth": 128,
+    "tileheight": 64,
+    "columns": 3,
+    "trans": "ff00ff"
+   },
+   "kind": "floor",
+   "height_class": "floor",
+   "orientation": "any",
+   "connections": [],
+   "footprint": "cell"
+  },
+  {
+   "id": "floor_stone_02",
+   "sheet": "assets/iso/sheets/floor_stone_02.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Floor Tiles - Small 128x64/Small 128x64/Interior/Stone/Floor_Stone_02-128x64.png",
+   "region_px": [
+    128,
+    64
+   ],
+   "columns": 3,
+   "rows": 6,
+   "tiles": 18,
+   "bg_key": "magenta",
+   "grade": [
+    0.86,
+    0.92
+   ],
+   "transparent_pct": 49.6,
+   "tsx": {
+    "tsx": "Floor_Stone_02-128x64.tsx",
+    "tilewidth": 128,
+    "tileheight": 64,
+    "columns": 3,
+    "trans": "ff00ff"
+   },
+   "kind": "floor",
+   "height_class": "floor",
+   "orientation": "any",
+   "connections": [],
+   "footprint": "cell"
+  },
+  {
+   "id": "floor_pattern_01",
+   "sheet": "assets/iso/sheets/floor_pattern_01.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Floor Tiles - Small 128x64/Small 128x64/Interior/Pattern/Floor_Pattern_01-128x64.png",
+   "region_px": [
+    128,
+    64
+   ],
+   "columns": 3,
+   "rows": 6,
+   "tiles": 18,
+   "bg_key": "magenta",
+   "grade": [
+    0.86,
+    0.92
+   ],
+   "transparent_pct": 49.6,
+   "tsx": {
+    "tsx": "Floor_Pattern_01-128x64.tsx",
+    "tilewidth": 128,
+    "tileheight": 64,
+    "columns": 3,
+    "trans": "ff00ff"
+   },
+   "kind": "floor",
+   "height_class": "floor",
+   "orientation": "any",
+   "connections": [],
+   "footprint": "cell"
+  },
+  {
+   "id": "floor_stones_01",
+   "sheet": "assets/iso/sheets/floor_stones_01.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Floor Tiles - Small 128x64/Small 128x64/Exterior/Stones/Floor_Stones_01-128x64.png",
+   "region_px": [
+    128,
+    64
+   ],
+   "columns": 3,
+   "rows": 6,
+   "tiles": 18,
+   "bg_key": "magenta",
+   "grade": [
+    0.88,
+    0.94
+   ],
+   "transparent_pct": 49.6,
+   "tsx": {
+    "tsx": "Floor_Stones_01-128x64.tsx",
+    "tilewidth": 128,
+    "tileheight": 64,
+    "columns": 3,
+    "trans": "ff00ff"
+   },
+   "kind": "floor",
+   "height_class": "floor",
+   "orientation": "any",
+   "connections": [],
+   "footprint": "cell"
+  },
+  {
+   "id": "wall_thick_stone_se",
+   "sheet": "assets/iso/sheets/wall_thick_stone_se.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Wall Pack - Small/Small Wall Tiles/Thick 72x100/Thick_Stone_01-SE-72x100.png",
+   "region_px": [
+    144,
+    100
+   ],
+   "columns": 3,
+   "rows": 4,
+   "tiles": 12,
+   "bg_key": "magenta",
+   "grade": [
+    0.86,
+    0.92
+   ],
+   "transparent_pct": 34.9,
+   "tsx": {},
+   "kind": "wall_corner",
+   "height_class": "wall_high",
+   "orientation": "concave_back",
+   "variant_sheet": "SE",
+   "connections": [
+    "NW",
+    "NE"
+   ],
+   "footprint": [
+    0.5,
+    0.0,
+    1.0,
+    0.5,
+    0.75,
+    0.5,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.0,
+    0.5
+   ],
+   "anchors_px": [
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ],
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ],
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ],
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "wall_thick_stone_sw",
+   "sheet": "assets/iso/sheets/wall_thick_stone_sw.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Wall Pack - Small/Small Wall Tiles/Thick 72x100/Thick_Stone_01-SW-72x100.png",
+   "region_px": [
+    144,
+    100
+   ],
+   "columns": 3,
+   "rows": 4,
+   "tiles": 12,
+   "bg_key": "magenta",
+   "grade": [
+    0.86,
+    0.92
+   ],
+   "transparent_pct": 34.9,
+   "tsx": {},
+   "kind": "wall_corner",
+   "height_class": "wall_high",
+   "orientation": "concave_back",
+   "variant_sheet": "SW",
+   "connections": [
+    "NW",
+    "NE"
+   ],
+   "footprint": [
+    0.5,
+    0.0,
+    1.0,
+    0.5,
+    0.75,
+    0.5,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.0,
+    0.5
+   ],
+   "anchors_px": [
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ],
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ],
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ],
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "wall_thick_winb_se",
+   "sheet": "assets/iso/sheets/wall_thick_winb_se.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Wall Pack - Small/Small Wall Tiles/Thick 72x100/Thick_Stone_01_WindowB-SE-72x100.png",
+   "region_px": [
+    144,
+    100
+   ],
+   "columns": 3,
+   "rows": 4,
+   "tiles": 12,
+   "bg_key": "magenta",
+   "grade": [
+    0.86,
+    0.92
+   ],
+   "transparent_pct": 34.9,
+   "tsx": {},
+   "kind": "wall_corner",
+   "height_class": "wall_high",
+   "orientation": "concave_back",
+   "variant_sheet": "SE",
+   "connections": [
+    "NW",
+    "NE"
+   ],
+   "footprint": [
+    0.5,
+    0.0,
+    1.0,
+    0.5,
+    0.75,
+    0.5,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.0,
+    0.5
+   ],
+   "anchors_px": [
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ],
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ],
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ],
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "wall_thick_winb_sw",
+   "sheet": "assets/iso/sheets/wall_thick_winb_sw.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Wall Pack - Small/Small Wall Tiles/Thick 72x100/Thick_Stone_01_WindowB-SW-72x100.png",
+   "region_px": [
+    144,
+    100
+   ],
+   "columns": 3,
+   "rows": 4,
+   "tiles": 12,
+   "bg_key": "magenta",
+   "grade": [
+    0.86,
+    0.92
+   ],
+   "transparent_pct": 34.9,
+   "tsx": {},
+   "kind": "wall_corner",
+   "height_class": "wall_high",
+   "orientation": "concave_back",
+   "variant_sheet": "SW",
+   "connections": [
+    "NW",
+    "NE"
+   ],
+   "footprint": [
+    0.5,
+    0.0,
+    1.0,
+    0.5,
+    0.75,
+    0.5,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.0,
+    0.5
+   ],
+   "anchors_px": [
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ],
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ],
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ],
+    [
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      70,
+      66
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "corner_stone_se",
+   "sheet": "assets/iso/sheets/corner_stone_se.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Wall Pack - Small/Small Wall Tiles/Thick 72x100/Corner_Stone_01-SE-80x100.png",
+   "region_px": [
+    80,
+    100
+   ],
+   "columns": 6,
+   "rows": 2,
+   "tiles": 12,
+   "bg_key": "magenta",
+   "grade": [
+    0.86,
+    0.92
+   ],
+   "transparent_pct": 86.3,
+   "tsx": {},
+   "kind": "pillar",
+   "height_class": "wall_high",
+   "orientation": "any",
+   "connections": [],
+   "footprint": [
+    0.5,
+    0.32,
+    0.62,
+    0.5,
+    0.5,
+    0.68,
+    0.38,
+    0.5
+   ],
+   "anchors_px": [
+    [
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ]
+    ],
+    [
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "corner_stone_sw",
+   "sheet": "assets/iso/sheets/corner_stone_sw.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Wall Pack - Small/Small Wall Tiles/Thick 72x100/Corner_Stone_01-SW-80x100.png",
+   "region_px": [
+    80,
+    100
+   ],
+   "columns": 6,
+   "rows": 2,
+   "tiles": 12,
+   "bg_key": "magenta",
+   "grade": [
+    0.86,
+    0.92
+   ],
+   "transparent_pct": 86.3,
+   "tsx": {},
+   "kind": "pillar",
+   "height_class": "wall_high",
+   "orientation": "any",
+   "connections": [],
+   "footprint": [
+    0.5,
+    0.32,
+    0.62,
+    0.5,
+    0.5,
+    0.68,
+    0.38,
+    0.5
+   ],
+   "anchors_px": [
+    [
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ]
+    ],
+    [
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ],
+     [
+      39,
+      83
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "wall_flat_stone_se",
+   "sheet": "assets/iso/sheets/wall_flat_stone_se.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Wall Pack - Small/Small Wall Tiles/Flat 64x96/Flat_Stone_01-SE-64x96.png",
+   "region_px": [
+    128,
+    96
+   ],
+   "columns": 3,
+   "rows": 4,
+   "tiles": 12,
+   "bg_key": "magenta",
+   "grade": [
+    0.88,
+    0.94
+   ],
+   "transparent_pct": 36.4,
+   "tsx": {},
+   "kind": "wall_corner",
+   "height_class": "wall_low",
+   "orientation": "concave_back",
+   "variant_sheet": "SE",
+   "connections": [
+    "NW",
+    "NE"
+   ],
+   "footprint": [
+    0.5,
+    0.0,
+    1.0,
+    0.5,
+    0.75,
+    0.5,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.0,
+    0.5
+   ],
+   "anchors_px": [
+    [
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ]
+    ],
+    [
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ]
+    ],
+    [
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ]
+    ],
+    [
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "wall_flat_stone_sw",
+   "sheet": "assets/iso/sheets/wall_flat_stone_sw.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Wall Pack - Small/Small Wall Tiles/Flat 64x96/Flat_Stone_01-SW-64x96.png",
+   "region_px": [
+    128,
+    96
+   ],
+   "columns": 3,
+   "rows": 4,
+   "tiles": 12,
+   "bg_key": "magenta",
+   "grade": [
+    0.88,
+    0.94
+   ],
+   "transparent_pct": 36.4,
+   "tsx": {},
+   "kind": "wall_corner",
+   "height_class": "wall_low",
+   "orientation": "concave_back",
+   "variant_sheet": "SW",
+   "connections": [
+    "NW",
+    "NE"
+   ],
+   "footprint": [
+    0.5,
+    0.0,
+    1.0,
+    0.5,
+    0.75,
+    0.5,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.0,
+    0.5
+   ],
+   "anchors_px": [
+    [
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ]
+    ],
+    [
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ]
+    ],
+    [
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ]
+    ],
+    [
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ],
+     [
+      62,
+      62
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "terrain_thick_1",
+   "sheet": "assets/iso/sheets/terrain_thick_1.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Overworld Pack - Small/Overworld - Small/Thick/Overworld - Terrain 1 - Thick 128x72.png",
+   "region_px": [
+    128,
+    72
+   ],
+   "columns": 3,
+   "rows": 6,
+   "tiles": 18,
+   "bg_key": "black_cells",
+   "grade": [
+    0.88,
+    0.94
+   ],
+   "transparent_pct": 44.1,
+   "tsx": {},
+   "kind": "terrain",
+   "height_class": "low_edge",
+   "orientation": "any",
+   "connections": [],
+   "footprint": "cell"
+  },
+  {
+   "id": "wall_thick_side_ne",
+   "sheet": "assets/iso/sheets/wall_thick_side_ne.png",
+   "source": "derivado de wall_thick_stone_se (cara NE, mascara poligonal; NW desde SE para igualar la esquina)",
+   "kind": "wall_straight",
+   "height_class": "wall_high",
+   "orientation": "NE",
+   "connections": [
+    "NE"
+   ],
+   "region_px": [
+    144,
+    100
+   ],
+   "columns": 3,
+   "rows": 4,
+   "tiles": 12,
+   "bg_key": "magenta",
+   "anchors_px": [
+    [
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ]
+    ],
+    [
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ]
+    ],
+    [
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ]
+    ],
+    [
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ]
+    ]
+   ],
+   "footprint": [
+    0.5,
+    0.0,
+    1.0,
+    0.5,
+    0.75,
+    0.5,
+    0.5,
+    0.25
+   ]
+  },
+  {
+   "id": "wall_thick_side_nw",
+   "sheet": "assets/iso/sheets/wall_thick_side_nw.png",
+   "source": "derivado de wall_thick_stone_se (cara NW, mascara poligonal; NW desde SE para igualar la esquina)",
+   "kind": "wall_straight",
+   "height_class": "wall_high",
+   "orientation": "NW",
+   "connections": [
+    "NW"
+   ],
+   "region_px": [
+    144,
+    100
+   ],
+   "columns": 3,
+   "rows": 4,
+   "tiles": 12,
+   "bg_key": "magenta",
+   "anchors_px": [
+    [
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ]
+    ],
+    [
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ]
+    ],
+    [
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ]
+    ],
+    [
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ],
+     [
+      71,
+      67
+     ]
+    ]
+   ],
+   "footprint": [
+    0.5,
+    0.0,
+    0.0,
+    0.5,
+    0.25,
+    0.5,
+    0.5,
+    0.25
+   ]
+  },
+  {
+   "id": "crate_wood_a",
+   "kind": "prop",
+   "height_class": "prop",
+   "orientation": "any",
+   "connections": [],
+   "texture": "assets/iso/props/crate_wood_a.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Object Pack/Boxes/Crates - Wood 64x64.png",
+   "cell_px": [
+    64,
+    64
+   ],
+   "anchor_px": [
+    31,
+    63
+   ],
+   "footprint": [
+    0.18,
+    0.55,
+    0.82,
+    0.55,
+    0.65,
+    0.85,
+    0.35,
+    0.85
+   ],
+   "bg_key": "black_flood"
+  },
+  {
+   "id": "crate_wood_b",
+   "kind": "prop",
+   "height_class": "prop",
+   "orientation": "any",
+   "connections": [],
+   "texture": "assets/iso/props/crate_wood_b.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Object Pack/Boxes/Crates - Wood 64x64.png",
+   "cell_px": [
+    64,
+    64
+   ],
+   "anchor_px": [
+    31,
+    63
+   ],
+   "footprint": [
+    0.18,
+    0.55,
+    0.82,
+    0.55,
+    0.65,
+    0.85,
+    0.35,
+    0.85
+   ],
+   "bg_key": "black_flood"
+  },
+  {
+   "id": "crate_wood_c",
+   "kind": "prop",
+   "height_class": "prop",
+   "orientation": "any",
+   "connections": [],
+   "texture": "assets/iso/props/crate_wood_c.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Object Pack/Boxes/Crates - Wood 64x64.png",
+   "cell_px": [
+    64,
+    64
+   ],
+   "anchor_px": [
+    31,
+    63
+   ],
+   "footprint": [
+    0.18,
+    0.55,
+    0.82,
+    0.55,
+    0.65,
+    0.85,
+    0.35,
+    0.85
+   ],
+   "bg_key": "black_flood"
+  },
+  {
+   "id": "crate_metal_a",
+   "kind": "prop",
+   "height_class": "prop",
+   "orientation": "any",
+   "connections": [],
+   "texture": "assets/iso/props/crate_metal_a.png",
+   "source": "Recursos Graficos - Assets/SBS - Isometric Object Pack/Boxes/Crates - Metal 64x64.png",
+   "cell_px": [
+    64,
+    64
+   ],
+   "anchor_px": [
+    31,
+    63
+   ],
+   "footprint": [
+    0.18,
+    0.55,
+    0.82,
+    0.55,
+    0.65,
+    0.85,
+    0.35,
+    0.85
+   ],
+   "bg_key": "black_flood"
+  }
+ ]
+}
