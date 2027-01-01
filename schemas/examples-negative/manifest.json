@@ -1,0 +1,77 @@
+[
+  {
+    "file": "ability_tag_fuera_de_registro.json",
+    "schema": "ability",
+    "expect": "is not valid under any"
+  },
+  {
+    "file": "ability_tipo_duplicado.json",
+    "schema": "ability",
+    "expect": "duplicado"
+  },
+  {
+    "file": "ability_fracciones_suman_mas_1.json",
+    "schema": "ability",
+    "expect": "suman"
+  },
+  {
+    "file": "ability_conversion_ciclo.json",
+    "schema": "ability",
+    "expect": "ciclo"
+  },
+  {
+    "file": "ability_conversion_suma_mas_1.json",
+    "schema": "ability",
+    "expect": "fracciones de conversion desde"
+  },
+  {
+    "file": "ability_nodo_duplicado.json",
+    "schema": "ability",
+    "expect": "duplicados"
+  },
+  {
+    "file": "ability_requires_inexistente.json",
+    "schema": "ability",
+    "expect": "requires_node_id"
+  },
+  {
+    "file": "build_seis_habilidades.json",
+    "schema": "build",
+    "expect": "is too long"
+  },
+  {
+    "file": "build_slot_duplicado.json",
+    "schema": "build",
+    "expect": "slot_index duplicado"
+  },
+  {
+    "file": "build_transformacion_inexistente.json",
+    "schema": "build",
+    "expect": "no existe en las transformaciones"
+  },
+  {
+    "file": "build_conducto_incompatible.json",
+    "schema": "build",
+    "expect": "incompatible"
+  },
+  {
+    "file": "item_tres_prefijos.json",
+    "schema": "item",
+    "expect": "mas de 2 prefijos"
+  },
+  {
+    "file": "item_definicion_desconocida.json",
+    "schema": "item",
+    "expect": "definicion desconocida"
+  },
+  {
+    "file": "item_roll_fuera_de_tier.json",
+    "schema": "item",
+    "expect": "fuera de T"
+  },
+  {
+    "file": "affix_tiers_desordenados.json",
+    "schema": "affix-definition",
+    "expect": "T1..T5"
+  }
+]

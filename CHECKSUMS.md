@@ -1,7 +1,8 @@
 # Inventario de archivos generado
 
-Archivos: 71 (este propio CHECKSUMS.md no se lista)
+Archivos: 89 (este propio CHECKSUMS.md no se lista)
 
+- `.github/workflows/pre05.yml` — 7021 bytes — SHA256 `21df8523c80bb944`
 - `.gitignore` — 124 bytes — SHA256 `a0de76e63b84f5ac`
 - `AGENTS.md` — 6606 bytes — SHA256 `b4eb3d8585d7b18f`
 - `AUDITORIA_FASE_10.md` — 42150 bytes — SHA256 `149f00aedaca409b`
@@ -15,7 +16,7 @@ Archivos: 71 (este propio CHECKSUMS.md no se lista)
 - `docs/05_SISTEMA_HABILIDADES.md` — 5643 bytes — SHA256 `af0f969bf12ec0f5`
 - `docs/06_CATALOGO_HABILIDADES.md` — 16605 bytes — SHA256 `282df2a4e86e4307`
 - `docs/07_OBJETOS_CRAFTEO.md` — 5840 bytes — SHA256 `df02a3e46cab9835`
-- `docs/08_COMBATE_BALANCE.md` — 6541 bytes — SHA256 `a206d5b8848c43c3`
+- `docs/08_COMBATE_BALANCE.md` — 7307 bytes — SHA256 `f6ba08d4715916bb`
 - `docs/09_ENDGAME_UX.md` — 4560 bytes — SHA256 `25291a28d1b8d5df`
 - `docs/10_ARQUITECTURA_GODOT_WEB.md` — 7409 bytes — SHA256 `3819784bc0959f00`
 - `docs/11_ROADMAP.md` — 4586 bytes — SHA256 `8b4324cad797889b`
@@ -24,13 +25,13 @@ Archivos: 71 (este propio CHECKSUMS.md no se lista)
 - `docs/14_DECISIONES.md` — 4013 bytes — SHA256 `5ef9642aaff6aae2`
 - `docs/15_MUERTE_REAPARICION.md` — 6607 bytes — SHA256 `671f5c7c10654b85`
 - `docs/16_ECO_Y_WARD.md` — 8816 bytes — SHA256 `5a7bde91908c3ee3`
-- `docs/18_ETAPA_PREPARATORIA.md` — 7630 bytes — SHA256 `c06aec74f44c51fd`
+- `docs/18_ETAPA_PREPARATORIA.md` — 14357 bytes — SHA256 `eca64e0dcd9eda7f`
 - `export_presets.cfg` — 1023 bytes — SHA256 `659a90f9da01ffda`
 - `icon.svg` — 283 bytes — SHA256 `da335e22a03748f0`
 - `project.godot` — 3543 bytes — SHA256 `bbe520b292c9dac6`
 - `scenes/actors/player/player.tscn` — 538 bytes — SHA256 `a44fb68da79505d1`
 - `scenes/bootstrap/main.tscn` — 2033 bytes — SHA256 `5c4bc0e6e00be70d`
-- `schemas/README.md` — 4819 bytes — SHA256 `138149d16a0695f8`
+- `schemas/README.md` — 6320 bytes — SHA256 `78140ccd61759bbf`
 - `schemas/ability.schema.json` — 6963 bytes — SHA256 `cd5e137699f72724`
 - `schemas/affix-definition.schema.json` — 1963 bytes — SHA256 `393f4f8418a6ba01`
 - `schemas/build.schema.json` — 2101 bytes — SHA256 `e744fd8880326e03`
@@ -43,20 +44,36 @@ Archivos: 71 (este propio CHECKSUMS.md no se lista)
 - `schemas/examples/ability_pliegue_nulo.json` — 2456 bytes — SHA256 `de72125052d4a38e`
 - `schemas/examples/ability_totem_de_vigilia.json` — 2556 bytes — SHA256 `f3467ec5296c8d4f`
 - `schemas/examples/ability_trampa_de_hilo.json` — 2476 bytes — SHA256 `c1c06b671917ccc9`
-- `schemas/examples/affix_resistencia_fuego.json` — 699 bytes — SHA256 `c337d13441ac2aa5`
-- `schemas/examples/affix_vida_plana.json` — 642 bytes — SHA256 `99d5adbb690e7545`
+- `schemas/examples/affix_resistencia_fuego.json` — 700 bytes — SHA256 `32355c9c1b2268d1`
+- `schemas/examples/affix_vida_plana.json` — 642 bytes — SHA256 `671c2e453ec9eda7`
 - `schemas/examples/build_custodio_temprano.json` — 726 bytes — SHA256 `3a7db6e8b2b63567`
 - `schemas/examples/conduit_aguja_gemela.json` — 441 bytes — SHA256 `fe8180d11a60c6fe`
 - `schemas/examples/conduit_refran.json` — 473 bytes — SHA256 `4e471ca7d3bde3b7`
 - `schemas/examples/item-definition_anillo_base.json` — 229 bytes — SHA256 `bb16860650722396`
 - `schemas/examples/item-definition_mandoble_base.json` — 334 bytes — SHA256 `efb390000558ed8d`
-- `schemas/examples/item_item_anillo_reliquia_001.json` — 399 bytes — SHA256 `bb21b851a234520d`
+- `schemas/examples/item_item_anillo_reliquia_001.json` — 398 bytes — SHA256 `b5230d994292af48`
 - `schemas/examples/item_item_mandoble_001.json` — 474 bytes — SHA256 `c7f432396ecc12eb`
+- `schemas/examples-negative/ability_conversion_ciclo.json` — 2847 bytes — SHA256 `5569237b827e0df9`
+- `schemas/examples-negative/ability_conversion_suma_mas_1.json` — 2783 bytes — SHA256 `3b55fcb839ff706c`
+- `schemas/examples-negative/ability_fracciones_suman_mas_1.json` — 2641 bytes — SHA256 `cb0ded3eb60e427e`
+- `schemas/examples-negative/ability_nodo_duplicado.json` — 2756 bytes — SHA256 `4b68a21cc62387b3`
+- `schemas/examples-negative/ability_requires_inexistente.json` — 2590 bytes — SHA256 `27715e22ca33b8b4`
+- `schemas/examples-negative/ability_tag_fuera_de_registro.json` — 2481 bytes — SHA256 `52b9ca366f2b85d6`
+- `schemas/examples-negative/ability_tipo_duplicado.json` — 2645 bytes — SHA256 `db0cf3cad8af23cf`
+- `schemas/examples-negative/affix_tiers_desordenados.json` — 642 bytes — SHA256 `4b66465020996b6c`
+- `schemas/examples-negative/build_conducto_incompatible.json` — 756 bytes — SHA256 `73cf1a052849ae06`
+- `schemas/examples-negative/build_seis_habilidades.json` — 826 bytes — SHA256 `0915045eae059aab`
+- `schemas/examples-negative/build_slot_duplicado.json` — 726 bytes — SHA256 `fa0ceaddbab9d102`
+- `schemas/examples-negative/build_transformacion_inexistente.json` — 750 bytes — SHA256 `9678276e76f0f9aa`
+- `schemas/examples-negative/item_definicion_desconocida.json` — 483 bytes — SHA256 `1d09fcc24bb75d2e`
+- `schemas/examples-negative/item_roll_fuera_de_tier.json` — 476 bytes — SHA256 `b048ff883759b4d4`
+- `schemas/examples-negative/item_tres_prefijos.json` — 729 bytes — SHA256 `5c1c0fea1b308c33`
+- `schemas/examples-negative/manifest.json` — 1680 bytes — SHA256 `b34ac6465dfd1458`
 - `schemas/item-definition.schema.json` — 1690 bytes — SHA256 `f4229fd610ba2911`
 - `schemas/item.schema.json` — 1981 bytes — SHA256 `987b47382211b231`
 - `scripts/bootstrap/arena_visual.gd` — 736 bytes — SHA256 `718517b25f8d43dd`
-- `scripts/bootstrap/bootstrap.gd` — 2495 bytes — SHA256 `899615dec6245fce`
-- `scripts/gameplay/combat/damage_resolver.gd` — 9591 bytes — SHA256 `8db927354e43f710`
+- `scripts/bootstrap/bootstrap.gd` — 3418 bytes — SHA256 `0258d0b242c627d5`
+- `scripts/gameplay/combat/damage_resolver.gd` — 14979 bytes — SHA256 `39c4a6a02df782ad`
 - `scripts/gameplay/player/player_controller.gd` — 1285 bytes — SHA256 `0e5d8ff0a39c6659`
 - `skills/arpg-qa-balance/SKILL.md` — 1324 bytes — SHA256 `deb5fd8aaeff4ca3`
 - `skills/arpg-systems-designer/SKILL.md` — 1624 bytes — SHA256 `3144e7f0aacc193b`
@@ -70,6 +87,7 @@ Archivos: 71 (este propio CHECKSUMS.md no se lista)
 - `templates/CHANGE_PROPOSAL.md` — 757 bytes — SHA256 `7345cf70266a2919`
 - `templates/PLAYTEST_REPORT.md` — 684 bytes — SHA256 `3af02942ded11805`
 - `tests/movement_test.tscn` — 181 bytes — SHA256 `b65ad33dc5deb137`
-- `tests/test_damage_resolver.gd` — 4434 bytes — SHA256 `5055a50b208376de`
+- `tests/test_damage_resolver.gd` — 11874 bytes — SHA256 `4870508260063140`
 - `tests/test_player_movement.gd` — 2034 bytes — SHA256 `1d2e69e3f8d610b1`
-- `tools/validate_data.py` — 9074 bytes — SHA256 `19f8120c71a27459`
+- `tools/browser_probe.py` — 6748 bytes — SHA256 `cb5f485a410cbf95`
+- `tools/validate_data.py` — 15004 bytes — SHA256 `d037e630a7b35dd6`

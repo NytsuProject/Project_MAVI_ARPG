@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "id": "custodio_temprano",
+  "name": "Custodio temprano (ejemplo)",
+  "class_id": "custodian",
+  "mastery_id": null,
+  "active_skills": [
+    {
+      "slot_index": 0,
+      "ability_id": "estocada_de_ancla",
+      "conduits": [],
+      "transformation_id": null,
+      "specialization_points": 0
+    },
+    {
+      "slot_index": 0,
+      "ability_id": "juicio_del_bastion",
+      "conduits": [
+        "refran"
+      ],
+      "transformation_id": null,
+      "specialization_points": 15
+    }
+  ],
+  "passive_nodes": [],
+  "equipped_item_ids": [
+    "item_mandoble_001"
+  ],
+  "target_content": "campaign",
+  "notes": "Ejemplo v2: 2 de 5 ranuras ocupadas y maestria aun no elegida. Debe validar."
+}

@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
-"""Valida esquemas v2 (Draft 2020-12) y ejemplos de schemas/examples/.
+"""Valida esquemas v2 (Draft 2020-12), ejemplos y ejemplos negativos.
 
 Uso:  python3 tools/validate_data.py
 Requiere: pip install jsonschema
-Valida (1) el metamodelo de cada esquema, (2) cada ejemplo contra su esquema,
-y (3) reglas cruzadas que JSON Schema no puede expresar (fracciones que
-suman <=1, unicidad de slots de build, conteo prefijo/sufijo de items,
-secuencia de tiers de afijo, compatibilidad clase/maestria de ejemplos).
-Sale con codigo 1 si algo falla.
+
+Valida (1) el metamodelo de cada esquema, (2) ejemplos positivos contra su
+esquema y contra las reglas cruzadas, (3) que cada ejemplo negativo de
+schemas/examples-negative/ (segun su manifiesto) ES rechazado por el esquema
+o por su regla cruzada concreta. Sale con codigo 1 si algo falla.
+
+Determinacion de diseno (PRE-05): las transformaciones mayores son entradas
+INDEPENDIENTES del arbol de especializacion (docs/05: "solo puede activar una
+transformacion mayor por habilidad"), no nodos de ruta. Por tanto el
+validador NO exige que existan como nodos; si exige unicidad de sus ids y
+que no colisionen con ids de nodo (las referencias serian ambiguas). La
+condicion requires_route_points se verifica en runtime, cuando la build
+conozca la distribucion por ruta; aqui solo se valida la existencia.
 """
 from __future__ import annotations
 
@@ -18,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMAS = ROOT / "schemas"
 EXAMPLES = SCHEMAS / "examples"
+NEGATIVES = SCHEMAS / "examples-negative"
 
 SCHEMA_FILES = {
     "ability": "ability.schema.json",
@@ -37,10 +46,212 @@ EXAMPLE_SCHEMA_PREFIXES = [
     ("item_", "item"),
 ]
 
+DAMAGE_TYPES = {"physical", "fire", "frost", "storm", "decay"}
+
 
 def load_json(path: Path):
     with path.open(encoding="utf-8") as fh:
         return json.load(fh)
+
+
+def has_cycle(edges: dict[str, list[str]]) -> bool:
+    state: dict[str, int] = {}
+
+    def visit(node: str) -> bool:
+        mark = state.get(node, 0)
+        if mark == 1:
+            return True
+        if mark == 2:
+            return False
+        state[node] = 1
+        for nxt in edges.get(node, []):
+            if visit(nxt):
+                return True
+        state[node] = 2
+        return False
+
+    return any(visit(n) for n in list(edges))
+
+
+def check_ability(a: dict) -> list[str]:
+    errors: list[str] = []
+    label = f"ability {a.get('id', '?')}"
+    profile = a.get("damage_profile") or {}
+    types = [t.get("type") for t in profile.get("damage_types") or []]
+    if len(types) != len(set(types)):
+        dupes = sorted({t for t in types if types.count(t) > 1})
+        errors.append(f"{label}: tipo de dano duplicado: {dupes}")
+    total = sum(float(t.get("fraction", 0.0)) for t in profile.get("damage_types") or [])
+    if total > 1.0 + 1e-9:
+        errors.append(f"{label}: fracciones de tipo suman {total} > 1")
+    edges: dict[str, list[str]] = {}
+    seen_pairs: set[tuple[str, str]] = set()
+    per_from: dict[str, float] = {}
+    for conv in profile.get("conversions") or []:
+        frm, to, frac = conv.get("from_type"), conv.get("to_type"), float(conv.get("fraction", 0.0))
+        if frm == to:
+            errors.append(f"{label}: conversion del mismo tipo {frm}")
+            continue
+        if frm not in types:
+            errors.append(f"{label}: conversion desde tipo no presente en damage_types: {frm}")
+            continue
+        if (frm, to) in seen_pairs:
+            errors.append(f"{label}: conversion duplicada {frm}->{to}")
+            continue
+        seen_pairs.add((frm, to))
+        per_from[frm] = per_from.get(frm, 0.0) + frac
+        if per_from[frm] > 1.0 + 1e-9:
+            errors.append(f"{label}: fracciones de conversion desde {frm} suman > 1")
+        edges.setdefault(frm, []).append(to)
+    if has_cycle(edges):
+        errors.append(f"{label}: conversiones con ciclo detectado")
+    spec = a.get("specialization") or {}
+    route_ids = [r.get("id") for r in spec.get("routes") or []]
+    if len(route_ids) != len(set(route_ids)):
+        errors.append(f"{label}: rutas duplicadas")
+    node_ids = [n.get("id") for r in spec.get("routes") or [] for n in r.get("nodes") or []]
+    if len(node_ids) != len(set(node_ids)):
+        errors.append(f"{label}: nodos de especializacion duplicados")
+    node_set = set(node_ids)
+    for r in spec.get("routes") or []:
+        for n in r.get("nodes") or []:
+            req = n.get("requires_node_id")
+            if req is not None and req not in node_set:
+                errors.append(f"{label}: requires_node_id inexistente: {req}")
+    transforms = [t.get("id") for t in spec.get("major_transformations") or []]
+    if len(transforms) != len(set(transforms)):
+        errors.append(f"{label}: transformaciones duplicadas")
+    collisions = sorted(set(transforms) & node_set)
+    if collisions:
+        errors.append(f"{label}: id de transformacion colisiona con nodo: {collisions}")
+    return errors
+
+
+def conduit_ok(conduit: dict, ability: dict) -> bool:
+    tags = set(ability["tags"])
+    compat = conduit.get("compatibility") or {}
+    if set(compat.get("forbidden_tags") or []) & tags:
+        return False
+    if not set(compat.get("required_all_tags") or []) <= tags:
+        return False
+    any_tags = set(compat.get("required_any_tags") or [])
+    if any_tags and not (any_tags & tags):
+        return False
+    return True
+
+
+def check_build(b: dict, abilities: dict, conduits: dict) -> list[str]:
+    errors: list[str] = []
+    label = f"build {b.get('id', '?')}"
+    slots = [s.get("slot_index") for s in b.get("active_skills") or []]
+    if len(slots) != len(set(slots)):
+        errors.append(f"{label}: slot_index duplicado {slots}")
+    for s in b.get("active_skills") or []:
+        ab = abilities.get(s.get("ability_id"))
+        if ab is None:
+            errors.append(f"{label}: habilidad desconocida {s.get('ability_id')}")
+            continue
+        if ab["class_id"] != b.get("class_id"):
+            errors.append(
+                f"{label}: {s.get('ability_id')} es de {ab['class_id']}, no de {b.get('class_id')}"
+            )
+        transform_ids = {
+            t.get("id") for t in ab["specialization"]["major_transformations"]
+        }
+        chosen = s.get("transformation_id")
+        if chosen and chosen not in transform_ids:
+            errors.append(
+                f"{label}: transformacion '{chosen}' no existe en las "
+                f"transformaciones de {s.get('ability_id')}"
+            )
+        for cid in s.get("conduits") or []:
+            conduit = conduits.get(cid)
+            if conduit is None:
+                errors.append(f"{label}: conducto desconocido {cid}")
+            elif not conduit_ok(conduit, ab):
+                errors.append(
+                    f"{label}: conducto {cid} incompatible con {s.get('ability_id')} por tags"
+                )
+    return errors
+
+
+def check_affix(a: dict) -> list[str]:
+    errors: list[str] = []
+    label = f"affix {a.get('id', '?')}"
+    tiers = [t.get("tier") for t in a.get("tier_ranges") or []]
+    if tiers != [1, 2, 3, 4, 5]:
+        errors.append(f"{label}: tier_ranges no es T1..T5 en orden: {tiers}")
+    ranges = a.get("tier_ranges") or []
+    for t in ranges:
+        if float(t.get("min_roll", 0.0)) > float(t.get("max_roll", 0.0)):
+            errors.append(f"{label} T{t.get('tier')}: min_roll > max_roll")
+    for prev, cur in zip(ranges, ranges[1:]):
+        if float(cur.get("min_roll", 0.0)) <= float(prev.get("max_roll", 0.0)):
+            errors.append(f"{label}: rangos de tier solapados o no crecientes en T{cur.get('tier')}")
+    return errors
+
+
+def check_item(it: dict, definitions: dict, affixes: dict) -> list[str]:
+    errors: list[str] = []
+    label = f"item {it.get('id', '?')}"
+    affix_list = it.get("affixes") or []
+    prefixes = [x for x in affix_list if x.get("kind") == "prefix"]
+    suffixes = [x for x in affix_list if x.get("kind") == "suffix"]
+    if len(prefixes) > 2 or len(suffixes) > 2:
+        errors.append(f"{label}: mas de 2 prefijos/sufijos ({len(prefixes)}P/{len(suffixes)}S)")
+    groups = [x.get("group_id") for x in affix_list]
+    if len(groups) != len(set(groups)):
+        errors.append(f"{label}: grupo de afijo duplicado")
+    if it.get("rarity") == "base" and affix_list:
+        errors.append(f"{label}: rareza base con afijos")
+    if it.get("rarity") == "tempered" and not (len(prefixes) == 1 and len(suffixes) == 1):
+        errors.append(f"{label}: templado debe ser exactamente 1P+1S")
+    if it.get("rarity") == "relic" and len(affix_list) > 2:
+        errors.append(f"{label}: reliquia con mas de 2 afijos variables")
+    if it.get("rarity") == "relic" and not it.get("relic_power_id"):
+        errors.append(f"{label}: reliquia sin relic_power_id")
+    definition = definitions.get(it.get("definition_id"))
+    if definition is None:
+        errors.append(f"{label}: definicion desconocida {it.get('definition_id')}")
+        return errors
+    base_slot = definition.get("slot")
+    equipped = it.get("slot")
+    if base_slot == "ring":
+        if equipped not in ("ring_a", "ring_b"):
+            errors.append(f"{label}: anillo equipado en slot invalido {equipped}")
+    elif equipped != base_slot:
+        errors.append(f"{label}: slot {equipped} no coincide con definicion {base_slot}")
+    if not (definition["item_level_min"] <= int(it.get("item_level", 0)) <= definition["item_level_max"]):
+        errors.append(f"{label}: item_level fuera de la definicion")
+    for x in affix_list:
+        affix = affixes.get(x.get("affix_id"))
+        if affix is None:
+            errors.append(f"{label}: afijo desconocido {x.get('affix_id')}")
+            continue
+        if affix.get("kind") != x.get("kind") or affix.get("group_id") != x.get("group_id"):
+            errors.append(
+                f"{label}: afijo {x.get('affix_id')} con kind/grupo distinto de su definicion"
+            )
+        if base_slot not in (affix.get("slots") or []):
+            errors.append(
+                f"{label}: afijo {x.get('affix_id')} no admisible en la base {base_slot}"
+            )
+        tier_range = next(
+            (t for t in affix.get("tier_ranges") or [] if t.get("tier") == x.get("tier")), None
+        )
+        if tier_range and not (
+            float(tier_range["min_roll"]) <= float(x.get("roll", 0.0)) <= float(tier_range["max_roll"])
+        ):
+            errors.append(
+                f"{label}: roll {x.get('roll')} fuera de T{x.get('tier')} de {x.get('affix_id')}"
+            )
+    return errors
+
+
+def duplicate_id_errors(items: list[dict], category: str) -> list[str]:
+    ids = [i.get("id") for i in items]
+    dupes = sorted({i for i in ids if ids.count(i) > 1})
+    return [f"id duplicado en ejemplos {category}: {dupes}"] if dupes else []
 
 
 def main() -> int:
@@ -62,126 +273,80 @@ def main() -> int:
         print(f"PASO  metamodelo v2: {fname}")
     registry = Registry().with_resources(resources)
 
-    def validator_for(key: str) -> Draft202012Validator:
-        return Draft202012Validator(schemas[key], registry=registry)
+    def schema_errors(key: str, data: dict) -> list[str]:
+        validator = Draft202012Validator(schemas[key], registry=registry)
+        out = []
+        for e in sorted(validator.iter_errors(data), key=lambda err: list(err.path)):
+            loc = ".".join(str(p) for p in e.path) or "<raiz>"
+            out.append(f"{loc}: {e.message}")
+        return out
+
+    def schema_key_for(path: Path):
+        return next(
+            (k for prefix, k in EXAMPLE_SCHEMA_PREFIXES if path.name.startswith(prefix)), None
+        )
 
     examples: dict[str, list[dict]] = {key: [] for key in SCHEMA_FILES}
     for path in sorted(EXAMPLES.glob("*.json")):
-        key = next((k for prefix, k in EXAMPLE_SCHEMA_PREFIXES if path.name.startswith(prefix)), None)
+        key = schema_key_for(path)
         if key is None:
             errors.append(f"{path.name}: sin esquema asociado")
             continue
         data = load_json(path)
-        errs = sorted(validator_for(key).iter_errors(data), key=lambda e: list(e.path))
+        errs = schema_errors(key, data)
         if errs:
-            for e in errs:
-                loc = ".".join(str(p) for p in e.path) or "<raiz>"
-                errors.append(f"{path.name}: {loc}: {e.message}")
+            errors.extend(f"{path.name}: {e}" for e in errs)
         else:
             print(f"PASO  ejemplo {key}: {path.name}")
         examples[key].append(data)
 
-    # --- Reglas cruzadas -------------------------------------------------
     abilities = {a["id"]: a for a in examples["ability"]}
     conduits = {c["id"]: c for c in examples["conduit"]}
     affixes = {a["id"]: a for a in examples["affix-definition"]}
     item_defs = {d["id"]: d for d in examples["item-definition"]}
 
+    for category, items in examples.items():
+        errors.extend(duplicate_id_errors(items, category))
     for a in examples["ability"]:
-        types = a["damage_profile"]["damage_types"]
-        total = sum(t["fraction"] for t in types)
-        if total > 1.0 + 1e-9:
-            errors.append(f"ability {a['id']}: fracciones de tipo suman {total} > 1")
-        for conv in a["damage_profile"].get("conversions") or []:
-            if conv["from_type"] == conv["to_type"]:
-                errors.append(f"ability {a['id']}: conversion del mismo tipo {conv['from_type']}")
-        node_ids = [n["id"] for r in a["specialization"]["routes"] for n in r["nodes"]]
-        if len(node_ids) != len(set(node_ids)):
-            errors.append(f"ability {a['id']}: nodos de especializacion duplicados")
-        route_ids = [r["id"] for r in a["specialization"]["routes"]]
-        if len(route_ids) != len(set(route_ids)):
-            errors.append(f"ability {a['id']}: rutas duplicadas")
-        for tr in a["specialization"]["major_transformations"]:
-            if tr["id"] not in node_ids and not any(tr["id"] == t["id"] for t in a["specialization"]["major_transformations"]):
-                errors.append(f"ability {a['id']}: transformacion huerfana {tr['id']}")
-
-    def conduit_ok(conduit: dict, ability: dict) -> bool:
-        tags = set(ability["tags"])
-        compat = conduit.get("compatibility") or {}
-        if set(compat.get("forbidden_tags") or []) & tags:
-            return False
-        if not set(compat.get("required_all_tags") or []) <= tags:
-            return False
-        any_tags = set(compat.get("required_any_tags") or [])
-        if any_tags and not (any_tags & tags):
-            return False
-        return True
-
+        errors.extend(check_ability(a))
     for b in examples["build"]:
-        slots = [s["slot_index"] for s in b["active_skills"]]
-        if len(slots) != len(set(slots)):
-            errors.append(f"build {b['id']}: slot_index duplicado {slots}")
-        for s in b["active_skills"]:
-            ab = abilities.get(s["ability_id"])
-            if ab is None:
-                errors.append(f"build {b['id']}: habilidad desconocida {s['ability_id']}")
-                continue
-            if ab["class_id"] != b["class_id"]:
-                errors.append(f"build {b['id']}: {s['ability_id']} es de {ab['class_id']}, no de {b['class_id']}")
-            for cid in s.get("conduits") or []:
-                conduit = conduits.get(cid)
-                if conduit is None:
-                    errors.append(f"build {b['id']}: conducto desconocido {cid}")
-                elif not conduit_ok(conduit, ab):
-                    errors.append(f"build {b['id']}: conducto {cid} incompatible con {s['ability_id']} por tags")
-
+        errors.extend(check_build(b, abilities, conduits))
     for a in examples["affix-definition"]:
-        tiers = [t["tier"] for t in a["tier_ranges"]]
-        if tiers != [1, 2, 3, 4, 5]:
-            errors.append(f"affix {a['id']}: tier_ranges no es T1..T5 en orden: {tiers}")
-        for t in a["tier_ranges"]:
-            if t["min_roll"] > t["max_roll"]:
-                errors.append(f"affix {a['id']} T{t['tier']}: min_roll > max_roll")
-
+        errors.extend(check_affix(a))
     for it in examples["item"]:
-        prefixes = [x for x in it["affixes"] if x["kind"] == "prefix"]
-        suffixes = [x for x in it["affixes"] if x["kind"] == "suffix"]
-        if len(prefixes) > 2 or len(suffixes) > 2:
-            errors.append(f"item {it['id']}: mas de 2 prefijos/sufijos ({len(prefixes)}P/{len(suffixes)}S)")
-        groups = [x["group_id"] for x in it["affixes"]]
-        if len(groups) != len(set(groups)):
-            errors.append(f"item {it['id']}: grupo de afijo duplicado")
-        if it["rarity"] == "base" and it["affixes"]:
-            errors.append(f"item {it['id']}: rareza base con afijos")
-        if it["rarity"] == "tempered" and not (len(prefixes) == 1 and len(suffixes) == 1):
-            errors.append(f"item {it['id']}: templado debe ser exactamente 1P+1S")
-        if it["rarity"] == "relic" and len(it["affixes"]) > 2:
-            errors.append(f"item {it['id']}: reliquia con mas de 2 afijos variables")
-        if it["rarity"] == "relic" and not it.get("relic_power_id"):
-            errors.append(f"item {it['id']}: reliquia sin relic_power_id")
-        definition = item_defs.get(it["definition_id"])
-        if definition is None:
-            errors.append(f"item {it['id']}: definicion desconocida {it['definition_id']}")
-            continue
-        base_slot = definition["slot"]
-        equipped = it["slot"]
-        if base_slot == "ring":
-            if equipped not in ("ring_a", "ring_b"):
-                errors.append(f"item {it['id']}: anillo equipado en slot invalido {equipped}")
-        elif equipped != base_slot:
-            errors.append(f"item {it['id']}: slot {equipped} no coincide con definicion {base_slot}")
-        if not (definition["item_level_min"] <= it["item_level"] <= definition["item_level_max"]):
-            errors.append(f"item {it['id']}: item_level fuera de la definicion")
-        for x in it["affixes"]:
-            affix = affixes.get(x["affix_id"])
-            if affix is None:
-                errors.append(f"item {it['id']}: afijo desconocido {x['affix_id']}")
+        errors.extend(check_item(it, item_defs, affixes))
+
+    def cross_errors(key: str, data: dict) -> list[str]:
+        if key == "ability":
+            return check_ability(data)
+        if key == "build":
+            return check_build(data, abilities, conduits)
+        if key == "affix-definition":
+            return check_affix(data)
+        if key == "item":
+            return check_item(data, item_defs, affixes)
+        return []
+
+    # --- Ejemplos negativos: cada uno DEBE ser rechazado -------------------
+    manifest_path = NEGATIVES / "manifest.json"
+    if manifest_path.exists():
+        for entry in load_json(manifest_path):
+            path = NEGATIVES / entry["file"]
+            if not path.exists():
+                errors.append(f"negativo {entry['file']}: archivo ausente")
                 continue
-            if affix["kind"] != x["kind"] or affix["group_id"] != x["group_id"]:
-                errors.append(f"item {it['id']}: afijo {x['affix_id']} con kind/grupo distinto de su definicion")
-            tier_range = next((t for t in affix["tier_ranges"] if t["tier"] == x["tier"]), None)
-            if tier_range and not (tier_range["min_roll"] <= x["roll"] <= tier_range["max_roll"]):
-                errors.append(f"item {it['id']}: roll {x['roll']} fuera de T{x['tier']} de {x['affix_id']}")
+            key = entry["schema"]
+            data = load_json(path)
+            combined = schema_errors(key, data) + cross_errors(key, data)
+            expect = entry.get("expect", "")
+            if not combined:
+                errors.append(f"negativo {entry['file']}: NO fue rechazado (debia contener '{expect}')")
+            elif expect and not any(expect in e for e in combined):
+                errors.append(
+                    f"negativo {entry['file']}: rechazado pero sin '{expect}': {combined}"
+                )
+            else:
+                print(f"PASO  negativo {key}: {entry['file']} ({expect})")
 
     if errors:
         print("\nFALLO la validacion:")
@@ -189,7 +354,7 @@ def main() -> int:
             print(f"  - {e}")
         return 1
     total = sum(len(v) for v in examples.values())
-    print(f"\nVALIDACION COMPLETA PASO: {len(SCHEMA_FILES)} esquemas v2, {total} ejemplos, reglas cruzadas OK.")
+    print(f"\nVALIDACION COMPLETA PASO: {len(SCHEMA_FILES)} esquemas v2, {total} ejemplos positivos, negativos rechazados, reglas cruzadas OK.")
     return 0
 
 

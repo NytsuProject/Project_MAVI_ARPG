@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Prueba PRE-05 en navegador real (Chromium y Firefox via Playwright).
+
+Sirve el export web ya construido (build/), abre la pagina en un contexto
+persistente, espera la sonda PRE-02 (document.title = PRE02_COUNT=n o
+window.__nacarProbeCount), verifica con teclado real que el jugador se
+mueve (window.__nacarPlayerX), cierra el navegador y lo reabre con el
+MISMO perfil: el contador solo puede incrementarse si user:// (IndexedDB)
+persistio entre sesiones. Escribe report.txt y capturas en el workdir
+(artefacto de CI) para diagnostico aunque falle.
+
+Uso: python3 tools/browser_probe.py [base_url] [workdir]
+Requiere: pip install playwright && python -m playwright install chromium firefox
+Sale 1 si alguna comprobacion falla.
+"""
+from __future__ import annotations
+
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+BASE_URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8765/"
+WORKDIR = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/nacar-browser-probe")
+TITLE_RE = re.compile(r"PRE02_COUNT=(\d+)")
+REPORT_LINES: list[str] = []
+
+
+def log(message: str) -> None:
+    print(message, flush=True)
+    REPORT_LINES.append(message)
+    try:
+        WORKDIR.mkdir(parents=True, exist_ok=True)
+        (WORKDIR / "report.txt").write_text("\n".join(REPORT_LINES) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+
+
+def wait_count(page, kind: str, timeout_s: float = 60.0) -> int:
+    deadline = time.time() + timeout_s
+    last_title = ""
+    while time.time() < deadline:
+        try:
+            last_title = page.title()
+        except Exception:  # noqa: BLE001 - la pagina aun bootando
+            last_title = ""
+        m = TITLE_RE.search(last_title or "")
+        if m:
+            return int(m.group(1))
+        try:
+            probe_var = page.evaluate("window.__nacarProbeCount")
+            if probe_var is not None:
+                return int(probe_var)
+        except Exception:  # noqa: BLE001
+            pass
+        page.wait_for_timeout(500)
+    try:
+        page.screenshot(path=str(WORKDIR / f"timeout-{kind}.png"), timeout=10_000)
+    except Exception:  # noqa: BLE001
+        pass
+    raise AssertionError(
+        f"[{kind}] sonda PRE02 no aparecio en {timeout_s:.0f}s; title={last_title!r}"
+    )
+
+
+def player_x(page, kind: str) -> float:
+    page.wait_for_function("window.__nacarPlayerX !== undefined", timeout=30_000)
+    return float(page.evaluate("window.__nacarPlayerX"))
+
+
+def run_browser(pw, kind: str) -> None:
+    profile = WORKDIR / f"profile-{kind}"
+    profile.mkdir(parents=True, exist_ok=True)
+    launcher = pw.chromium if kind == "chromium" else pw.firefox
+    counts: list[int] = []
+
+    for attempt in (1, 2):
+        extra = {}
+        if kind == "chromium":
+            extra["args"] = ["--enable-unsafe-swiftshader"]
+        else:
+            extra["firefox_user_prefs"] = {
+                "gfx.webrender.software": True,
+                "webgl.force-enabled": True,
+                "webgl.disabled": False,
+                "gfx.canvas.accelerated": False,
+                "layers.acceleration.force-enabled": False,
+            }
+            # Playwright env= REEMPLAZA el entorno: hay que fusionar con os.environ
+            # o el navegador headed pierde DISPLAY (y HOME).
+            extra["env"] = {**os.environ, "LIBGL_ALWAYS_SOFTWARE": "1"}
+        # Firefox headless (juggler) no crea contexto WebGL2 ("FEATURE_FAILURE_
+        # WEBGL_EXHAUSTED_DRIVERS"); bajo Xvfb se lanza headed sobre el display
+        # virtual, donde llvmpipe/EGL si crea el contexto. Chromium headless
+        # con SwiftShader ya funciona.
+        use_headless = not (kind == "firefox" and os.environ.get("DISPLAY"))
+        context = launcher.launch_persistent_context(str(profile), headless=use_headless, **extra)
+        try:
+            page = context.pages[0] if context.pages else context.new_page()
+
+            def on_console(msg, kind=kind):
+                log(f"[{kind}] consola {msg.type}: {msg.text[:300]}")
+
+            page.on("console", on_console)
+            page.on("pageerror", lambda exc: log(f"[{kind}] pageerror: {str(exc)[:300]}"))
+            page.goto(BASE_URL, wait_until="load", timeout=60_000)
+            count = wait_count(page, kind)
+            counts.append(count)
+            x0 = player_x(page, kind)
+            page.bring_to_front()
+            try:
+                box = page.locator("canvas").bounding_box(timeout=5_000)
+                if box:
+                    page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+            except Exception:  # noqa: BLE001 - el teclado va a la pagina igualmente
+                pass
+            moved_with = ""
+            x1 = x0
+            for key in ("d", "ArrowRight"):
+                page.keyboard.down(key)
+                page.wait_for_timeout(1500)
+                page.keyboard.up(key)
+                page.wait_for_timeout(300)
+                x1 = player_x(page, kind)
+                if x1 - x0 >= 40.0:
+                    moved_with = key
+                    break
+            log(f"[{kind}] movimiento con tecla={moved_with or 'NINGUNA'}")
+            page.screenshot(path=str(WORKDIR / f"shot-{kind}-{attempt}.png"))
+            log(f"[{kind}] sesion {attempt}: PRE02_COUNT={count} jugadorX {x0:.1f} -> {x1:.1f}")
+            if x1 - x0 < 40.0:
+                fe = page.evaluate("typeof window.__nacarPlayerX")
+                raise AssertionError(f"[{kind}] sin movimiento: {x0} -> {x1} (typeof X={fe})")
+        finally:
+            context.close()
+
+    if counts[1] != counts[0] + 1:
+        raise AssertionError(
+            f"[{kind}] persistencia user:// NO verificada: conteos {counts} "
+            "(se esperaba incremento exacto entre cierres del navegador)"
+        )
+    log(f"PASO [{kind}] movimiento + persistencia entre sesiones: {counts[0]} -> {counts[1]}")
+
+
+def main() -> int:
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("FALLO: falta playwright. pip install playwright && playwright install chromium firefox")
+        return 1
+    WORKDIR.mkdir(parents=True, exist_ok=True)
+    log(f"browser_probe base={BASE_URL} workdir={WORKDIR}")
+    failures = 0
+    with sync_playwright() as pw:
+        for kind in ("chromium", "firefox"):
+            try:
+                run_browser(pw, kind)
+            except Exception as exc:  # noqa: BLE001 - reportar y seguir con el otro navegador
+                failures += 1
+                log(f"FALLO [{kind}]: {exc}")
+    if failures:
+        log(f"BROWSER_PROBE failures={failures}")
+        return 1
+    log("BROWSER_PROBE PASO (chromium + firefox)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

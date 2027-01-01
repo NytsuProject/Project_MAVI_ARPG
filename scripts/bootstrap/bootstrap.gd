@@ -8,11 +8,31 @@ extends Node2D
 const PROBE_PATH := "user://pre02_persistence_probe.json"
 const PROBE_TMP := "user://pre02_persistence_probe.json.tmp"
 
+var _last_probe_pos := Vector2(999999.0, 999999.0)
+
 @onready var probe_label: Label = $ProbeLayer/ProbeLabel
 
 
 func _ready() -> void:
 	_run_persistence_probe()
+
+
+func _physics_process(_delta: float) -> void:
+	# Instrumentacion SOLO de la sonda PRE-02/PRE-05 en web: publica la
+	# posicion del jugador para que la prueba de navegador pueda verificar
+	# el movimiento real con teclado. En escritorio no hace nada.
+	if not OS.has_feature("web"):
+		return
+	var player := get_node_or_null("Player") as Node2D
+	if player == null:
+		return
+	if player.position.distance_to(_last_probe_pos) < 2.0:
+		return
+	_last_probe_pos = player.position
+	JavaScriptBridge.eval(
+		"window.__nacarPlayerX = %f; window.__nacarPlayerY = %f;"
+		% [player.position.x, player.position.y]
+	)
 
 
 func _run_persistence_probe() -> void:
@@ -66,3 +86,10 @@ func _report(verified_count: int, expected_count: int, ok: bool) -> void:
 		"PRE02_PERSIST_STATUS=%s COUNT=%d EXPECTED=%d PERSISTENT=%s"
 		% [status, verified_count, expected_count, str(persistent)]
 	)
+	if OS.has_feature("web"):
+		var js := (
+			"document.title = 'PRE02_COUNT=%d';"
+			+ " window.__nacarProbeCount = %d;"
+			+ " console.log('PRE02_PERSIST_STATUS=%s COUNT=%d');"
+		) % [verified_count, verified_count, status, verified_count]
+		JavaScriptBridge.eval(js)

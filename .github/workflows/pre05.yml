@@ -1,0 +1,193 @@
+name: PRE-05 validation
+
+# Pipeline de validacion tecnica (PRE-05):
+#  1) Esquemas JSON v2 + ejemplos + negativos (tools/validate_data.py)
+#  2) Godot 4.8 Stable real: import headless, tests de DamageResolver y movimiento
+#  3) Export web single-thread + artefacto (un export OK no es validacion en navegador)
+#  4) Navegador real (Chromium + Firefox via Playwright): carga por HTTP, sonda
+#     PRE-02, movimiento con teclado y persistencia user:// entre sesiones.
+# Se ejecuta en pushes a main y en PRs dirigidas a main.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pre05-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-data:
+    name: "1) JSON Schema v2"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar jsonschema
+        run: python -m pip install jsonschema
+      - name: Validar esquemas, ejemplos y negativos
+        run: python tools/validate_data.py
+
+  godot:
+    name: "2-3) Godot 4.8: tests + export web"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: validate-data
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache de Godot 4.8 y plantillas
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: .godot-ci
+          key: godot-4.8-stable-linux-x86_64-v1
+
+      - name: Descargar Godot 4.8 Stable y plantillas oficiales
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p .godot-ci/templates-src
+          curl -fsSL -o .godot-ci/editor.zip \
+            https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q .godot-ci/editor.zip -d .godot-ci
+          chmod +x .godot-ci/Godot_v4.8-stable_linux.x86_64
+          curl -fsSL -o .godot-ci/templates.tpz \
+            https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz
+          unzip -q .godot-ci/templates.tpz -d .godot-ci/templates-src
+          ls .godot-ci/templates-src
+
+      - name: Instalar plantillas de export coincidentes (4.8.stable)
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.8.stable"
+          src=.godot-ci/templates-src/templates
+          if [ ! -d "$src" ]; then src=.godot-ci/templates-src; fi
+          cp -r "$src"/. "$HOME/.local/share/godot/export_templates/4.8.stable/"
+          ls "$HOME/.local/share/godot/export_templates/4.8.stable" | head
+
+      - name: Comprobar version real del motor (debe ser 4.8.stable)
+        run: |
+          set -euo pipefail
+          GODOT="$PWD/.godot-ci/Godot_v4.8-stable_linux.x86_64"
+          "$GODOT" --version | tee /tmp/godot-version.txt
+          grep -qE '^4\.8\.stable' /tmp/godot-version.txt
+          echo "GODOT_BIN=$GODOT" >> "$GITHUB_ENV"
+
+      - name: Importacion headless del proyecto
+        run: |
+          set -euo pipefail
+          timeout 300 "$GODOT_BIN" --headless --path . --import
+          test -d .godot || { echo "ERROR: no se genero .godot/"; exit 1; }
+          echo "Importacion OK"
+
+      - name: Tests DamageResolver (headless, sin escena)
+        run: |
+          set -euo pipefail
+          timeout 120 "$GODOT_BIN" --headless --path . -s tests/test_damage_resolver.gd
+
+      - name: Tests de movimiento y colision (headless)
+        run: |
+          set -euo pipefail
+          timeout 120 "$GODOT_BIN" --headless --path . res://tests/movement_test.tscn
+
+      - name: Export web single-thread (preset Web)
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          timeout 600 "$GODOT_BIN" --headless --path . --export-release "Web" "$PWD/build/index.html"
+          ls -lh build
+
+      - name: Comprobar artefactos del export
+        run: |
+          set -euo pipefail
+          for f in build/index.html build/index.js build/index.wasm build/index.pck; do
+            test -s "$f" || { echo "ERROR: falta o vacio $f"; exit 1; }
+          done
+          du -sh build
+          echo "Artefactos del export OK"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-export
+          path: build/
+          if-no-files-found: error
+          retention-days: 14
+
+  browser:
+    name: "4) Navegador real: carga, movimiento, persistencia"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    timeout-minutes: 30
+    needs: godot
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-export
+          path: build
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Playwright (Chromium + Firefox)
+        run: |
+          set -euo pipefail
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium firefox
+          sudo apt-get install -y -qq xvfb
+
+      - name: Servir export por HTTP y probar en navegador
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --directory build --bind 127.0.0.1 >/tmp/http.log 2>&1 &
+          echo $! > /tmp/http.pid
+          trap 'kill "$(cat /tmp/http.pid)" || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8765/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:8765/index.html >/dev/null
+          set +e
+          xvfb-run -a -s "-screen 0 1280x720x24" python tools/browser_probe.py http://127.0.0.1:8765/ /tmp/nacar-browser-probe
+          probe_exit=$?
+          set -e
+          echo "--- browser_probe report.txt ---"
+          cat /tmp/nacar-browser-probe/report.txt 2>/dev/null || true
+          exit $probe_exit
+
+      - name: Publicar diagnostico del probe como comentario en el PR
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "## Diagnostico browser_probe (PRE-05, run ${{ github.run_id }})"
+            echo "'build/':"
+            ls -lh build 2>/dev/null | head -20
+            echo 'report.txt:'
+            cat /tmp/nacar-browser-probe/report.txt 2>/dev/null || echo "(sin report.txt: el probe no llego a escribir)"
+            echo 'http.log (cola):'
+            tail -5 /tmp/http.log 2>/dev/null || true
+          } > /tmp/pr-diag.md
+          gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body-file /tmp/pr-diag.md || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-screenshots
+          path: |
+            /tmp/nacar-browser-probe/*.png
+            /tmp/nacar-browser-probe/report.txt
+          if-no-files-found: ignore
+          retention-days: 14

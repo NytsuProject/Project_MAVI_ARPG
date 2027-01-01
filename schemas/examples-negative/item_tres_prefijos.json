@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "item_mandoble_001",
+  "definition_id": "mandoble_base",
+  "slot": "weapon",
+  "rarity": "rare",
+  "item_level": 12,
+  "affixes": [
+    {
+      "affix_id": "vida_plana",
+      "kind": "prefix",
+      "group_id": "life",
+      "tier": 1,
+      "roll": 7
+    },
+    {
+      "affix_id": "vida_plana",
+      "kind": "prefix",
+      "group_id": "life",
+      "tier": 1,
+      "roll": 7
+    },
+    {
+      "affix_id": "vida_plana",
+      "kind": "prefix",
+      "group_id": "life",
+      "tier": 1,
+      "roll": 7
+    },
+    {
+      "affix_id": "resistencia_fuego",
+      "kind": "suffix",
+      "group_id": "fire_resistance",
+      "tier": 1,
+      "roll": 0.04
+    }
+  ],
+  "relic_power_id": null
+}
