@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/zones/combat_test_zone.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/actors/player/player.tscn" id="2"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/visuals/environment/floor.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/visuals/debug_overlay.gd" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/environment/obstacles/visual_obstacle.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/environment/prop_sprite.tscn" id="7"]
 
 [node name="CombatTest" type="Node2D"]
 script = ExtResource("1")
@@ -20,31 +21,65 @@ y_sort_enabled = true
 position = Vector2(30, -150)
 footprint = Rect2(-65, -32, 130, 64)
 seed_value = 101
+visual_texture_path = "res://assets/art/environment/architecture/arch_ruin.png"
+visual_width = 205.0
+visual_height = 185.0
 
 [node name="BlockSouth" parent="Actors" instance=ExtResource("6")]
 position = Vector2(-30, 160)
 footprint = Rect2(-65, -32, 130, 64)
 seed_value = 202
+visual_texture_path = "res://assets/art/environment/architecture/column_broken.png"
+visual_width = 175.0
+visual_height = 175.0
 
 [node name="WallTop" parent="Actors" instance=ExtResource("6")]
 position = Vector2(0, -328)
 footprint = Rect2(-588, -12, 1176, 24)
 seed_value = 301
+visual_texture_path = "res://assets/art/environment/architecture/wall_segment.png"
+visual_height = 84.0
+tile_visual = true
 
 [node name="WallBottom" parent="Actors" instance=ExtResource("6")]
 position = Vector2(0, 328)
 footprint = Rect2(-588, -12, 1176, 24)
 seed_value = 302
+visual_texture_path = "res://assets/art/environment/architecture/wall_segment.png"
+visual_height = 84.0
+tile_visual = true
 
 [node name="WallLeft" parent="Actors" instance=ExtResource("6")]
 position = Vector2(-588, 0)
 footprint = Rect2(-12, -328, 24, 656)
 seed_value = 303
+visual_texture_path = "res://assets/art/environment/architecture/wall_segment.png"
+visual_height = 84.0
+tile_visual = true
 
 [node name="WallRight" parent="Actors" instance=ExtResource("6")]
 position = Vector2(588, 0)
 footprint = Rect2(-12, -328, 24, 656)
 seed_value = 304
+flip_visual_rotation = true
+visual_texture_path = "res://assets/art/environment/architecture/wall_segment.png"
+visual_height = 84.0
+tile_visual = true
+
+[node name="DecorFallenColumnW" parent="Actors" instance=ExtResource("7")]
+position = Vector2(-830, 150)
+texture_path = "res://assets/art/environment/architecture/column_tall.png"
+display_height = 250.0
+
+[node name="DecorMonolithE" parent="Actors" instance=ExtResource("7")]
+position = Vector2(830, 210)
+texture_path = "res://assets/art/environment/architecture/monolith.png"
+display_height = 300.0
+
+[node name="DecorAltarN" parent="Actors" instance=ExtResource("7")]
+position = Vector2(-240, -520)
+texture_path = "res://assets/art/environment/architecture/altar.png"
+display_height = 170.0
 
 [node name="Player" parent="Actors" instance=ExtResource("2")]
 position = Vector2(-350, 0)
