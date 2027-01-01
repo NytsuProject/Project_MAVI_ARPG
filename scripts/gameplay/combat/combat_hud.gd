@@ -19,6 +19,9 @@ const COLOR_DIM := Color(0.72, 0.7, 0.64)
 const COLOR_BRONZE := Color(0.55, 0.42, 0.25)
 const COLOR_HP := Color(0.62, 0.25, 0.2)
 const COLOR_GUARD := Color(0.78, 0.6, 0.32)
+const PANEL_TEX: Texture2D = preload(
+	"res://assets/art/ui/panel_frame.png"
+)
 
 var _player: PlayerController = null
 var _enemies_label: Label = null
@@ -83,15 +86,20 @@ func _process(delta: float) -> void:
 
 # ------------------------------------------------------------------ build
 
-func _panel_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.13, 0.16, 0.19, 0.92)
-	style.border_color = COLOR_BRONZE
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(6)
-	style.shadow_color = Color(0, 0, 0, 0.45)
-	style.shadow_size = 4
-	style.shadow_offset = Vector2(0, 2)
+func _panel_style() -> StyleBoxTexture:
+	## Marco generado (docs/22 ART-04): piedra oscura con esquinas de
+	## bronce; el centro queda libre para el texto nativo. Nine-slice
+	## 50/48 = margen transparente del lienzo (12/10) + grosor del marco.
+	var style := StyleBoxTexture.new()
+	style.texture = PANEL_TEX
+	style.nine_slice_left = 50
+	style.nine_slice_right = 50
+	style.nine_slice_top = 48
+	style.nine_slice_bottom = 48
+	style.texture_margin_left = 34.0
+	style.texture_margin_right = 34.0
+	style.texture_margin_top = 32.0
+	style.texture_margin_bottom = 32.0
 	return style
 
 

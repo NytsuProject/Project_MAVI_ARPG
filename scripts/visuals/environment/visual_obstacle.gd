@@ -4,9 +4,12 @@ extends StaticBody2D
 ##
 ## El Rect2 exportado `footprint` (coordenadas locales a este nodo)
 ## define a la vez la CollisionShape2D (creada en _ready, sin forma en
-## la escena) y el dibujo procedural de la ruina de sal. Visual y
-## colision derivan del mismo rectangulo: es imposible el desajuste
-## "se ve de 120 pero colisiona de 160".
+## la escena) y el dibujo (textura generada de docs/22 si hay
+## `visual_texture_path`, o ruina procedural registrada en _draw).
+## Visual y colision derivan del mismo rectangulo: es imposible el
+## desajuste "se ve de 120 pero colisiona de 160". El arte puede
+## sobresalir POR ENCIMA de la huella (altura decorativa), nunca
+## extender la zona de bloqueo mas alla de la huella (docs/22 §6).
 ##
 ## Dibujo en espacio (u,v): u a lo largo del eje largo de la huella, v
 ## hacia el espectador. Horizontal (ancho >= alto): x=u, y=v. Vertical:
@@ -20,6 +23,18 @@ extends StaticBody2D
 @export var footprint: Rect2 = Rect2(-65, -32, 130, 64)
 @export var seed_value: int = 77
 @export var wall_height: float = 22.0
+## Arte generado opcional (docs/22): si se indica, sustituye al dibujo
+## procedural. `tile_visual` repite la textura a lo largo del muro;
+## si no, se dibuja una pieza con su base sobre el borde cercano.
+@export var visual_texture_path: String = ""
+@export var visual_height: float = 150.0
+@export var visual_width: float = 170.0
+@export var tile_visual: bool = false
+## En muros verticales, rotar +90° en vez de -90° (la cara del arte mira
+## hacia el exterior correcto: muro derecho sobresale al este).
+@export var flip_visual_rotation: bool = false
+
+var _visual_texture: Texture2D = null
 
 var _salt_top: Array = []  # PackedVector2Array en (u,v), banda superior
 var _salt_front: Array = []  # idem, cara frontal
@@ -36,7 +51,10 @@ func _ready() -> void:
 	shape_node.shape = rect
 	shape_node.position = footprint.get_center()
 	add_child(shape_node)
-	_build_details()
+	if visual_texture_path != "" and ResourceLoader.exists(visual_texture_path):
+		_visual_texture = load(visual_texture_path) as Texture2D
+	if _visual_texture == null:
+		_build_details()
 	queue_redraw()
 
 
@@ -121,6 +139,9 @@ func _small_shape(rng: RandomNumberGenerator, length: float, v_min: float,
 
 
 func _draw() -> void:
+	if _visual_texture != null:
+		_draw_texture_visual()
+		return
 	var length := _long()
 	var width := _short()
 	var hl := length * 0.5
@@ -202,3 +223,44 @@ func _draw() -> void:
 		_poly([Vector2(-hl, -hw), Vector2(hl, -hw)]),
 		Color(0.14, 0.15, 0.14, 0.8), 2.0
 	)
+
+
+func _draw_texture_visual() -> void:
+	## Pinta la pieza generada con la base sobre el borde cercano de la
+	## huella y el resto como altura decorativa (docs/22 §6). En espacio
+	## (u,v) vía draw_set_transform: rot -90° para muros verticales.
+	var length := _long()
+	var width := _short()
+	var hl := length * 0.5
+	var hw := width * 0.5
+	# Sombra de contacto suave (rectangulo con esquinas redondeadas no;
+	# poligono desplazado, como en la version procedural).
+	draw_colored_polygon(
+		_poly([
+			Vector2(-hl + 4.0, -hw + 3.0), Vector2(hl + 4.0, -hw + 3.0),
+			Vector2(hl + 11.0, hw + 9.0), Vector2(-hl + 11.0, hw + 9.0),
+		]),
+		Color(0.05, 0.05, 0.05, 0.3)
+	)
+	var rot := 0.0
+	if not _is_horizontal():
+		rot = PI * 0.5 if flip_visual_rotation else -PI * 0.5
+	draw_set_transform(footprint.get_center(), rot, Vector2.ONE)
+	if tile_visual:
+		var count := maxi(int(ceil(length / maxf(visual_height, 1.0))), 1)
+		var seg_w := length / float(count)
+		for i in range(count):
+			var u0 := -hl + seg_w * float(i)
+			draw_texture_rect(
+				_visual_texture,
+				Rect2(u0, hw - visual_height, seg_w + 2.0, visual_height),
+				false
+			)
+	else:
+		draw_texture_rect(
+			_visual_texture,
+			Rect2(-visual_width * 0.5, hw - visual_height,
+				visual_width, visual_height),
+			false
+		)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

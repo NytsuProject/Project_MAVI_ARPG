@@ -40,3 +40,9 @@
 | `scenes/environment/obstacles/visual_obstacle.tscn` | Escena del obstáculo visible reutilizable |
 | `tests/test_visual_obstacles.gd` | Test de correspondencia visual/física de obstáculos |
 | `tests/test_visual_obstacles.tscn` | Escena del test de obstáculos |
+| `docs/22_DIRECCION_ARTISTICA.md` | Dirección artística por generación de imágenes (paleta, materiales, capas, producción ART-01…06) |
+| `assets/manifests/ASSET_MANIFEST.md` | Registro de assets generados (origen, prompt, dimensiones, estado) |
+| `assets/art/` | Arte generado e integrado: referencia, suelos, fondo y arquitectura (ver ASSET_MANIFEST) |
+| `tools/art_prep.py` | Postproceso de assets: chroma-key a transparencia y lienzos normalizados |
+| `scripts/visuals/environment/prop_sprite.gd` | Prop decorativo con textura generada y origen en la base (orden por Y) |
+| `scenes/environment/prop_sprite.tscn` | Escena reutilizable del prop decorativo |
