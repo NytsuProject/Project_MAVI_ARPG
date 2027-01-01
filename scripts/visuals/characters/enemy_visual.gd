@@ -27,6 +27,12 @@ const BRUTE_IDLE: Texture2D = preload(
 const BRUTE_ATTACK: Texture2D = preload(
 	"res://assets/art/characters/enemies/salt_brute/salt_brute_attack.png"
 )
+const TEX_HIT_SPARK: Texture2D = preload(
+	"res://assets/art/vfx/hit_spark.png"
+)
+const TEX_SALT_BURST: Texture2D = preload(
+	"res://assets/art/vfx/salt_burst.png"
+)
 const BRUTE_DEAD: Texture2D = preload(
 	"res://assets/art/characters/enemies/salt_brute/salt_brute_dead.png"
 )
@@ -39,6 +45,8 @@ var _walk_phase: float = 0.0
 var _elapsed: float = 0.0
 var _font: Font = null
 var _bar_top: float = -58.0
+var _last_hp: float = -1.0
+var _death_burst_done: bool = false
 
 
 func _ready() -> void:
@@ -48,9 +56,45 @@ func _ready() -> void:
 		_enemy.health.health_changed.connect(_on_health_changed)
 
 
-func _on_health_changed(_current: float, _maximum: float) -> void:
+func _on_health_changed(current: float, _maximum: float) -> void:
 	_flash = 0.12
+	if _last_hp >= 0.0 and current < _last_hp:
+		_spawn_burst(TEX_HIT_SPARK, 14, 0.35, 1.0, 0.12, 0.22)
+	_last_hp = current
 	queue_redraw()
+
+
+## Estalla particulas con una textura generada en la posicion del
+## enemigo (hijo de `Actors`, sin rotacion heredada). Uso puntual por
+## impacto/muerte, nunca por frame.
+func _spawn_burst(tex: Texture2D, amount: int, lifetime: float,
+		speed_mult: float, scale_min: float, scale_max: float) -> void:
+	if _enemy == null:
+		return
+	var host: Node = _enemy.get_parent()
+	if host == null:
+		return
+	var particles := CPUParticles2D.new()
+	particles.texture = tex
+	particles.amount = amount
+	particles.lifetime = lifetime
+	particles.one_shot = true
+	particles.explosiveness = 1.0
+	particles.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+	particles.emission_sphere_radius = 6.0
+	particles.direction = Vector2(0, -1)
+	particles.spread = 180.0
+	particles.initial_velocity_min = 50.0 * speed_mult
+	particles.initial_velocity_max = 130.0 * speed_mult
+	particles.gravity = Vector2(0, 240)
+	particles.damping_min = 40.0
+	particles.damping_max = 90.0
+	particles.scale_amount_min = scale_min
+	particles.scale_amount_max = scale_max
+	host.add_child(particles)
+	particles.global_position = _enemy.global_position + Vector2(0, -18)
+	particles.emitting = true
+	particles.finished.connect(particles.queue_free)
 
 
 func _process(delta: float) -> void:
@@ -114,10 +158,14 @@ func _update_sprite() -> void:
 	match _enemy.state:
 		EnemyController.State.DEAD:
 			anim = "dead"
+			if not _death_burst_done:
+				_death_burst_done = true
+				_spawn_burst(TEX_SALT_BURST, 22, 0.7, 1.5, 0.18, 0.3)
 		EnemyController.State.ATTACK:
 			anim = "attack"
 		_:
 			anim = "idle"
+			_death_burst_done = false
 	if _sprite.animation != anim:
 		_sprite.play(anim)
 	elif not _sprite.is_playing():

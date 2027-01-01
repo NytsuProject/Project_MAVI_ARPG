@@ -25,6 +25,9 @@ const TEX_WET: Texture2D = preload(
 const TEX_SALT: Texture2D = preload(
 	"res://assets/art/environment/floors/floor_salt.png"
 )
+const TEX_RITUAL: Texture2D = preload(
+	"res://assets/art/vfx/ritual_circle.png"
+)
 
 @export var arena_rect: Rect2 = Rect2(-576, -316, 1152, 632)
 @export var spawn_position: Vector2 = Vector2(-350, 0)
@@ -62,6 +65,9 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# (3) Velo de sal sobre la arena completa (borde = perimetro).
 	draw_texture_rect(TEX_SALT, arena_rect, false, Color(1, 1, 1, 0.25))
-	# (4) Marcador funcional del refugio (punto de reaparicion).
-	draw_arc(spawn_position, 34.0, 0.0, TAU, 40, Color(0.5, 0.85, 0.75, 0.75), 3.0)
-	draw_arc(spawn_position, 12.0, 0.0, TAU, 24, Color(0.5, 0.85, 0.75, 0.45), 2.0)
+	# (4) Circulo ritual generado en el refugio (elipse de suelo).
+	draw_texture_rect(
+		TEX_RITUAL,
+		Rect2(spawn_position - Vector2(60, 36), Vector2(120, 72)),
+		false, Color(1, 1, 1, 0.9)
+	)

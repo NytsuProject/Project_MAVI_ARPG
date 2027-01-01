@@ -31,6 +31,9 @@ const TEX_HURT: Texture2D = preload(
 const TEX_DEAD: Texture2D = preload(
 	"res://assets/art/characters/custodian/custodian_dead.png"
 )
+const TEX_GUARD_WAVE: Texture2D = preload(
+	"res://assets/art/vfx/guard_wave.png"
+)
 
 const CANVAS_SIZE := Vector2(640, 512)
 const FEET_Y := 482.0
@@ -41,6 +44,8 @@ var _sprite: AnimatedSprite2D = null
 var _walk_phase: float = 0.0
 var _time: float = 0.0
 var _afterimage_timer: float = 0.0
+var _last_guard_v: float = -1.0
+var _guard_wave_cd: float = 0.0
 
 
 func _ready() -> void:
@@ -106,11 +111,40 @@ func _process(delta: float) -> void:
 		_sprite.modulate = Color(1, 1, 1).lerp(
 			Color(1.5, 0.65, 0.55), hurt_t * 0.8
 		)
+	_guard_wave_cd = maxf(_guard_wave_cd - delta, 0.0)
+	var guard_v := _player.get_guard_value()
+	if _last_guard_v < 0.0:
+		_last_guard_v = guard_v
+	elif alive and guard_v > _last_guard_v + 0.5 and _guard_wave_cd <= 0.0:
+		_guard_wave_cd = 0.3
+		_spawn_guard_wave()
+	_last_guard_v = guard_v
 	if _sprite.animation != anim:
 		_sprite.play(anim)
 	elif not _sprite.is_playing():
 		_sprite.play(anim)
 	queue_redraw()
+
+
+## Onda expansiva al ganar Guardia (textura generada), con cooldown
+## propio para no saturar el combate.
+func _spawn_guard_wave() -> void:
+	var host: Node = get_parent().get_parent()
+	if host == null:
+		host = get_parent()
+	if host == null or not (host is Node2D):
+		return
+	var wave := Sprite2D.new()
+	wave.texture = TEX_GUARD_WAVE
+	wave.modulate = Color(0.8, 1.0, 0.98, 0.85)
+	wave.scale = Vector2(0.14, 0.14)
+	host.add_child(wave)
+	wave.global_position = _player.global_position + Vector2(0, -8)
+	var tween := wave.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(wave, "scale", Vector2(0.27, 0.27), 0.35)
+	tween.tween_property(wave, "modulate:a", 0.0, 0.35)
+	tween.chain().tween_callback(wave.queue_free)
 
 
 func _spawn_afterimage(delta: float) -> void:
