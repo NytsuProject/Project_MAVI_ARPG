@@ -19,6 +19,8 @@ var _patches: Array = []  # [{pos, radius, color}]
 var _crusts: Array = []  # [PackedVector2Array]
 var _cracks: Array = []  # [PackedVector2Array]
 var _stones: Array = []  # [PackedVector2Array]
+var _pools: Array = []  # elipses de salmuera (planas, no colisionables)
+var _rings: Array = []  # {center, radius, start, span} motivos de ruina
 
 
 func _ready() -> void:
@@ -47,6 +49,30 @@ func _build_details() -> void:
 		_cracks.append(_crack_polyline(rng))
 	for i in range(36):
 		_stones.append(_small_polygon(rng, 9.0))
+	# Charcos de salmuera: tinte plano turquesa oscuro (decoracion
+	# no colisionable; se lee como suelo humedo, no como obstaculo).
+	for i in range(5):
+		_pools.append(_pool_polygon(rng))
+	# Anillos de ruina rotos: motivos circulares planos de piedra clara.
+	for i in range(3):
+		_rings.append({
+			"center": _random_in_arena(rng),
+			"radius": rng.randf_range(30.0, 52.0),
+			"start": rng.randf_range(0.0, TAU),
+			"span": rng.randf_range(2.2, 4.4),
+		})
+
+
+func _pool_polygon(rng: RandomNumberGenerator) -> PackedVector2Array:
+	var center := _random_in_arena(rng)
+	var rx := rng.randf_range(26.0, 54.0)
+	var ry := rx * rng.randf_range(0.35, 0.55)
+	var points := PackedVector2Array()
+	for i in range(14):
+		var angle := TAU * float(i) / 14.0
+		var wobble := rng.randf_range(0.8, 1.15)
+		points.append(center + Vector2(cos(angle) * rx, sin(angle) * ry) * wobble)
+	return points
 
 
 func _random_in_arena(rng: RandomNumberGenerator) -> Vector2:
@@ -94,6 +120,15 @@ func _draw() -> void:
 		draw_polyline(outline, Color(0.12, 0.13, 0.14, 0.9), 1.5)
 	for line in _cracks:
 		draw_polyline(line, Color(0.07, 0.08, 0.08, 0.85), 2.0)
+	for pool in _pools:
+		draw_colored_polygon(pool, Color(0.16, 0.3, 0.32, 0.45))
+	for ring in _rings:
+		var entry: Dictionary = ring
+		draw_arc(
+			entry["center"], float(entry["radius"]), float(entry["start"]),
+			float(entry["start"]) + float(entry["span"]), 36,
+			Color(0.62, 0.6, 0.53, 0.55), 4.0
+		)
 	draw_rect(arena_rect, Color(0.45, 0.4, 0.3), false, 10.0)
 	# Refugio: anillo del punto de reaparicion (checkpoint provisional).
 	draw_arc(spawn_position, 34.0, 0.0, TAU, 40, Color(0.5, 0.8, 0.7, 0.8), 3.0)

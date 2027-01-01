@@ -12,9 +12,12 @@ extends Node2D
 var _enemy: EnemyController = null
 var _flash: float = 0.0
 var _walk_phase: float = 0.0
+var _elapsed: float = 0.0
+var _font: Font = null
 
 
 func _ready() -> void:
+	_font = ThemeDB.fallback_font
 	_enemy = get_parent() as EnemyController
 	if _enemy != null and _enemy.health != null:
 		_enemy.health.health_changed.connect(_on_health_changed)
@@ -30,6 +33,7 @@ func _process(delta: float) -> void:
 		return
 	if _flash > 0.0:
 		_flash = maxf(_flash - delta, 0.0)
+	_elapsed += delta
 	_walk_phase += _enemy.velocity.length() * delta * 0.06
 	queue_redraw()
 
@@ -84,9 +88,19 @@ func _draw_telegraph() -> void:
 	draw_polyline(outline, Color(0.98, 0.5, 0.38, 0.95), 2.0)
 
 
-## Cuerpo provisional por defecto (las subclases por rol lo sustituyen en
-## la pasada de arte; ver harasser_visual.gd / brute_visual.gd).
+## Cuerpo segun rol: Hostigador estrecho (HarasserDrawing) vs Bruto
+## pesado (BruteDrawing); el jefe aun no existe en la zona.
 func _draw_body() -> void:
+	match str(_enemy.def.get("role", "")):
+		"brute":
+			BruteDrawing.draw_body(self)
+		"boss":
+			_draw_body_circle()
+		_:
+			HarasserDrawing.draw_body(self)
+
+
+func _draw_body_circle() -> void:
 	var radius := float(_enemy.def.get("radius", 14.0))
 	draw_circle(Vector2.ZERO, radius, body_color())
 	var tip := _enemy.facing_dir * radius * 1.5
@@ -100,10 +114,31 @@ func _draw_body() -> void:
 func _draw_bars() -> void:
 	var health := _enemy.health
 	var radius := float(_enemy.def.get("radius", 14.0))
+	# Barras diferenciadas por rol (docs/21 §6.5): Bruto/jefe con
+	# marco de bronce, barra mas ancha y nombre; Hostigador minima.
+	var role := str(_enemy.def.get("role", ""))
+	var tier := 1.0
+	var frame := false
+	if role == "brute":
+		tier = 1.3
+		frame = true
+	elif role == "boss":
+		tier = 1.7
+		frame = true
+	var bar_w := radius * 2.0 * tier
 	if _enemy.state != EnemyController.State.DEAD \
 			and health.current_hp < health.max_hp:
+		var bar_pos := Vector2(-bar_w * 0.5, -radius - 13.0)
+		if frame:
+			draw_rect(Rect2(bar_pos - Vector2(2, 2), Vector2(bar_w + 4.0, 9.0)),
+				Color(0.72, 0.55, 0.3, 0.9), false, 1.5)
+			if _font != null:
+				var label_text := str(_enemy.def.get("name", role.to_upper()))
+				if label_text != "":
+					draw_string(_font, bar_pos + Vector2(0, -5), label_text,
+						HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.9, 0.8, 0.6))
 		_draw_bar(
-			Vector2(-radius, -radius - 13.0), radius * 2.0, 5.0,
+			bar_pos, bar_w, 5.0,
 			health.current_hp / maxf(health.max_hp, 1.0), Color(0.35, 0.8, 0.4)
 		)
 	var threshold := float(_enemy.def.get("stagger_threshold", 0.0))
