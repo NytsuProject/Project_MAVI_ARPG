@@ -31,6 +31,9 @@ func _ready() -> void:
 		player.player_died.connect(_on_player_died)
 		if player.skill_controller != null:
 			player.skill_controller.guard_changed.connect(_on_guard_changed_for_probe)
+		player.dodge_performed.connect(_on_dodge_for_probe)
+		if player.health != null:
+			player.health.health_changed.connect(_on_hp_for_probe)
 	if hud != null and hud.has_method("bind"):
 		hud.call("bind", player)
 	if probe_label != null:
@@ -141,3 +144,12 @@ func _on_guard_changed_for_probe(value: float, _maximum: float) -> void:
 	# real que el combate genera Guardia de verdad.
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("window.__nacarGuard = %f;" % value)
+
+
+func _on_dodge_for_probe() -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.__nacarDodges = (window.__nacarDodges || 0) + 1;")
+
+func _on_hp_for_probe(current_hp: float, _maximum_hp: float) -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.__nacarPlayerHp = %f;" % current_hp)

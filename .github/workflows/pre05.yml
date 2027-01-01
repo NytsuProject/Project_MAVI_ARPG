@@ -38,6 +38,7 @@ jobs:
     name: "2-3) Godot 4.8: tests + export web"
     permissions:
       pull-requests: write
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     needs: validate-data
@@ -184,6 +185,19 @@ jobs:
           du -sh build
           echo "Artefactos del export OK"
 
+      - name: Publicar zip de playtest como Release (prerelease)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd build && zip -q -r ../nacar-vs01-playtest.zip . && cd ..
+          TAG="vs01-playtest-${{ github.run_id }}"
+          gh release create "$TAG" nacar-vs01-playtest.zip \
+            --title "NÁCAR VS-01 - playtest (run ${{ github.run_id }})" \
+            --notes "Build web single-thread de la vertical slice VS-01 (commit ${{ github.sha }}). Descarga el zip, descomprimelo y sirve la carpeta por HTTP (nunca file://): python3 -m http.server 8000 y abre http://localhost:8000. Controles: WASD mover, ratón apuntar, clic izquierdo básico, Q Estocada, Shift esquiva." \
+            --prerelease
+          echo "Release de playtest publicada: $TAG"
+
       - uses: actions/upload-artifact@v4
         with:
           name: web-export
@@ -262,3 +276,51 @@ jobs:
             /tmp/nacar-browser-probe/report.txt
           if-no-files-found: ignore
           retention-days: 14
+
+  # Publicacion permanente en GitHub Pages (docs/20_PUBLICACION_WEB.md).
+  # SOLO desde main y SOLO tras pasar las tres validaciones anteriores:
+  # las PRs y el resto de ramas ejecutan el pipeline completo pero este
+  # job queda en skipped (condicion if + needs). Reutiliza el MISMO
+  # artefacto web-export que ya descargo localmente quien lo necesite y
+  # que el job de navegador valido: lo publicado es lo probado.
+  deploy-pages:
+    name: "5) Deploy GitHub Pages (solo main)"
+    needs: [validate-data, godot, browser]
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-export
+          path: site
+
+      - name: Comprobar contenido publicable (index.html en la raiz)
+        run: |
+          set -euo pipefail
+          for f in index.html index.js index.wasm index.pck; do
+            test -s "site/$f" || { echo "ERROR: falta site/$f en el artefacto web-export"; exit 1; }
+          done
+          ls -lh site | head -20
+          echo "Contenido de Pages OK (raiz del artefacto = raiz del sitio)"
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
