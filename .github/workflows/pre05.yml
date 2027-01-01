@@ -83,6 +83,13 @@ jobs:
           grep -qE '^4\.8\.stable' /tmp/godot-version.txt
           echo "GODOT_BIN=$GODOT" >> "$GITHUB_ENV"
 
+      - name: Preparar kit isométrico procesado para MAP-02A
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check pillow numpy
+          python3 tools/iso_kit_prep.py
+          python3 tools/iso_tilesets.py
+
       - name: Importacion headless del proyecto
         run: |
           set -euo pipefail
@@ -146,10 +153,15 @@ jobs:
           set -euo pipefail
           timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_hud_layout.tscn
 
-      - name: Tests MAP-01 sala demo iso (escena)
+      - name: Tests MAP-01 sala demo iso (escena alternativa)
         run: |
           set -euo pipefail
           timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_iso_demo.tscn
+
+      - name: Tests MAP-02A Las Salinas de Lumbre (escena principal)
+        run: |
+          set -euo pipefail
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_salinas_lumbre.tscn
 
       - name: Diagnostico de tests en el PR (solo si algo falla)
         if: failure()
