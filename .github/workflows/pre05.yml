@@ -36,6 +36,8 @@ jobs:
 
   godot:
     name: "2-3) Godot 4.8: tests + export web"
+    permissions:
+      pull-requests: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     needs: validate-data
@@ -96,6 +98,75 @@ jobs:
         run: |
           set -euo pipefail
           timeout 120 "$GODOT_BIN" --headless --path . res://tests/movement_test.tscn
+
+      - name: Tests VS-01 salud (headless)
+        run: |
+          set -euo pipefail
+          timeout 120 "$GODOT_BIN" --headless --path . -s tests/test_health_component.gd
+
+      - name: Tests VS-01 cooldowns (headless)
+        run: |
+          set -euo pipefail
+          timeout 120 "$GODOT_BIN" --headless --path . -s tests/test_cooldown_controller.gd
+
+      - name: Tests VS-01 geometria (headless)
+        run: |
+          set -euo pipefail
+          timeout 120 "$GODOT_BIN" --headless --path . -s tests/test_combat_geometry.gd
+
+      - name: Tests VS-01 contexto de dano (headless)
+        run: |
+          set -euo pipefail
+          timeout 120 "$GODOT_BIN" --headless --path . -s tests/test_damage_context.gd
+
+      - name: Tests VS-01 Guardia (headless)
+        run: |
+          set -euo pipefail
+          timeout 120 "$GODOT_BIN" --headless --path . -s tests/test_guard_resource.gd
+
+      - name: Tests VS-01 integracion de habilidades (headless)
+        run: |
+          set -euo pipefail
+          timeout 120 "$GODOT_BIN" --headless --path . -s tests/test_skill_combat.gd
+
+
+      - name: Tests VS-01 FSM enemiga y reaparicion (escena de la zona)
+        run: |
+          set -euo pipefail
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_enemy_fsm.tscn
+
+      - name: Diagnostico de tests en el PR (solo si algo falla)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set +e
+          OUT=/tmp/test-diagnostico.txt
+          : > "$OUT"
+          for t in test_health_component test_cooldown_controller test_combat_geometry test_damage_context test_guard_resource test_skill_combat; do
+            echo "===== $t =====" >> "$OUT"
+            timeout 120 "$GODOT_BIN" --headless --path . -s tests/$t.gd >> "$OUT" 2>&1
+            echo "exit=$?" >> "$OUT"
+          done
+          echo "===== test_enemy_fsm (escena) =====" >> "$OUT"
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_enemy_fsm.tscn >> "$OUT" 2>&1
+          echo "exit=$?" >> "$OUT"
+          python3 - << 'PYEOF'
+          import json, os, subprocess, pathlib
+          texto = pathlib.Path("/tmp/test-diagnostico.txt").read_text(errors="replace")
+          cuerpo = "## Diagnostico de tests VS-01 (corrida %s)\n\n```\n%s\n```" % (
+              os.environ.get("GITHUB_RUN_ID", "?"), texto[-12000:])
+          pathlib.Path("/tmp/comentario.json").write_text(
+              json.dumps({"body": cuerpo}))
+          subprocess.run(["gh", "api", "-X", "POST",
+              "repos/%s/issues/%s/comments" % (
+                  os.environ["GITHUB_REPOSITORY"],
+                  os.environ.get("PR_NUMBER", "")),
+              "--input", "/tmp/comentario.json"], check=False)
+          print("diagnostico publicado")
+          PYEOF
+          true
 
       - name: Export web single-thread (preset Web)
         run: |

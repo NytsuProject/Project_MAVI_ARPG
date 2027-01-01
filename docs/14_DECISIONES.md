@@ -16,6 +16,7 @@
 | D-08 | Barra de habilidades: **máximo 5 espacios activos, no obligatorios**. La definitiva ocupa uno de esos espacios si se equipa; no hay ranura de definitiva independiente | Instrucción (resuelve CR-04) |
 | D-09 | Estructura documental en raíz: `AGENTS.md`, `PROMPT_MAESTRO.md`, `docs/`, `schemas/`, `skills/`, `templates/`. Skills canónicas en `skills/` y descubribles también vía `.agents/skills/` (enlace simbólico) | Instrucción CR-01 |
 | D-10 | El `DamageResolver` (PRE-04) **no incluye Ward**. Ward queda en propuesta (`16_ECO_Y_WARD.md`), no en el modelo de daño v1 | Instrucción PRE-04 |
+| D-12 | Separación VS-01/VS-02 de la Vertical Slice: VS-01 = básico + Estocada + núcleo reutilizable; VS-02 = Barrido, Muro Andante, especialización y conductos. Las interfaces cono/dash quedan preparadas en VS-01 sin implementar esas habilidades | Aclaración de implementación VS-01 (docs/19 §12) |
 | D-11 | Ninguno de Eco ni Ward se implementa en esta etapa; Eco se propone en `16_ECO_Y_WARD.md` | Instrucción §5 |
 
 ## Decisiones base previas confirmadas (se mantienen)
