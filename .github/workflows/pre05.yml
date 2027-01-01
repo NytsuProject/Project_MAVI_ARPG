@@ -136,6 +136,11 @@ jobs:
           set -euo pipefail
           timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_enemy_fsm.tscn
 
+      - name: Tests estabilizacion obstaculos visibles (escena)
+        run: |
+          set -euo pipefail
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_visual_obstacles.tscn
+
       - name: Diagnostico de tests en el PR (solo si algo falla)
         if: failure()
         env:
@@ -152,6 +157,9 @@ jobs:
           done
           echo "===== test_enemy_fsm (escena) =====" >> "$OUT"
           timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_enemy_fsm.tscn >> "$OUT" 2>&1
+          echo "exit=$?" >> "$OUT"
+          echo "===== test_visual_obstacles (escena) =====" >> "$OUT"
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_visual_obstacles.tscn >> "$OUT" 2>&1
           echo "exit=$?" >> "$OUT"
           python3 - << 'PYEOF'
           import json, os, subprocess, pathlib

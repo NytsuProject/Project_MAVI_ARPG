@@ -1,19 +1,11 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/zones/combat_test_zone.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/actors/player/player.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/gameplay/combat/combat_hud.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/visuals/environment/floor.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/visuals/debug_overlay.gd" id="5"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape_wall_h"]
-size = Vector2(1176, 24)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape_wall_v"]
-size = Vector2(24, 656)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape_block"]
-size = Vector2(130, 64)
+[ext_resource type="PackedScene" path="res://scenes/environment/obstacles/visual_obstacle.tscn" id="6"]
 
 [node name="CombatTest" type="Node2D"]
 script = ExtResource("1")
@@ -24,35 +16,35 @@ script = ExtResource("4")
 [node name="Actors" type="Node2D" parent="."]
 y_sort_enabled = true
 
-[node name="Bounds" type="StaticBody2D" parent="Actors"]
-
-[node name="Top" type="CollisionShape2D" parent="Actors/Bounds"]
-position = Vector2(0, -328)
-shape = SubResource("RectangleShape_wall_h")
-
-[node name="Bottom" type="CollisionShape2D" parent="Actors/Bounds"]
-position = Vector2(0, 328)
-shape = SubResource("RectangleShape_wall_h")
-
-[node name="Left" type="CollisionShape2D" parent="Actors/Bounds"]
-position = Vector2(-588, 0)
-shape = SubResource("RectangleShape_wall_v")
-
-[node name="Right" type="CollisionShape2D" parent="Actors/Bounds"]
-position = Vector2(588, 0)
-shape = SubResource("RectangleShape_wall_v")
-
-[node name="BlockNorth" type="StaticBody2D" parent="Actors"]
+[node name="BlockNorth" parent="Actors" instance=ExtResource("6")]
 position = Vector2(30, -150)
+footprint = Rect2(-65, -32, 130, 64)
+seed_value = 101
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Actors/BlockNorth"]
-shape = SubResource("RectangleShape_block")
-
-[node name="BlockSouth" type="StaticBody2D" parent="Actors"]
+[node name="BlockSouth" parent="Actors" instance=ExtResource("6")]
 position = Vector2(-30, 160)
+footprint = Rect2(-65, -32, 130, 64)
+seed_value = 202
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Actors/BlockSouth"]
-shape = SubResource("RectangleShape_block")
+[node name="WallTop" parent="Actors" instance=ExtResource("6")]
+position = Vector2(0, -328)
+footprint = Rect2(-588, -12, 1176, 24)
+seed_value = 301
+
+[node name="WallBottom" parent="Actors" instance=ExtResource("6")]
+position = Vector2(0, 328)
+footprint = Rect2(-588, -12, 1176, 24)
+seed_value = 302
+
+[node name="WallLeft" parent="Actors" instance=ExtResource("6")]
+position = Vector2(-588, 0)
+footprint = Rect2(-12, -328, 24, 656)
+seed_value = 303
+
+[node name="WallRight" parent="Actors" instance=ExtResource("6")]
+position = Vector2(588, 0)
+footprint = Rect2(-12, -328, 24, 656)
+seed_value = 304
 
 [node name="Player" parent="Actors" instance=ExtResource("2")]
 position = Vector2(-350, 0)
