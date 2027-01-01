@@ -356,6 +356,22 @@ jobs:
           cat /tmp/nacar-demo-probe/report.txt 2>/dev/null || true
           exit $probe_exit
 
+      - name: Publicar diagnostico de la sala demo como comentario en el PR
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "## Diagnostico browser_probe sala demo MAP-01 (run ${{ github.run_id }})"
+            echo "'build-demo/':"
+            ls -lh build-demo 2>/dev/null | head -20
+            echo 'report.txt:'
+            cat /tmp/nacar-demo-probe/report.txt 2>/dev/null || echo "(sin report.txt: la sonda no llego a escribir)"
+            echo 'http-demo.log (cola):'
+            tail -5 /tmp/http-demo.log 2>/dev/null || true
+          } > /tmp/pr-diag-demo.md
+          gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body-file /tmp/pr-diag-demo.md || true
+
       - name: Subir capturas de la sala demo
         if: always()
         uses: actions/upload-artifact@v4
