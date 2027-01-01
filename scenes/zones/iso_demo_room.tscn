@@ -15,7 +15,7 @@ script = ExtResource("2")
 y_sort_enabled = true
 
 [node name="Player" parent="Actors" instance=ExtResource("3")]
-position = Vector2(-192, 20)
+position = Vector2(-256, 116)
 
 [node name="ProbeLayer" type="CanvasLayer" parent="."]
 

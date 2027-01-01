@@ -91,9 +91,9 @@ func _run() -> void:
 	_expect_true("hay exactamente un jugador en grupo",
 		get_tree().get_nodes_in_group("player").size() == 1)
 	var player := zone.get_node("Actors/Player") as Node2D
-	_expect_true("el jugador nace en la celda (1,3)",
+	_expect_true("el jugador nace en la celda (2,5)",
 		player != null
-		and player.position.distance_to(Builder.cell_center(1, 3)) < 1.0)
+		and player.position.distance_to(Builder.cell_center(2, 5)) < 1.0)
 	_expect_true("2 Hostigadores y 1 Bruto vivos al inicio",
 		int(zone.call("alive_enemy_count")) == 3)
 

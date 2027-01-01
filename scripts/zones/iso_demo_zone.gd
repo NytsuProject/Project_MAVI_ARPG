@@ -14,7 +14,7 @@ const HOSTIGADOR_DEMO: PackedScene = preload(
 const BRUTO_DEMO: PackedScene = preload(
 	"res://scenes/actors/enemies/bruto_salitre.tscn")
 
-const PLAYER_CELL := Vector2i(1, 3)
+const PLAYER_CELL := Vector2i(2, 5)
 
 
 func _ready() -> void:

@@ -220,12 +220,15 @@ La carpeta fuente NO se modifica; las salidas viven en
   muros traseros abrazando la arista, cajas por su huella y
   retención invisible del borde frontal (plataforma abierta a
   cámara, sin muro sur visible).
-- Jugable con el combate intacto: Custodio en (1,3); dos
+- Jugable con el combate intacto: Custodio en (2,5); dos
   Hostigadores en (8,2) y (9,4) y Bruto en (10,1) — misma
-  composicion que la arena clasica, con el eje este despejado
-  (la sonda de navegador combate hacia el este: con la sala
-  8×6 y un solo Hostigador la Estocada no alcanzaba objetivo
-  tras la esquiva, verificado en CI). Profundidad por y-sort
+  composicion que la arena clasica. El spawn al suroeste es
+  deliberado: la sonda de navegador combate hacia el este
+  (alcance de Estocada 92 px) y la diagonal del muro NE deja
+  ~700 px de eje este desde (2,5); con el spawn en (1,3) el
+  jugador terminaba contra el muro NE y la Estocada no
+  alcanzaba a nadie (verificado en CI, corridas de PR #10).
+  Profundidad por y-sort
   dentro de `Actors` (suelos a z=-10); los sprites de muro se
   anclan por la costura de la esquina para que la fila de
   profundidad coincida con la celda lógica.
