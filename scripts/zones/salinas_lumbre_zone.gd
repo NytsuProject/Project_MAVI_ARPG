@@ -28,7 +28,7 @@ func _ready() -> void:
 func _spawn_enemies() -> void:
 	var specs: Array[Dictionary] = [
 		{"scene": HOSTIGADOR_SCENE, "id": "hostigador_sal",
-			"cell": Vector2i(8, 15)},
+			"cell": Vector2i(9, 12)},
 		{"scene": HOSTIGADOR_SCENE, "id": "hostigador_sal",
 			"cell": Vector2i(10, 14)},
 		{"scene": BRUTO_SCENE, "id": "bruto_salitre",
