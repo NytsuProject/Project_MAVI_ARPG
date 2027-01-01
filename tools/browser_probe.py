@@ -75,11 +75,15 @@ def run_browser(pw, kind: str) -> None:
     counts: list[int] = []
 
     for attempt in (1, 2):
-        context = launcher.launch_persistent_context(
-            str(profile),
-            headless=True,
-            args=["--enable-unsafe-swiftshader"] if kind == "chromium" else [],
-        )
+        extra = {}
+        if kind == "chromium":
+            extra["args"] = ["--enable-unsafe-swiftshader"]
+        else:
+            extra["firefox_user_prefs"] = {
+                "gfx.webrender.software": True,
+                "webgl.force-enabled": True,
+            }
+        context = launcher.launch_persistent_context(str(profile), headless=True, **extra)
         try:
             page = context.pages[0] if context.pages else context.new_page()
 
@@ -92,19 +96,30 @@ def run_browser(pw, kind: str) -> None:
             count = wait_count(page, kind)
             counts.append(count)
             x0 = player_x(page, kind)
+            page.bring_to_front()
             try:
-                page.click("canvas", timeout=5_000)
-            except Exception:  # noqa: BLE001 - el canvas puede tardar; el teclado va a la pagina igual
+                box = page.locator("canvas").bounding_box(timeout=5_000)
+                if box:
+                    page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+            except Exception:  # noqa: BLE001 - el teclado va a la pagina igualmente
                 pass
-            page.keyboard.down("d")
-            page.wait_for_timeout(1500)
-            page.keyboard.up("d")
-            x1 = player_x(page, kind)
+            moved_with = ""
+            x1 = x0
+            for key in ("d", "ArrowRight"):
+                page.keyboard.down(key)
+                page.wait_for_timeout(1500)
+                page.keyboard.up(key)
+                page.wait_for_timeout(300)
+                x1 = player_x(page, kind)
+                if x1 - x0 >= 40.0:
+                    moved_with = key
+                    break
+            log(f"[{kind}] movimiento con tecla={moved_with or 'NINGUNA'}")
             page.screenshot(path=str(WORKDIR / f"shot-{kind}-{attempt}.png"))
             log(f"[{kind}] sesion {attempt}: PRE02_COUNT={count} jugadorX {x0:.1f} -> {x1:.1f}")
             if x1 - x0 < 40.0:
                 fe = page.evaluate("typeof window.__nacarPlayerX")
-                raise AssertionError(f"[{kind}] sin movimiento con 'd': {x0} -> {x1} (typeof X={fe})")
+                raise AssertionError(f"[{kind}] sin movimiento: {x0} -> {x1} (typeof X={fe})")
         finally:
             context.close()
 

@@ -123,6 +123,9 @@ jobs:
   browser:
     name: "4) Navegador real: carga, movimiento, persistencia"
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     timeout-minutes: 30
     needs: godot
     steps:
@@ -161,6 +164,22 @@ jobs:
           echo "--- browser_probe report.txt ---"
           cat /tmp/nacar-browser-probe/report.txt 2>/dev/null || true
           exit $probe_exit
+
+      - name: Publicar diagnostico del probe como comentario en el PR
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "## Diagnostico browser_probe (PRE-05, run ${{ github.run_id }})"
+            echo "'build/':"
+            ls -lh build 2>/dev/null | head -20
+            echo 'report.txt:'
+            cat /tmp/nacar-browser-probe/report.txt 2>/dev/null || echo "(sin report.txt: el probe no llego a escribir)"
+            echo 'http.log (cola):'
+            tail -5 /tmp/http.log 2>/dev/null || true
+          } > /tmp/pr-diag.md
+          gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body-file /tmp/pr-diag.md || true
 
       - uses: actions/upload-artifact@v4
         if: always()
