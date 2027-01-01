@@ -109,9 +109,84 @@ func _collect_cells() -> void:
 			_add_boundary_edge(p + Vector2(-64, 32), p + Vector2(0, 64))
 		if not is_walkable_cell(cell.x, cell.y - 1):
 			_add_boundary_edge(p, p + Vector2(64, 32))
+	_boundary_edges = _merge_boundary_edges(_boundary_edges)
 
 func _add_boundary_edge(a: Vector2, b: Vector2) -> void:
 	_boundary_edges.append(PackedVector2Array([a, b]))
+
+
+func _merge_boundary_edges(
+		edges: Array[PackedVector2Array]) -> Array[PackedVector2Array]:
+	## Agrupa segmentos colineales y contiguos: conserva exactamente la
+	## silueta física/visual con muchas menos CollisionShape2D.
+	var groups: Dictionary = {}
+	for edge in edges:
+		if edge.size() < 2:
+			continue
+		var a: Vector2 = edge[0]
+		var b: Vector2 = edge[1]
+		var direction := (b - a).normalized()
+		if direction.x < -0.001 or (
+				absf(direction.x) <= 0.001 and direction.y < 0.0):
+			var swap := a
+			a = b
+			b = swap
+			direction = -direction
+		var normal := Vector2(-direction.y, direction.x)
+		var offset := normal.dot(a)
+		var key := "%d|%d|%d" % [
+			roundi(direction.x * 1000.0),
+			roundi(direction.y * 1000.0),
+			roundi(offset * 1000.0)
+		]
+		var bucket: Dictionary = groups.get(key, {
+			"direction": direction,
+			"normal": normal,
+			"offset": offset,
+			"intervals": []
+		})
+		var intervals: Array = bucket["intervals"]
+		var t_a := direction.dot(a)
+		var t_b := direction.dot(b)
+		intervals.append(Vector2(minf(t_a, t_b), maxf(t_a, t_b)))
+		bucket["intervals"] = intervals
+		groups[key] = bucket
+
+	var merged: Array[PackedVector2Array] = []
+	for key in groups:
+		var bucket: Dictionary = groups[key]
+		var direction: Vector2 = bucket["direction"]
+		var normal: Vector2 = bucket["normal"]
+		var offset: float = bucket["offset"]
+		var intervals: Array = bucket["intervals"]
+		intervals.sort_custom(
+			func(left: Vector2, right: Vector2) -> bool:
+				return left.x < right.x
+		)
+		var run_start := 0.0
+		var run_end := 0.0
+		var has_run := false
+		for interval in intervals:
+			var current: Vector2 = interval
+			if not has_run:
+				run_start = current.x
+				run_end = current.y
+				has_run = true
+			elif current.x <= run_end + 1.0:
+				run_end = maxf(run_end, current.y)
+			else:
+				merged.append(PackedVector2Array([
+					direction * run_start + normal * offset,
+					direction * run_end + normal * offset
+				]))
+				run_start = current.x
+				run_end = current.y
+		if has_run:
+			merged.append(PackedVector2Array([
+				direction * run_start + normal * offset,
+				direction * run_end + normal * offset
+			]))
+	return merged
 
 func _build_outer_boundary() -> void:
 	for edge in _boundary_edges:
@@ -152,8 +227,8 @@ func _draw() -> void:
 		var column := index % 3
 		var row := int(floor(float(index) / 3.0))
 		var region := Rect2(float(column * 128), float(row * 64), 128.0, 64.0)
-		var sprite_center := cell_west(cell.x, cell.y)
-		var destination := Rect2(sprite_center - Vector2(64, 32), Vector2(128, 64))
+		var tile_center := cell_center(cell.x, cell.y)
+		var destination := Rect2(tile_center - Vector2(64, 32), Vector2(128, 64))
 		draw_texture_rect_region(sheet, destination, region)
 	# Anillo ritual pintado sobre el suelo, detrás del altar.
 	var ring_center := cell_center(15, 4) + Vector2(0.0, 28.0)
