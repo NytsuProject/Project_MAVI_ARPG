@@ -3,9 +3,9 @@ extends "res://scripts/zones/combat_test_zone.gd"
 ## y reaparición VS-01; solo cambia escenario y ubicaciones.
 
 const Builder = preload("res://scripts/maps/salinas_lumbre_builder.gd")
-const HOSTIGADOR_SCENE: PackedScene = preload(
+const SALINAS_HOSTIGADOR_SCENE: PackedScene = preload(
 	"res://scenes/actors/enemies/hostigador_sal.tscn")
-const BRUTO_SCENE: PackedScene = preload(
+const SALINAS_BRUTO_SCENE: PackedScene = preload(
 	"res://scenes/actors/enemies/bruto_salitre.tscn")
 
 const PLAYER_CELL := Vector2i(5, 16)
@@ -27,11 +27,11 @@ func _ready() -> void:
 
 func _spawn_enemies() -> void:
 	var specs: Array[Dictionary] = [
-		{"scene": HOSTIGADOR_SCENE, "id": "hostigador_sal",
+		{"scene": SALINAS_HOSTIGADOR_SCENE, "id": "hostigador_sal",
 			"cell": Vector2i(9, 12)},
-		{"scene": HOSTIGADOR_SCENE, "id": "hostigador_sal",
+		{"scene": SALINAS_HOSTIGADOR_SCENE, "id": "hostigador_sal",
 			"cell": Vector2i(10, 14)},
-		{"scene": BRUTO_SCENE, "id": "bruto_salitre",
+		{"scene": SALINAS_BRUTO_SCENE, "id": "bruto_salitre",
 			"cell": Vector2i(14, 12)}
 	]
 	for spec in specs:
