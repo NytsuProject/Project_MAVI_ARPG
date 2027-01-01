@@ -1,0 +1,585 @@
+{
+  "catalog_version": "1.0.0",
+  "project": "NACAR",
+  "source_folder": "Recursos Graficos - Assets",
+  "primary_style_family": "sbs_phototextured_small",
+  "projection": "isometric_2_1",
+  "grid": {
+    "logical_cell_px": [
+      128,
+      64
+    ],
+    "tile_index_formula": "row * columns + column",
+    "origin": "top_left"
+  },
+  "global_rules": [
+    "Choose floor/wall/terrain material sets at room level, never per-cell random across unrelated atlas indices.",
+    "Do not use periodic modulo patterns for choosing visually distinct floor materials.",
+    "Keep Stone Soup pixel art and Town Pack urban facades separate from the SBS phototextured ruin family.",
+    "Corner_Stone source sheets are pillars, not architectural corners.",
+    "WindowB wall variants are walls with openings, not standalone window props.",
+    "Overworld Thick is elevated terrain with a side skirt, not a flat interior floor.",
+    "Use support anchors and physical footprints, not the center/full rectangle of the texture, for y-sort and collision."
+  ],
+  "atlases": [
+    {
+      "id": "floor_stone_02",
+      "path": "assets/iso/sheets/floor_stone_02.png",
+      "source": "Recursos Graficos - Assets/SBS - Isometric Floor Tiles - Small 128x64/Small 128x64/Interior/Stone/Floor_Stone_02-128x64.png",
+      "style_family": "sbs_phototextured_small",
+      "projection": "isometric_2_1",
+      "logical_cell_px": [
+        128,
+        64
+      ],
+      "source_region_px": [
+        128,
+        64
+      ],
+      "columns": 3,
+      "rows": 6,
+      "index_formula": "row * columns + column",
+      "role": "interior_floor_stone",
+      "tiles": [
+        {
+          "index": 0,
+          "column": 0,
+          "row": 0,
+          "material_id": "cool_gray_fine_stone",
+          "visual_label": "Piedra gris fria oscura de grano fino",
+          "tags": [
+            "floor",
+            "stone",
+            "cool_gray",
+            "base_candidate"
+          ],
+          "recommended_frequency": "dominant_candidate",
+          "rotation": "none"
+        },
+        {
+          "index": 1,
+          "column": 1,
+          "row": 0,
+          "material_id": "light_gray_green_stone",
+          "visual_label": "Piedra gris clara con matiz verdoso",
+          "tags": [
+            "floor",
+            "stone",
+            "cool_gray",
+            "light_variant"
+          ],
+          "recommended_frequency": "accent_only",
+          "rotation": "none"
+        },
+        {
+          "index": 2,
+          "column": 2,
+          "row": 0,
+          "material_id": "cracked_brown_gray",
+          "visual_label": "Piedra pardo-gris agrietada",
+          "tags": [
+            "floor",
+            "stone",
+            "warm_gray",
+            "cracked"
+          ],
+          "recommended_frequency": "clustered_wear",
+          "rotation": "none"
+        },
+        {
+          "index": 3,
+          "column": 0,
+          "row": 1,
+          "material_id": "mid_dark_gray_slab",
+          "visual_label": "Losa gris medio-oscura mate",
+          "tags": [
+            "floor",
+            "stone",
+            "neutral_gray",
+            "base_candidate"
+          ],
+          "recommended_frequency": "dominant_candidate",
+          "rotation": "none"
+        },
+        {
+          "index": 4,
+          "column": 1,
+          "row": 1,
+          "material_id": "moss_green_ochre",
+          "visual_label": "Piedra verdosa/amarillenta moteada",
+          "tags": [
+            "floor",
+            "stone",
+            "moss",
+            "green_ochre"
+          ],
+          "recommended_frequency": "wet_cluster",
+          "rotation": "none"
+        },
+        {
+          "index": 5,
+          "column": 2,
+          "row": 1,
+          "material_id": "near_black_stone",
+          "visual_label": "Piedra casi negra de alto contraste",
+          "tags": [
+            "floor",
+            "stone",
+            "near_black",
+            "damage"
+          ],
+          "recommended_frequency": "rare_accent",
+          "rotation": "none"
+        },
+        {
+          "index": 6,
+          "column": 0,
+          "row": 2,
+          "material_id": "orange_gray_gravel",
+          "visual_label": "Grava gris con motas anaranjadas",
+          "tags": [
+            "floor",
+            "gravel",
+            "debris",
+            "warm_speckle"
+          ],
+          "recommended_frequency": "debris_cluster",
+          "rotation": "none"
+        },
+        {
+          "index": 7,
+          "column": 1,
+          "row": 2,
+          "material_id": "brown_earth",
+          "visual_label": "Piedra/suelo marron terroso",
+          "tags": [
+            "floor",
+            "earth",
+            "brown"
+          ],
+          "recommended_frequency": "separate_zone",
+          "rotation": "none"
+        },
+        {
+          "index": 8,
+          "column": 2,
+          "row": 2,
+          "material_id": "muted_violet_slate",
+          "visual_label": "Piedra violacea",
+          "tags": [
+            "floor",
+            "stone",
+            "violet"
+          ],
+          "recommended_frequency": "separate_theme",
+          "rotation": "none"
+        },
+        {
+          "index": 9,
+          "column": 0,
+          "row": 3,
+          "material_id": "tan_granular",
+          "visual_label": "Suelo granular beige tostado",
+          "tags": [
+            "floor",
+            "sand",
+            "tan"
+          ],
+          "recommended_frequency": "transition_cluster",
+          "rotation": "none"
+        },
+        {
+          "index": 10,
+          "column": 1,
+          "row": 3,
+          "material_id": "golden_sandstone",
+          "visual_label": "Arenisca ocre/dorada",
+          "tags": [
+            "floor",
+            "sandstone",
+            "gold",
+            "warm"
+          ],
+          "recommended_frequency": "separate_zone",
+          "rotation": "none"
+        },
+        {
+          "index": 11,
+          "column": 2,
+          "row": 3,
+          "material_id": "ivory_light_slab",
+          "visual_label": "Losa marfil/beige clara",
+          "tags": [
+            "floor",
+            "stone",
+            "ivory",
+            "light"
+          ],
+          "recommended_frequency": "light_accent",
+          "rotation": "none"
+        },
+        {
+          "index": 12,
+          "column": 0,
+          "row": 4,
+          "material_id": "cracked_ivory_stone",
+          "visual_label": "Piedra marfil agrietada",
+          "tags": [
+            "floor",
+            "stone",
+            "ivory",
+            "cracked"
+          ],
+          "recommended_frequency": "damage_cluster",
+          "rotation": "none"
+        },
+        {
+          "index": 13,
+          "column": 1,
+          "row": 4,
+          "material_id": "light_gray_mottled",
+          "visual_label": "Piedra gris clara moteada",
+          "tags": [
+            "floor",
+            "stone",
+            "light_gray"
+          ],
+          "recommended_frequency": "light_accent",
+          "rotation": "none"
+        },
+        {
+          "index": 14,
+          "column": 2,
+          "row": 4,
+          "material_id": "light_gray_green",
+          "visual_label": "Piedra gris clara verdosa",
+          "tags": [
+            "floor",
+            "stone",
+            "green_gray",
+            "light"
+          ],
+          "recommended_frequency": "wet_transition",
+          "rotation": "none"
+        },
+        {
+          "index": 15,
+          "column": 0,
+          "row": 5,
+          "material_id": "mauve_gray",
+          "visual_label": "Piedra gris malva",
+          "tags": [
+            "floor",
+            "stone",
+            "mauve"
+          ],
+          "recommended_frequency": "separate_theme",
+          "rotation": "none"
+        },
+        {
+          "index": 16,
+          "column": 1,
+          "row": 5,
+          "material_id": "pale_sage_cracked",
+          "visual_label": "Piedra salvia palida agrietada",
+          "tags": [
+            "floor",
+            "stone",
+            "sage",
+            "cracked"
+          ],
+          "recommended_frequency": "wet_damage_cluster",
+          "rotation": "none"
+        },
+        {
+          "index": 17,
+          "column": 2,
+          "row": 5,
+          "material_id": "beige_gray_mottled",
+          "visual_label": "Piedra beige-gris moteada",
+          "tags": [
+            "floor",
+            "stone",
+            "beige_gray"
+          ],
+          "recommended_frequency": "warm_transition",
+          "rotation": "none"
+        }
+      ],
+      "tsx": {
+        "tilewidth": 128,
+        "tileheight": 64,
+        "tilecount": 18,
+        "columns": 3,
+        "trans": "ff00ff"
+      },
+      "main_candidate_indices": [
+        0,
+        3
+      ],
+      "warning": "Do not cycle all 18 indices as interchangeable random floor variants."
+    },
+    {
+      "id": "floor_stone_01",
+      "path": "assets/iso/sheets/floor_stone_01.png",
+      "source": "Recursos Graficos - Assets/SBS - Isometric Floor Tiles - Small 128x64/Small 128x64/Interior/Stone/Floor_Stone_01-128x64.png",
+      "style_family": "sbs_phototextured_small",
+      "projection": "isometric_2_1",
+      "logical_cell_px": [
+        128,
+        64
+      ],
+      "source_region_px": [
+        128,
+        64
+      ],
+      "columns": 3,
+      "rows": 6,
+      "index_formula": "row * columns + column",
+      "role": "interior_floor_stone_secondary",
+      "tiles": [
+        {
+          "index": 0,
+          "column": 0,
+          "row": 0,
+          "material_id": "olive_ochre_mottled",
+          "visual_label": "Piedra oliva/ocre moteada",
+          "tags": [
+            "floor",
+            "stone",
+            "olive",
+            "ochre"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 1,
+          "column": 1,
+          "row": 0,
+          "material_id": "pale_pink_ivory",
+          "visual_label": "Marmol muy claro rosado/marfil",
+          "tags": [
+            "floor",
+            "marble",
+            "ivory",
+            "pink"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 2,
+          "column": 2,
+          "row": 0,
+          "material_id": "taupe_gray_beige",
+          "visual_label": "Piedra taupe gris-beige",
+          "tags": [
+            "floor",
+            "stone",
+            "taupe"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 3,
+          "column": 0,
+          "row": 1,
+          "material_id": "worn_gray_beige",
+          "visual_label": "Piedra gris-beige erosionada",
+          "tags": [
+            "floor",
+            "stone",
+            "worn",
+            "warm_gray"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 4,
+          "column": 1,
+          "row": 1,
+          "material_id": "orange_brick",
+          "visual_label": "Pavimento de ladrillo naranja",
+          "tags": [
+            "floor",
+            "brick",
+            "orange"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 5,
+          "column": 2,
+          "row": 1,
+          "material_id": "blue_black_slate",
+          "visual_label": "Pizarra azul-negra",
+          "tags": [
+            "floor",
+            "slate",
+            "blue_black"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 6,
+          "column": 0,
+          "row": 2,
+          "material_id": "white_speckled_stone",
+          "visual_label": "Piedra blanca moteada",
+          "tags": [
+            "floor",
+            "stone",
+            "white",
+            "speckled"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 7,
+          "column": 1,
+          "row": 2,
+          "material_id": "yellow_marble",
+          "visual_label": "Piedra amarilla marmoleada",
+          "tags": [
+            "floor",
+            "marble",
+            "yellow"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 8,
+          "column": 2,
+          "row": 2,
+          "material_id": "pale_teal_mosaic",
+          "visual_label": "Mosaico palido turquesa",
+          "tags": [
+            "floor",
+            "mosaic",
+            "teal"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 9,
+          "column": 0,
+          "row": 3,
+          "material_id": "violet_granular",
+          "visual_label": "Piedra violeta granulada",
+          "tags": [
+            "floor",
+            "stone",
+            "violet"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 10,
+          "column": 1,
+          "row": 3,
+          "material_id": "light_tan_sand",
+          "visual_label": "Arenisca beige clara",
+          "tags": [
+            "floor",
+            "sandstone",
+            "tan"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 11,
+          "column": 2,
+          "row": 3,
+          "material_id": "gold_ornamental_wave",
+          "visual_label": "Patron dorado ondulado",
+          "tags": [
+            "floor",
+            "ornamental",
+            "gold",
+            "pattern"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 12,
+          "column": 0,
+          "row": 4,
+          "material_id": "cream_gravel",
+          "visual_label": "Grava crema/dorada",
+          "tags": [
+            "floor",
+            "gravel",
+            "cream"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 13,
+          "column": 1,
+          "row": 4,
+          "material_id": "ochre_granular",
+          "visual_label": "Piedra ocre granular",
+          "tags": [
+            "floor",
+            "stone",
+            "ochre"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 14,
+          "column": 2,
+          "row": 4,
+          "material_id": "green_gray_mineral",
+          "visual_label": "Piedra verde-gris mineral",
+          "tags": [
+            "floor",
+            "stone",
+            "green_gray"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 15,
+          "column": 0,
+          "row": 5,
+          "material_id": "mauve_lilac",
+          "visual_label": "Piedra malva/lila",
+          "tags": [
+            "floor",
+            "stone",
+            "mauve"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
+          "index": 16,
+          "column": 1,
+          "row": 5,
+          "material_id": "pale_green_cracked",
+          "visual_label": "Piedra verde palida agrietada",
+          "tags": [
+            "floor",
+            "stone",
+            "pale_green",
+            "cracked"
+          ],
+          "recommended_frequency": "accent_or_separate_palette",
+          "rotation": "none"
+        },
+        {
