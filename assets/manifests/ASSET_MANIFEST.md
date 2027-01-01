@@ -17,7 +17,7 @@ prompt real usado en cada generación; todos comparten la referencia
 | ART-BG-01 | `assets/art/environment/background/bg_far_ruins.png` | 2048×869 | No | Fondo lejano: ciudad hundida tras el perímetro (`floor.gd`) | Generado, revisado, integrado |
 | ART-ARQ-01 | `assets/art/environment/architecture/arch_ruin.png` | 512×512 | Sí | Obstáculo `BlockNorth` (misma huella 130×64) | Generado, revisado, integrado |
 | ART-ARQ-02 | `assets/art/environment/architecture/column_broken.png` | 512×512 | Sí | Obstáculo `BlockSouth` (misma huella 130×64) | Generado, revisado, integrado |
-| ART-ARQ-03 | `assets/art/environment/architecture/wall_segment.png` | 512×512 | Sí | Muros perimetrales (textura repetida; mismas huellas VS-01) | Generado, revisado, integrado |
+| ART-ARQ-03 | `assets/art/environment/architecture/wall_segment.png` | 512×512 | Sí | Muros perimetrales (textura repetida; mismas huellas VS-01) | Generado, revisado; **sustituido por REF-ARQ-02 en docs/23** (se conserva en el repo, ya no se usa en escena) |
 | ART-ARQ-04 | `assets/art/environment/architecture/altar.png` | 512×512 | Sí | Decoración exterior norte (`DecorAltarN`, sin colisión) | Generado, revisado, integrado |
 | ART-ARQ-05 | `assets/art/environment/architecture/monolith.png` | 512×512 | Sí | Decoración exterior este (`DecorMonolithE`, sin colisión) | Generado, revisado, integrado con otro rol* |
 | ART-ARQ-06 | `assets/art/environment/architecture/column_tall.png` | 512×512 | Sí | Decoración exterior oeste (`DecorFallenColumnW`, sin colisión) | Generado, revisado, integrado con otro rol* |
@@ -81,6 +81,37 @@ laterales cortados por el borde: se recortó al anillo central.
   cuartos para cámara cenital oblicua, materiales de la referencia
   (piedra húmeda petróleo, sal marfil, bronce con pátina, nácar),
   aislada sobre fondo magenta puro `#FF00FF`, sin suelo/sombra/texto.
+
+
+## Refinamiento visual (docs/23, sesión 2027-01-01)
+
+Presupuesto de la sesión: 3/10 imágenes generadas (contador
+explícito). Los 3 atlases crudos quedan en
+`assets/art/reference/` (excluidos del export web). Postproceso con
+`tools/refinement_prep.py` (chrom-key con desparramado, recorte por
+mitades/cuadrantes, aplanado por columnas del recto y limpieza de
+flecos; piezas de muro a 384 px). Sin generación nueva en
+personajes/VFX: contraste por shader y recoloreo de bursts.
+
+| ID | Archivo | Dimensiones finales | Transparencia | Uso | Estado |
+|---|---|---|---|---|---|
+| REF-UI-01 | `assets/art/reference/orb_frames_atlas.png` | 1280×720 | No | Atlas fuente (imagen 1/10): 2 marcos de orbe huecos | Generado, revisado (fuente; no integrado directo) |
+| REF-UI-02 | `assets/art/ui/orb_life_frame.png` | 256×256 | Sí | Marco del orbe de VIDA (`HudOrb`, bronce/rojo) | Generado, revisado, integrado |
+| REF-UI-03 | `assets/art/ui/orb_guard_frame.png` | 256×256 | Sí | Marco del orbe de GUARDIA (`HudOrb`, turquesa/nácar) | Generado, revisado, integrado |
+| REF-ARQ-01 | `assets/art/reference/wall_kit_atlas.png` | 1280×720 | No | Atlas fuente (imagen 2/10): kit 2×2 de muros | Generado, revisado (fuente; no integrado directo) |
+| REF-ARQ-02 | `assets/art/environment/architecture/wall_straight.png` | 384×213 | Sí | Muros perimetrales tileados (aplanado por columnas; `VisualObstacle.tile_visual`) | Generado, revisado, integrado |
+| REF-ARQ-03 | `assets/art/environment/architecture/wall_corner.png` | 384×236 | Sí | 4 vértices del perímetro (este con `flip_visual_h`) | Generado, revisado, integrado |
+| REF-ARQ-04 | `assets/art/environment/architecture/wall_terminal.png` | 384×266 | Sí | Ruinas terminales exteriores O/E (este con `flip_visual_h`) | Generado, revisado, integrado |
+| REF-ARQ-05 | `assets/art/environment/architecture/wall_damaged.png` | 384×270 | Sí | Ruina dañada exterior NE | Generado, revisado, integrado |
+| REF-UI-04 | `assets/art/reference/future_icons_atlas.png` | 1280×720 | No | Atlas fuente (imagen 3/10): iconos futuros VS-02 | Generado, revisado (fuente; no integrado directo) |
+| REF-UI-05 | `assets/art/ui/icon_barrido.png` | 256×256 | Sí | Icono Barrido (ola creciente); slot BLOQUEADO (VS-02) | Generado, revisado, integrado |
+| REF-UI-06 | `assets/art/ui/icon_muro.png` | 256×256 | Sí | Icono Muro Andante (losa con núcleo); slot BLOQUEADO (VS-02) | Generado, revisado, integrado |
+
+Notas: `hit_spark.png`/`salt_burst.png` (ART-04) se recolorearon por
+código (morado ajeno a la paleta → gris-turquesa) sin consumir
+imágenes; las variantes espejo de muro no se generaron como
+archivos (`flip_visual_h` en `VisualObstacle`). `stat_bar.gd` deja
+de usarse (sustituido por `HudOrb`); el archivo se conserva.
 
 ## Descartados
 
