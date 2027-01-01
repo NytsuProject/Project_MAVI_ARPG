@@ -187,10 +187,13 @@ def run_browser(pw, kind: str) -> None:
                 guard_before_estocada = guard_value
                 estocada_guard = guard_value
                 try:
-                    for _i in range(3):
+                    # 6 intentos: la posicion enemiga tras la esquiva
+                    # previa varia entre corridas (CI con llvmpipe);
+                    # el enemigo aborda al jugador entre intentos.
+                    for _i in range(6):
                         page.mouse.move(aim_x, aim_y)
                         page.keyboard.press("q")
-                        page.wait_for_timeout(550)
+                        page.wait_for_timeout(650)
                         gv = page.evaluate("window.__nacarGuard")
                         if isinstance(gv, (int, float)):
                             estocada_guard = float(gv)
