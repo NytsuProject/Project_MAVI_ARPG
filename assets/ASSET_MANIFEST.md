@@ -114,3 +114,24 @@ Regenerar: `python3 tools/iso_kit_prep.py` y despues
 | `assets/iso/props/*.png` (4) | Cajas recortadas con ancla propia |
 | `assets/iso/iso_catalog.json` | Catalogo estructurado (19 modulos): escala, origen, orientacion, conexiones, altura, huella, fuente, bg_key, TSX |
 | `assets/iso/tilesets/*.tres` (6) | TileSets isometricos 128x64 con fisica desde la huella; anclaje de muros pendiente de QA en motor (docs/24 §8.2) |
+
+
+## Recursos generados MAP-02B (`assets/art/map02b/`)
+
+Dirección artística en `docs/27_MAP02B_DIRECCION_ARTISTICA.md`.
+Generados con `generate_image` y procesados con
+`tools/map02b_prep.py` (chroma magenta, limpieza de fleco, grade
+frío, ancla medida). RAW en `assets/art/map02b/raw/` (fuente,
+excluidos del PCK). Detalle por recurso en
+`assets/art/map02b/map02b_catalog.json`. Presupuesto de sesión:
+6/10 imágenes.
+
+| Ruta | Que es |
+|---|---|
+| `assets/art/map02b/bg_salinas_horizon.png` | Horizonte costero 2560x1080: mar frio, ciudad hundida, acantilados |
+| `assets/art/map02b/sanctuary_bell.png` | Heroe: santuario de la campana (880x1088, ancla (412,1084)) |
+| `assets/art/map02b/shipwreck.png` | Pecio tras la orilla oeste (780x613, ancla (131,609)) |
+| `assets/art/map02b/pier_debris.png` | Escombros del muelle: ancla, cadenas, maderas (540x443) |
+| `assets/art/map02b/salt_cluster.png` | Rocas con sal y cristales (480x392), 3 colocaciones |
+| `assets/art/map02b/arch_gate.png` | Arco derruido de la avenida (540x581) |
+| `assets/art/map02b/glow_warm.png` | Destello radial procedural para braseros (256x256) |

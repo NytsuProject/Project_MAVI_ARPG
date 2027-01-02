@@ -1,0 +1,130 @@
+{
+ "version": "map02b-1",
+ "note": "Sprites generados (generate_image) + postproceso reproducible tools/map02b_prep.py. Ver docs/27.",
+ "assets": [
+  {
+   "bbox": [
+    3,
+    3,
+    876,
+    1084
+   ],
+   "anchor_px": [
+    412,
+    1084
+   ],
+   "size": [
+    880,
+    1088
+   ],
+   "id": "sanctuary_bell",
+   "path": "assets/art/map02b/sanctuary_bell.png",
+   "source_raw": "assets/art/map02b/raw/sanctuary_bell_raw.png",
+   "bg_key": "magenta",
+   "license": "generado MAP-02B (docs/27)"
+  },
+  {
+   "bbox": [
+    3,
+    2,
+    777,
+    609
+   ],
+   "anchor_px": [
+    131,
+    609
+   ],
+   "size": [
+    780,
+    613
+   ],
+   "id": "shipwreck",
+   "path": "assets/art/map02b/shipwreck.png",
+   "source_raw": "assets/art/map02b/raw/shipwreck_raw.png",
+   "bg_key": "magenta",
+   "license": "generado MAP-02B (docs/27)"
+  },
+  {
+   "bbox": [
+    1,
+    1,
+    537,
+    441
+   ],
+   "anchor_px": [
+    322,
+    441
+   ],
+   "size": [
+    540,
+    443
+   ],
+   "id": "pier_debris",
+   "path": "assets/art/map02b/pier_debris.png",
+   "source_raw": "assets/art/map02b/raw/pier_debris_raw.png",
+   "bg_key": "magenta",
+   "license": "generado MAP-02B (docs/27)"
+  },
+  {
+   "bbox": [
+    1,
+    1,
+    478,
+    390
+   ],
+   "anchor_px": [
+    201,
+    390
+   ],
+   "size": [
+    480,
+    392
+   ],
+   "id": "salt_cluster",
+   "path": "assets/art/map02b/salt_cluster.png",
+   "source_raw": "assets/art/map02b/raw/salt_cluster_raw.png",
+   "bg_key": "magenta",
+   "license": "generado MAP-02B (docs/27)"
+  },
+  {
+   "bbox": [
+    2,
+    2,
+    538,
+    579
+   ],
+   "anchor_px": [
+    360,
+    579
+   ],
+   "size": [
+    540,
+    581
+   ],
+   "id": "arch_gate",
+   "path": "assets/art/map02b/arch_gate.png",
+   "source_raw": "assets/art/map02b/raw/arch_gate_raw.png",
+   "bg_key": "magenta",
+   "license": "generado MAP-02B (docs/27)"
+  },
+  {
+   "id": "bg_salinas_horizon",
+   "path": "assets/art/map02b/bg_salinas_horizon.png",
+   "source_raw": "assets/art/map02b/raw/bg_horizon_raw.png",
+   "size": [
+    2560,
+    1080
+   ],
+   "license": "generado MAP-02B (docs/27)"
+  },
+  {
+   "id": "glow_warm",
+   "path": "assets/art/map02b/glow_warm.png",
+   "size": [
+    256,
+    256
+   ],
+   "license": "procedural MAP-02B (numpy)"
+  }
+ ]
+}
