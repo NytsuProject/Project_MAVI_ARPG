@@ -1,7 +1,7 @@
 extends Node2D
 ## Tests MAP-02B: silueta/conectividad, spawns en el eje este,
 ## heroes generados con huella, perimetro visible y overlay F3.
-## La escena principal del proyecto sigue siendo MAP-02A.
+## MAP-02B es la escena principal del proyecto (docs/27).
 
 const RebuiltScene: PackedScene = preload(
 	"res://scenes/zones/salinas_lumbre_rebuilt.tscn")
@@ -47,9 +47,9 @@ func _point_blocked_by_geometry(at: Vector2, zone: Node) -> bool:
 
 func _run() -> void:
 	print("MAP02B_TEST_STAGE=static_layout")
-	_expect_true("la escena principal sigue siendo MAP-02A",
+	_expect_true("MAP-02B es la escena principal tras aceptacion",
 		str(ProjectSettings.get_setting("application/run/main_scene"))
-		== "res://scenes/zones/salinas_lumbre_playtest.tscn")
+		== "res://scenes/zones/salinas_lumbre_rebuilt.tscn")
 	_expect_true("212 celdas transitables (222 menos masa del heroe)",
 		Builder.get_walkable_cell_count() == 212)
 	_expect_true("silueta completa conectada desde el muelle",

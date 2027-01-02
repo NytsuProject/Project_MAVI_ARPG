@@ -8,7 +8,7 @@ config_version=5
 
 config/name="NACAR: El Ultimo Eco"
 config/description="ARPG 2D para navegador. MAP-02A: zona de referencia Las Salinas de Lumbre."
-run/main_scene="res://scenes/zones/salinas_lumbre_playtest.tscn"
+run/main_scene="res://scenes/zones/salinas_lumbre_rebuilt.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

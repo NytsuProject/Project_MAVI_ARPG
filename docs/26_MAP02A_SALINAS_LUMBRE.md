@@ -1,6 +1,6 @@
 # 26 — MAP-02A: Las Salinas de Lumbre
 
-Estado: zona manual de referencia y playtest web. Este hito no equivale al generador procedural MAP-02 completo.
+Estado: zona manual de referencia y playtest web. Este hito no equivale al generador procedural MAP-02 completo. **Sustituida como escena principal por MAP-02B (docs/27) tras su aceptación (2027-01-02); se conserva como rollback y su test sigue validando la escena.**
 
 ## Propósito
 
