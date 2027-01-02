@@ -361,6 +361,8 @@ jobs:
 
       - name: Sonda de navegador sobre la sala demo (capturas MAP-01)
         if: always()
+        env:
+          NACAR_EXPECTED_ZONE_ID: iso_demo_room
         run: |
           set -euo pipefail
           test -s build-demo/index.html || { echo "sin export demo, se omite"; exit 0; }
