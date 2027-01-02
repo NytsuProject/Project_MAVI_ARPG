@@ -168,6 +168,11 @@ jobs:
           set -euo pipefail
           timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_salinas_lumbre.tscn
 
+      - name: Tests MAP-02B Salinas Rebuilt (escena alternativa)
+        run: |
+          set -euo pipefail
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_salinas_rebuilt.tscn
+
       - name: Diagnostico de tests en el PR (solo si algo falla)
         if: failure()
         env:
@@ -266,6 +271,26 @@ jobs:
         with:
           name: web-export-demo
           path: build-demo/
+          if-no-files-found: error
+          retention-days: 14
+
+      # MAP-02B (docs/27): export temporal con Salinas Rebuilt como
+      # escena principal SOLO para capturarla/probarla en el job de
+      # navegador. project.godot se restaura en el mismo paso; la
+      # escena principal publicada sigue siendo MAP-02A.
+      - name: Export web temporal MAP-02B (captura QA)
+        run: |
+          set -euo pipefail
+          sed -i 's|run/main_scene=.*|run/main_scene="res://scenes/zones/salinas_lumbre_rebuilt.tscn"|' project.godot
+          mkdir -p build-rebuilt
+          timeout 600 "$GODOT_BIN" --headless --path . --export-release "Web" "$PWD/build-rebuilt/index.html"
+          git checkout -- project.godot
+          ls -lh build-rebuilt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-export-rebuilt
+          path: build-rebuilt/
           if-no-files-found: error
           retention-days: 14
 
@@ -403,6 +428,60 @@ jobs:
         with:
           name: iso-demo-screenshots-${{ github.run_id }}
           path: /tmp/nacar-demo-probe/
+          if-no-files-found: warn
+          retention-days: 14
+
+      # MAP-02B (docs/27): misma sonda sobre la build temporal de
+      # Salinas Rebuilt; sus capturas son la evidencia visual.
+      - name: Descargar export MAP-02B
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          name: web-export-rebuilt
+          path: build-rebuilt
+
+      - name: Sonda de navegador MAP-02B (capturas reales)
+        if: always()
+        run: |
+          set -euo pipefail
+          test -s build-rebuilt/index.html || { echo "sin export MAP-02B, se omite"; exit 0; }
+          python3 -m http.server 8767 --directory build-rebuilt --bind 127.0.0.1 >/tmp/http-rebuilt.log 2>&1 &
+          echo $! > /tmp/http-rebuilt.pid
+          trap 'kill "$(cat /tmp/http-rebuilt.pid)" || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8767/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          set +e
+          NACAR_EXPECTED_ZONE_ID=salinas_lumbre_rebuilt xvfb-run -a -s "-screen 0 1280x720x24" python tools/browser_probe.py http://127.0.0.1:8767/ /tmp/nacar-rebuilt-probe
+          probe_exit=$?
+          set -e
+          echo "--- rebuilt probe report.txt ---"
+          cat /tmp/nacar-rebuilt-probe/report.txt 2>/dev/null || true
+          exit $probe_exit
+
+      - name: Publicar diagnostico MAP-02B como comentario en el PR
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "## Diagnostico browser_probe MAP-02B (run ${{ github.run_id }})"
+            echo "'build-rebuilt/':"
+            ls -lh build-rebuilt 2>/dev/null | head -20
+            echo 'report.txt:'
+            cat /tmp/nacar-rebuilt-probe/report.txt 2>/dev/null || echo "(sin report.txt: la sonda no llego a escribir)"
+            echo 'http-rebuilt.log (cola):'
+            tail -5 /tmp/http-rebuilt.log 2>/dev/null || true
+          } > /tmp/pr-diag-rebuilt.md
+          gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body-file /tmp/pr-diag-rebuilt.md || true
+
+      - name: Subir capturas MAP-02B
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: salinas-rebuilt-screenshots-${{ github.run_id }}
+          path: /tmp/nacar-rebuilt-probe/
           if-no-files-found: warn
           retention-days: 14
 
