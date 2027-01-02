@@ -1,11 +1,11 @@
 # 27 — MAP-02B: Las Salinas de Lumbre Rebuilt (dirección artística)
 
-Estado: reconstrucción artística independiente sobre MAP-02A. La
-escena principal publicada sigue siendo MAP-02A
-(`salinas_lumbre_playtest.tscn`); MAP-02B vive en
-`salinas_lumbre_rebuilt.tscn` y solo pasará a principal tras
-aceptación expresa del usuario con las capturas de CI revisadas.
-MAP-02A se conserva intacta como rollback.
+Estado: reconstrucción artística sobre MAP-02A, **aceptada por el
+usuario (2027-01-02) tras revisar las capturas de CI y promovida
+a escena principal** (`project.godot` →
+`salinas_lumbre_rebuilt.tscn`; la sonda espera
+`salinas_lumbre_rebuilt` por defecto). MAP-02A se conserva
+intacta en el repo como rollback.
 
 ## 1. Auditoría de MAP-02A (Fase 1)
 

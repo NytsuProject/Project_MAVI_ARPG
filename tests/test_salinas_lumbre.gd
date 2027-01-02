@@ -45,9 +45,9 @@ func _point_blocked_by_geometry(at: Vector2, zone: Node) -> bool:
 
 func _run() -> void:
 	print("MAP02A_TEST_STAGE=static_layout")
-	_expect_true("escena principal configurada para MAP-02A",
+	_expect_true("escena principal configurada para MAP-02B",
 		str(ProjectSettings.get_setting("application/run/main_scene"))
-		== "res://scenes/zones/salinas_lumbre_playtest.tscn")
+		== "res://scenes/zones/salinas_lumbre_rebuilt.tscn")
 	_expect_true("el mapa contiene más de 220 celdas transitables",
 		Builder.get_walkable_cell_count() >= 220)
 	_expect_true("todas las regiones están conectadas desde el acceso",

@@ -128,7 +128,7 @@ def run_browser(pw, kind: str) -> None:
             page.goto(BASE_URL, wait_until="load", timeout=60_000)
             count = wait_count(page, kind)
             expected_zone_id = os.environ.get(
-                "NACAR_EXPECTED_ZONE_ID", "salinas_lumbre_playtest"
+                "NACAR_EXPECTED_ZONE_ID", "salinas_lumbre_rebuilt"
             ).strip()
             if expected_zone_id:
                 page.wait_for_function(
