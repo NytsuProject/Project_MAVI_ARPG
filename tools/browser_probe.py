@@ -127,11 +127,23 @@ def run_browser(pw, kind: str) -> None:
             page.on("pageerror", on_page_error)
             page.goto(BASE_URL, wait_until="load", timeout=60_000)
             count = wait_count(page, kind)
-            page.wait_for_function(
-                "window.__nacarZoneId === 'salinas_lumbre_playtest'",
-                timeout=30_000
+            expected_zone_id = os.environ.get(
+                "NACAR_EXPECTED_ZONE_ID", "salinas_lumbre_playtest"
+            ).strip()
+            if expected_zone_id:
+                page.wait_for_function(
+                    "expected => window.__nacarZoneId === expected",
+                    arg=expected_zone_id,
+                    timeout=30_000
+                )
+            zone_id = page.evaluate(
+                "window.__nacarZoneId || 'unmarked_scene'"
             )
-            zone_id = page.evaluate("window.__nacarZoneId")
+            if expected_zone_id and zone_id != expected_zone_id:
+                raise AssertionError(
+                    f"[{kind}] escena incorrecta: {zone_id}; "
+                    f"se esperaba {expected_zone_id}"
+                )
             log(f"[{kind}] zona cargada: {zone_id}")
             counts.append(count)
             x0 = player_x(page, kind)
