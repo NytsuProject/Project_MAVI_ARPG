@@ -432,3 +432,17 @@ No inventar un `wall_corner` si la imagen realmente es un pilar. No inferir `til
 - TMX comprobado: `SBS - Isometric Town Examples/Example Map 1 - Walls and Offsets.tmx` — mapa isométrico 128×64 con `Ground Layer`, grupo `Wall Layer` separado en `Left Walls` y `Right Walls`, y capa `Roofing`.
 
 **Alcance de la revisión:** inspección visual del overview MAP-00 y de las hojas procesadas principales (suelos Stone 01/02, Pattern, Stones, muros Thick/Flat/WindowB, caras NE/NW, pilares, terreno Thick, cajas, Temple Kit, demo, escaleras y copings), más lectura de catálogo y metadatos TSX/TMX indicados. Las etiquetas visuales de cada índice son descripciones de trabajo; los materiales de hojas no integradas aún requieren un pase de catálogo visual individual antes de emplearse automáticamente.
+
+
+## 11. Extensión MAP-02A: escaleras y remates
+
+El catálogo semántico 1.1.0 añade dos atlas inspeccionados visualmente:
+
+- stairs_stone_a: hoja Stone A de 128×128, 6 columnas × 2 filas (12 celdas). Rol height_transition; se usa únicamente como pieza de transición.
+- copings_stone_1: hoja Copings Stone 1 de 128×128, 6 columnas × 6 filas (36 celdas). Rol wall_cap_trim; se usa para coronar muros compatibles.
+
+El pipeline tools/iso_kit_prep.py aplica flood-fill de transparencia negra por celda para conservar los negros internos y escribe las hojas en assets/iso/sheets. La preparación se ejecuta en CI antes del import de Godot y también debe ejecutarse en un clon limpio.
+
+Estos dos módulos se incorporan como atlas semánticos y no como tiles de pavimento. Aunque las hojas completas han sido inspeccionadas, la orientación de cada pieza concreta y sus uniones deben validarse en motor antes de permitir su colocación procedural.
+
+El catálogo semántico queda en 9 atlas y 156 entradas tile-level. La extensión no modifica la colección original ni afirma que los 285 PNG fuente estén etiquetados individualmente.

@@ -127,10 +127,6 @@ func _panel_style() -> StyleBoxTexture:
 	## queda libre para el texto nativo. Nine-slice 50/48.
 	var style := StyleBoxTexture.new()
 	style.texture = PANEL_TEX
-	style.patch_margin_left = 50
-	style.patch_margin_right = 50
-	style.patch_margin_top = 48
-	style.patch_margin_bottom = 48
 	style.texture_margin_left = 34.0
 	style.texture_margin_right = 34.0
 	style.texture_margin_top = 32.0
@@ -371,7 +367,7 @@ func _build_death_overlay() -> void:
 	portrait.texture = TEX_PORTRAIT
 	portrait.custom_minimum_size = Vector2(84, 84)
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	portrait.expansion_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	box.add_child(portrait)
 	var title := _label("HAS CAÍDO", 30, Color(0.88, 0.55, 0.45))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

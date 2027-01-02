@@ -83,6 +83,18 @@ jobs:
           grep -qE '^4\.8\.stable' /tmp/godot-version.txt
           echo "GODOT_BIN=$GODOT" >> "$GITHUB_ENV"
 
+      - name: Configurar Python para procesar assets
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Preparar kit isométrico procesado para MAP-02A
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check pillow numpy
+          python3 tools/iso_kit_prep.py
+          python3 tools/iso_tilesets.py
+
       - name: Importacion headless del proyecto
         run: |
           set -euo pipefail
@@ -146,10 +158,15 @@ jobs:
           set -euo pipefail
           timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_hud_layout.tscn
 
-      - name: Tests MAP-01 sala demo iso (escena)
+      - name: Tests MAP-01 sala demo iso (escena alternativa)
         run: |
           set -euo pipefail
           timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_iso_demo.tscn
+
+      - name: Tests MAP-02A Las Salinas de Lumbre (escena principal)
+        run: |
+          set -euo pipefail
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_salinas_lumbre.tscn
 
       - name: Diagnostico de tests en el PR (solo si algo falla)
         if: failure()
@@ -173,6 +190,12 @@ jobs:
           echo "exit=$?" >> "$OUT"
           echo "===== test_hud_layout (escena) =====" >> "$OUT"
           timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_hud_layout.tscn >> "$OUT" 2>&1
+          echo "exit=$?" >> "$OUT"
+          echo "===== test_iso_demo (escena) =====" >> "$OUT"
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_iso_demo.tscn >> "$OUT" 2>&1
+          echo "exit=$?" >> "$OUT"
+          echo "===== test_salinas_lumbre (escena) =====" >> "$OUT"
+          timeout 240 "$GODOT_BIN" --headless --path . res://tests/test_salinas_lumbre.tscn >> "$OUT" 2>&1
           echo "exit=$?" >> "$OUT"
           python3 - << 'PYEOF'
           import json, os, subprocess, pathlib
@@ -338,6 +361,8 @@ jobs:
 
       - name: Sonda de navegador sobre la sala demo (capturas MAP-01)
         if: always()
+        env:
+          NACAR_EXPECTED_ZONE_ID: iso_demo_room
         run: |
           set -euo pipefail
           test -s build-demo/index.html || { echo "sin export demo, se omite"; exit 0; }

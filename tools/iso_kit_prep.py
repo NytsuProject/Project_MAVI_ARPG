@@ -79,6 +79,16 @@ SHEETS = [
      (128, 72), "black_cells", (0.88, 0.94)),
 ]
 
+OBJECT_ATLASES = [
+    # (id, hoja fuente, region px, brillo/saturacion, rol)
+    ("stairs_stone_a",
+     OBJECTS_DIR / "Stairs/Stone/Stone A - Stairs 128x128.png",
+     (128, 128), (0.88, 0.94), "height_transition"),
+    ("copings_stone_1",
+     OBJECTS_DIR / "Copings/Copings - Stone 1 128x128.png",
+     (128, 128), (0.88, 0.94), "wall_cap_trim"),
+]
+
 PROP_SLICES = [
     # (id destino, hoja, celda (col,row), celda px)
     ("crate_wood_a", OBJECTS_DIR / "Boxes/Crates - Wood 64x64.png", (0, 0), 64),
@@ -326,6 +336,35 @@ def main() -> None:
                           "NW": [0.5, 0.0, 0.0, 0.5, 0.25, 0.5, 0.5, 0.25]}[side],
         })
         print(f"{did}: hoja recta derivada (cara {side})")
+
+    # Object Pack: estos dos atlas se procesan por celdas para eliminar
+    # la clave negra declarada en TSX sin borrar sombras oscuras internas.
+    for mod_id, src, (rw, rh), (bright, sat), role in OBJECT_ATLASES:
+        assert src.exists(), src
+        keyed = flood_key_black_cells(Image.open(src), rw, rh)
+        keyed = grade(keyed, bright, sat)
+        dest = sheets_out / (mod_id + ".png")
+        keyed.save(dest)
+        cols, rows = keyed.width // rw, keyed.height // rh
+        entry = {
+            "id": mod_id,
+            "sheet": f"assets/iso/sheets/{mod_id}.png",
+            "source": str(src.relative_to(ROOT)),
+            "region_px": [rw, rh],
+            "columns": cols,
+            "rows": rows,
+            "tiles": cols * rows,
+            "bg_key": "black_cells",
+            "grade": [bright, sat],
+            "tsx": read_tsx_meta(src),
+            "kind": "object_atlas",
+            "height_class": role,
+            "orientation": "any",
+            "connections": [],
+            "footprint": None,
+        }
+        catalog["modules"].append(entry)
+        print(f"{mod_id}: {keyed.width}x{keyed.height} tiles={cols}x{rows} role={role}")
 
     for prop_id, src, (cc, cr), cell in PROP_SLICES:
         assert src.exists(), src

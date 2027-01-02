@@ -19,6 +19,10 @@ const PLAYER_CELL := Vector2i(2, 5)
 
 func _ready() -> void:
 	super._ready()
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval(
+			"window.__nacarZoneId = 'iso_demo_room';"
+		)
 	if player != null:
 		player.position = IsoRoomBuilder.cell_center(
 			PLAYER_CELL.x, PLAYER_CELL.y)
